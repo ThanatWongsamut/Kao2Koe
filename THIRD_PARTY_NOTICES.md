@@ -1,0 +1,38 @@
+# Third-party notices
+
+Kao2Koe’s [Apache 2.0 license](LICENSE) covers original project code and documentation. The [research plan](docs/research-plan.md) references the projects below. This repository currently bundles no third-party model code, checkpoints, or datasets.
+
+These summaries help contributors choose appropriate inputs and dependencies. The upstream terms govern each artifact. Check the exact revision and delivery method before use or redistribution.
+
+## Proposed core models
+
+| Project | Proposed use | Upstream terms |
+|---|---|---|
+| [VoxCPM2 by OpenBMB](https://github.com/OpenBMB/VoxCPM) | Generate auditions and speak new lines using a saved reference | Apache 2.0 for the [code](https://github.com/OpenBMB/VoxCPM/blob/main/LICENSE) and [model weights](https://huggingface.co/openbmb/VoxCPM2) |
+| [SigLIP 2 by Google](https://huggingface.co/google/siglip2-base-patch16-512) | Encode portraits and character sheet views | The linked Base/16 512 checkpoint lists Apache 2.0 |
+
+## Optional image generation
+
+[MiniMax H3-Image](https://huggingface.co/MiniMaxAI/MiniMax-H3-Image) has its own [Community License Agreement and Acceptable Use Policy](https://huggingface.co/MiniMaxAI/MiniMax-H3-Image/blob/main/LICENSE). A creator can supply an original image or an independently prepared sheet without using this model.
+
+- **Model improvement.** Section V.3 restricts using H3-Image, its outputs, or its results to improve other AI models. Its exception concerns H3-Image and its own model derivatives. Kao2Koe excludes H3-Image material from model development as described in the [data policy](docs/data-policy.md).
+- **Territory.** Sections I and V exclude the European Union, United Kingdom, Republic of Korea, and United States from the standard grant. The restrictions also cover outputs and results.
+- **Hosting and commercial use.** Section IV requires prior written authorization to provide a hosted service to third parties or when annualized revenue of the user or its affiliates exceeds USD 1 million. It also includes a commercial interface display requirement.
+- **Distribution.** Sections III and V specify conditions for redistribution, notices, user terms, and safeguards. This page does not substitute for those obligations. Review the [platform terms](https://platform.minimax.io/protocol/terms-of-service) separately for API use.
+
+## Research and evaluation candidates
+
+| Project | What to check |
+|---|---|
+| [Confucius4-TTS](https://github.com/netease-youdao/Confucius4-TTS) | The [repository license](https://github.com/netease-youdao/Confucius4-TTS/blob/main/LICENSE) is Apache 2.0. Check the separate checkpoints and supporting models before use. |
+| [OmniVoice](https://huggingface.co/k2-fsa/OmniVoice) | The model card distinguishes Apache 2.0 code from CC BY-NC pretrained weights. Keep the weights out of commercial use unless separately authorized. |
+| [WavLM Base Plus SV](https://huggingface.co/microsoft/wavlm-base-plus-sv) | The model card points to [Microsoft’s UniSpeech license](https://github.com/microsoft/UniSpeech/blob/main/LICENSE), which states CC BY-SA 3.0. Review the exact artifact and any attribution and share-alike obligations before using it as a training signal. |
+| Irodori Character Voice by p1atdev | The [SigLIP](https://huggingface.co/p1atdev/Irodori-TTS-500M-v2-Character-Voice-SigLIP) and [Tagger](https://huggingface.co/p1atdev/Irodori-TTS-500M-v2-Character-Voice-Tagger) variants list MIT. Review the underlying encoders and codec separately. |
+
+The datasets and papers cited in the research plan are references. Their inclusion in the bibliography grants no permission to redistribute recordings, reproduce a particular voice, or use images for training.
+
+## Before distributing a dependency
+
+1. Record its source, revision, license, copyright holder, modifications, and included files. Check code, weights, data, and service terms independently.
+2. Include the license text and required notices with the distribution. For Apache 2.0 material, follow [section 4](https://www.apache.org/licenses/LICENSE-2.0), including marking changed files and preserving applicable attribution and upstream NOTICE content.
+3. Update this inventory and the release documentation. If rights remain unclear, leave the affected artifact out of the release.
