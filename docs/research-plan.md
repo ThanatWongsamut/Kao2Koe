@@ -61,7 +61,9 @@ These are independent collection targets. Start small. The 600-character set is 
 
 **Pilot recording brief.** For each of the 24 development voices, use the same ten-take format. This gives 240 clips or about 32 minutes of usable audio. Within each language, reserve one neutral reference sentence for auditions and two of the five other neutral lines for unseen-line checks. Record the remaining lines in varied lengths. On expressive takes, use the same character voice with a curious and then an urgent delivery. Capture a retake if the role, microphone distance or room changes audibly.
 
-**M2.1 inventory.** The [first collection](../experiments/m2_1_characters/README.md) contains 24 private synthetic candidates with one original portrait each. All downstream uses await separate approval. The commissioned casting pilot remains open. M2.2 will cover single portraits and independently cleared character sheets, with absent views recorded explicitly.
+**M2.1 inventory.** The [first collection](../experiments/m2_1_characters/README.md) contains 24 private synthetic candidates with one original portrait each. All downstream uses await separate approval. The commissioned casting pilot remains open.
+
+**M2.2 preprocessing.** The [offline pipeline](../experiments/m2_2_preprocessing/README.md) accepts a portrait, a defined grid or individual panel boxes. It preserves all available crops and a missing-view mask. When a portrait accompanies six panels, the combined input keeps the portrait and the first five available panel roles. Sheet-only input retains all six. This provisional ordering keeps the encoder budget fixed. We verified geometry on test patterns. The next step is M2.3, frozen SigLIP 2 feature extraction on inputs cleared for that use.
 
 ### How to obtain usable pairings
 

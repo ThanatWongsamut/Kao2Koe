@@ -4,6 +4,8 @@
 
 Kao2Koe explores how to cast a voice from an anime illustration, a realistic portrait, or a character sheet (設定資料). The goal is to let creators audition several original voices, pick one, and keep that character recognizable across languages and scenes.
 
+**M2.2 · Portrait and 設定資料 preprocessing** — [Run the offline example](experiments/m2_2_preprocessing/README.md) or [download the box picker](experiments/m2_2_preprocessing/mark.html). Prepare 512 × 512 views from a portrait, a regular grid or hand-marked panels. Missing views stay empty. Four geometric test cases produced 16 reproducible PNGs.
+
 **M2.1 · Character references** — [Collection report](experiments/m2_1_characters/README.md). We collected 12 anime and 12 realistic synthetic portraits for private inspection. Each style has four planned auditions per language. All 24 files passed integrity checks. Research permissions remain pending.
 
 **M1 complete · Automated speech baseline** — [M1.7 final report](experiments/m1_7_validation/README.md). Across 1,080 takes of 30 new lines, the frozen selector chose 360 clips. Compared with using seed 42, matches on the separate Whisper small check rose from **154 to 179**. ECAPA retrieved the intended voice in **359/360** selected clips and WavLM in **257/360**. There were 132 review flags, including spelling differences. Native listening and second-generator evaluation remain open.

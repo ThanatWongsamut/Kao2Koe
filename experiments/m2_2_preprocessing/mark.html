@@ -1,0 +1,183 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; img-src blob:; base-uri 'none'; form-action 'none'">
+<title>Kao2Koe · Mark views</title>
+<style>
+* {box-sizing:border-box}
+body {margin:0;background:#f7f6f0;color:#1d332e;font:15px/1.45 system-ui,sans-serif}
+main {max-width:1440px;margin:auto;padding:24px 4vw}
+header,.row {display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+header {border-bottom:1px solid #bdc9bd;padding-bottom:16px;font-size:21px;letter-spacing:-.6px}
+small,#size {font:600 12px ui-monospace,monospace;letter-spacing:.04em}
+h1 {font:normal clamp(32px,4vw,54px)/1.05 Georgia,serif;letter-spacing:-.04em;margin:28px 0 10px}
+p {margin:8px 0 16px;color:#475952}
+button,select {font:inherit;border:1px solid #a7b9b0;border-radius:9px;background:transparent;color:inherit;cursor:pointer;padding:9px 13px}
+button:not(:disabled):hover,button[aria-pressed=true] {background:#dbebdc;border-color:#427961}
+button:disabled {opacity:.5;cursor:default}
+#open,#save {background:#13594d;color:white;border-color:transparent}
+#open:hover,#save:enabled:hover {background:#213a35}
+section {display:grid;grid-template-columns:minmax(0,1fr) 286px;gap:24px;margin-top:20px}
+#workspace {grid-template-columns:minmax(0,1fr);min-height:420px;background:#e4e8e2;border:1px solid #cbd3cc;border-radius:14px;display:grid;place-items:center;padding:16px}
+#empty {text-align:center}
+#plane {max-width:100%;position:relative;user-select:none;touch-action:none;cursor:crosshair}
+img {display:block;width:100%;height:auto;pointer-events:none}
+.box {position:absolute;outline:2px solid #f5ffff;box-shadow:0 0 0 4px #0a483b;background:#0a614633;pointer-events:none}
+.box.active {outline-color:#ffdc84;background:#fdcb401f}
+.box b {max-width:100%;overflow:hidden;white-space:nowrap;position:absolute;top:0;left:0;font-size:12px;padding:2px 5px;color:white;background:#0a483b}
+#roles {display:grid;gap:6px;margin:12px 0}
+#roles button {display:flex;text-align:left;justify-content:space-between;align-items:center}
+#roles span {font:12px ui-monospace,monospace}
+#save {width:100%;margin-top:14px}
+#status {font-size:14px;min-height:3em}
+#status.error {color:#a33818}
+footer {margin-top:16px;font-size:13px;max-width:780px}
+@media(max-width:770px){section{grid-template-columns:minmax(0,1fr)}#workspace{min-height:200px}#roles{grid-template-columns:1fr 1fr}#roles button{display:block}#roles span{display:block}}
+</style>
+<main>
+<header><b>Kao2Koe</b><small>M2.2 &nbsp; / &nbsp; LOCAL ONLY</small></header>
+<h1>Mark the views</h1>
+<p>Choose a view and drag a rectangle around it. Leave out captions, borders and other characters.</p>
+<div class="row">
+  <div class="row">
+    <select id="mode" aria-label="Reference type"><option value="sheet">Character sheet · 設定資料</option><option value="portrait">Portrait</option></select>
+    <input type="file" id="file" accept="image/png,image/jpeg,image/webp" hidden>
+    <button id="open">Open image</button>
+  </div>
+  <span id="size"></span>
+</div>
+<section>
+  <div id="workspace">
+    <div id="empty"><b>Drop a PNG, JPEG or WebP here</b><p>Use only material cleared for inspection.</p></div>
+    <div id="plane" hidden><img alt="Local reference" id="image" draggable="false"></div>
+  </div>
+  <aside>
+    <small id="count"></small>
+    <div id="roles"></div>
+    <button id="clear" disabled>Clear selected box</button>
+    <button id="save" disabled>Save draft JSON</button>
+    <p id="status" role="status"></p>
+  </aside>
+</section>
+<footer>Missing panels stay empty. A portrait uses its full frame unless you draw a crop. Each image has its own draft. Save before opening another file. Images stay in this browser tab. Drafts require a separate rights review before preprocessing.</footer>
+</main>
+<script>
+const $ = id => document.getElementById(id);
+const labels = {original:'Original', neutral_face:'Neutral face', three_quarter:'Three-quarter',
+  upper_body:'Upper body', expression_1:'Expression 1', expression_2:'Expression 2', expression_3:'Expression 3'};
+const plane = $('plane'), image = $('image');
+const roles = () => Object.keys(labels).filter(k => (k==='original') === ($('mode').value==='portrait'));
+let selected = roles()[0], boxes = {}, source = null, start = null, serial = 0;
+function message(text, error=false) {
+  $('status').textContent=text;
+  $('status').className=error?'error':'';
+}
+function rectangle(key,box) {
+  const [x,y,r,b]=box, el=document.createElement('div');
+  el.className='box'+(key===selected?' active':'');
+  const pct=(n,total)=>100*n/total+'%';
+  Object.assign(el.style,{left:pct(x,image.naturalWidth),top:pct(y,image.naturalHeight),
+    width:pct(r-x,image.naturalWidth),height:pct(b-y,image.naturalHeight)});
+  const tag=document.createElement('b');
+  tag.textContent=labels[key];
+  el.append(tag);
+  plane.append(el);
+}
+function overlay(draft) {
+  plane.querySelectorAll('.box').forEach(el=>el.remove());
+  if(!source)return;
+  for(const key of roles()){
+    const box=key===selected && draft ? draft : boxes[key];
+    if(box)rectangle(key,box);
+  }
+}
+function refresh() {
+  const keys=roles(), used=keys.filter(k=>boxes[k]).length;
+  $('count').textContent=used+' / '+keys.length+' BOXES';
+  $('roles').replaceChildren(...keys.map(k=>{
+    const button=document.createElement('button'), detail=document.createElement('span');
+    button.textContent=labels[k];
+    const b=boxes[k];
+    detail.textContent=b?(b[2]-b[0])+' × '+(b[3]-b[1]):k==='original'?'Full image':'—';
+    button.append(detail);
+    button.setAttribute('aria-pressed',k===selected);
+    button.onclick=()=>{selected=k;refresh()};
+    return button;
+  }));
+  $('clear').disabled=!boxes[selected];
+  $('save').disabled=!source || (!used && $('mode').value==='sheet');
+  overlay();
+  message(source ? 'Drag to mark or replace the selected view.' : 'Choose a local image to get started.');
+}
+async function openFile(file) {
+  if(!file)return;
+  const id=++serial;
+  source=null;boxes={};start=null;
+  plane.hidden=true;$('empty').hidden=false;$('size').textContent='';
+  refresh();
+  if(image.src)URL.revokeObjectURL(image.src);
+  if(!['image/png','image/jpeg','image/webp'].includes(file.type)||file.size>64*1024*1024){
+    message('Choose a PNG, JPEG or WebP up to 64 MiB.',true);return;
+  }
+  try {
+    image.src=URL.createObjectURL(file);
+    const [digest]=await Promise.all([file.arrayBuffer().then(data=>crypto.subtle.digest('SHA-256',data)),image.decode()]);
+    if(id!==serial)return;
+    if(image.naturalWidth*image.naturalHeight>32000000)throw Error();
+    source={path:file.name,sha256:Array.from(new Uint8Array(digest),x=>x.toString(16).padStart(2,'0')).join('')};
+    plane.style.width=(69*image.naturalWidth/image.naturalHeight)+"vh";plane.hidden=false;$('empty').hidden=true;
+    $('size').textContent=image.naturalWidth+' × '+image.naturalHeight+' PX';
+    refresh();
+  } catch {
+    if(id===serial)message('Could not read this image. Use a local browser and a file up to 32 megapixels.',true);
+  }
+}
+$('open').onclick=()=>$('file').click();
+$('file').onchange=e=>{openFile(e.target.files[0]);e.target.value=''};
+$('workspace').ondragover=e=>e.preventDefault();
+$('workspace').ondrop=e=>{e.preventDefault();openFile(e.dataTransfer.files[0])};
+$('mode').onchange=()=>{start=null;selected=roles()[0];refresh()};
+$('clear').onclick=()=>{delete boxes[selected];refresh()};
+function point(e) {
+  const r=plane.getBoundingClientRect();
+  const px=(x,n)=>Math.round(Math.max(0,Math.min(1,x))*n);
+  return [px((e.clientX-r.left)/r.width,image.naturalWidth),px((e.clientY-r.top)/r.height,image.naturalHeight)];
+}
+function bounds(e) {
+  const [x,y]=point(e),[a,b]=start;
+  return [Math.min(x,a),Math.min(y,b),Math.max(x,a),Math.max(y,b)];
+}
+plane.onpointerdown=e=>{
+  if(!source || !e.isPrimary || e.button!==0)return;
+  plane.setPointerCapture(e.pointerId);start=point(e);
+};
+plane.onpointermove=e=>{if(start && e.isPrimary)overlay(bounds(e))};
+plane.onpointercancel=()=>{start=null;overlay()};
+plane.onpointerup=e=>{
+  if(!start || !e.isPrimary)return;
+  const box=bounds(e), [x,y,r,b]=box;
+  start=null;
+  if(x>=r||y>=b){overlay();message('Drag a larger rectangle.',true);return}
+  for(const k of roles()){
+    if(!boxes[k]||k===selected)continue;
+    const [left,top,right,bottom]=boxes[k];
+    if(r>left && x<right && b>top && y<bottom){
+      overlay();message('Overlaps '+labels[k]+'. Draw the panel again.',true);return;
+    }
+  }
+  boxes[selected]=box;refresh();
+};
+$('save').onclick=()=>{
+  const kind=$('mode').value;
+  const layout=kind==='portrait'?{box:boxes.original}:{boxes:Object.fromEntries(roles().filter(k=>boxes[k]).map(k=>[k,boxes[k]]))};
+  const asset={asset_id:'asset_'+kind,...source,rights:{id:'pending',origin:'unknown',h3_derived:null,preprocessing:'hold',valid_through:null},...layout};
+  const data={schema:'kao2koe.m2.2.input.v1',characters:[{character_id:'ch_01',family_id:'fam_01',split:'development',[kind]:asset}]};
+  const link=document.createElement('a');
+  link.href=URL.createObjectURL(new Blob([JSON.stringify(data,null,2)+'\n'],{type:'application/json'}));
+  link.download=kind+'-draft.json';link.click();
+  setTimeout(()=>URL.revokeObjectURL(link.href),2000);
+};
+refresh();
+</script>
+</html>
