@@ -4,6 +4,8 @@
 
 [Aggregate results](comparison.json) · [Prompt planner](../../src/kao2koe/auditions.py) · [Paired analysis](../../src/kao2koe/presentation.py) · [Tests](../../tests/test_presentation.py) · [M2.6 baseline](../m2_6_compatibility/README.md)
 
+[M2.8 follow-up](../m2_8_casting/README.md) uses a private review of these pairs to test age cues, acting directions and a second selection rule.
+
 ## Main comparison
 
 Each column covers the same 24 characters, with three directions per character. The last column uses the ordinary take selector, which chose the same seed as M2.6 in 29 of 72 slots. The middle column uses the original seed in all 72.

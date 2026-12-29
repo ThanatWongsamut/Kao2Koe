@@ -4,6 +4,8 @@
 
 Kao2Koe explores how to cast a voice from an anime illustration, a realistic portrait, or a character sheet (設定資料). The goal is to let creators audition several original voices, pick one, and keep that character recognizable across languages and scenes.
 
+**M2.8 · Age, personality and voice variety** — [Paired comparison and private reviewer](experiments/m2_8_casting/README.md). We used 72 prior listening choices to revise prompts and produced 216 new takes for 24 characters. With the original selector, estimated age error fell from 20.94 to 16.85 years. The experimental selector matched more requested tempos and pitch orders. Perceived personality and variety still need listening judgments.
+
 **M2.7 · Gender-aware voice generation** — [Paired results and reproduction](experiments/m2_7_presentation/README.md). An explicit, optional VoxCPM2 cue increased characters with a presentation-aligned candidate from 17 to 22 of 24. Possible mismatches fell from 20 to 2 of 72, with 25 uncertain. Median speaker similarity within trios also rose. Human preference remains untested.
 
 **M2.6 · Character–voice compatibility** — [Results and review method](experiments/m2_6_compatibility/README.md). Across 24 synthetic characters, 17 had a candidate aligned with a provisional presentation target and seven had one ranked first. The automated screen flagged 20 of 72 clips for possible gender mismatch and left 28 uncertain. Listener preference remains open.

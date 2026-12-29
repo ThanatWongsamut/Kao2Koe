@@ -1,4 +1,4 @@
-"""M2.5 and M2.7 private voice-design auditions from a reviewed M2.4 description report."""
+"""M2.5, M2.7 and M2.8 private voice-design auditions from a reviewed M2.4 description report."""
 
 import argparse
 from collections import Counter
@@ -48,6 +48,11 @@ def plan(report, review):
     if guided:
         require(isinstance(targets, dict) and set(targets) == set(ids),
                 "each character needs an explicit presentation target or open")
+    feedback = grants.get("casting")
+    if "casting" in grants:
+        require(guided and isinstance(feedback, dict) and set(feedback) == set(ids)
+                and grants.get("scope") == "private_local_feedback_auditions"
+                and grants.get("reviewer") and grants.get("evidence"), "invalid casting review")
     jobs, cells = [], Counter()
     for i, case in enumerate(cases):
         cid = case["character_id"]
@@ -63,12 +68,18 @@ def plan(report, review):
         choices = case["choices"]
         require(len(choices) == 3 and {d["register"] for d in choices} == set(REGISTERS),
                 "expected three distinct pitch registers")
+        if feedback is not None:
+            require(set(feedback[cid]) == {d["id"] for d in choices}, "missing reviewed direction")
         for slot, choice in enumerate(choices):
             direction = library[choice["id"]]
             require(all(choice[k] == v for k, v in direction.items())
                     and choice["prompts"] == prompts(direction["voice"], data["lines"]),
                     "changed voice prompt")
             prompt = with_presentation(choice["prompts"][lang], targets.get(cid, "open"))
+            if feedback is not None:
+                from .casting import design
+                text = design(direction, targets[cid], feedback[cid][direction["id"]])
+                prompt = prompts(text, data["lines"])[lang]
             for take in range(ATTEMPTS):
                 seed = 250000 + i * 100 + slot * 10 + take
                 jobs.append(dict(clip=f"{cid}_{slot+1}_{take+1}", character=cid, domain=grant["domain"],
@@ -76,6 +87,8 @@ def plan(report, review):
                                  seed=seed, prompt=prompt, line=data["lines"][lang]))
     require(len(cells) == 6 and set(cells.values()) == {4}, "unbalanced language slots")
     schema = "kao2koe.m2.7.jobs.v1" if guided else "kao2koe.m2.5.jobs.v1"
+    if feedback is not None:
+        schema = "kao2koe.m2.8.jobs.v1"
     return dict(schema=schema, descriptions_sha256=fingerprint,
                 review_sha256=grant_sha, model=VOX, jobs=jobs)
 

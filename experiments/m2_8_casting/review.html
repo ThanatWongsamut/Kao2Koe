@@ -1,0 +1,159 @@
+<!doctype html>
+<html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src data:; media-src data:; style-src 'unsafe-inline'; script-src 'unsafe-inline'">
+<title>Kao2Koe · Paired auditions</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#f5f4ee;color:#172d32;font:15px/1.45 system-ui,sans-serif}
+main{margin:auto;max-width:1200px;padding:26px}
+header,nav,.row,footer,.tools{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}
+h1,h2,p{margin:0}h1{font:500 clamp(30px,4vw,44px) Georgia;letter-spacing:-1px}
+small,.muted{font-size:13px;color:#516568}small.brand{font:bold 12px system-ui;letter-spacing:2px;color:#007065}
+button,select,textarea{font:inherit;padding:8px 12px;border:1px solid #cdd6d3;border-radius:9px;background:#fff;color:inherit;cursor:pointer;max-width:100%}
+button:hover,select:hover{border-color:#20776b}
+#save,button[aria-current=true]{background:#164f47;color:white;border-color:#164f47}
+nav{margin:20px 0 12px}#strip{display:grid;grid-template-columns:repeat(12,1fr);gap:5px;margin-bottom:20px}
+#strip button{font-size:13px;padding:6px 0}
+#body{display:grid;grid-template-columns:minmax(235px, .75fr) minmax(0,2fr);gap:20px}
+aside{background:#e1ebe5;border-radius:18px;padding:18px;align-self:start}
+img{width:100%;display:block;aspect-ratio:1;object-fit:cover;border-radius:10px;margin:12px 0}
+#line{font-size:18px;margin:12px 0}#notes{width:100%;cursor:text;resize:vertical;margin-top:12px}
+article{background:white;padding:14px 18px;border-radius:16px;margin-bottom:12px;box-shadow:0 1px 3px #1633310a}
+article strong{font-size:17px}.voices{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:15px;margin:10px 0 0}
+audio{display:block;width:100%;height:36px;margin:6px 0}
+.tag{font-size:12px;border-radius:6px;padding:3px 7px;background:#edece6}
+.aligned{background:#d8f3e4;color:#14563d}.mismatch{background:#fbe0d2;color:#843818}
+section{min-width:0}label{font-size:14px}article select{padding:4px 8px}
+#hint{font-size:14px;margin:0 0 12px}footer{border-top:1px solid #ced7ce;padding:10px 0}
+@media(max-width:945px){#strip{grid-template-columns:repeat(8,1fr)}#body{grid-template-columns:1fr}aside{display:grid;grid-template-columns:200px 1fr;gap:16px}img{margin:0}}
+@media(max-width:640px){main{padding:14px}#strip{grid-template-columns:repeat(6,1fr)}.voices,aside{grid-template-columns:1fr}img{max-width:260px;margin:auto}article{padding:12px}.voices{gap:8px}}
+#overview{margin:0 0 14px;padding:10px;background:#fff;border-radius:12px}
+summary{cursor:pointer}#stats{overflow:auto}
+table{width:100%;text-align:left;font-size:14px;white-space:nowrap;border-collapse:collapse}td,th{padding:5px;border-bottom:1px solid #e1e8e3}
+td button{padding:3px 10px}
+.extras{margin-top:10px;justify-content:flex-start;gap:6px 15px}.extras select{font-size:13px}.extras label{font-size:13px}#diversity{margin-top:14px}#diversity select{padding:5px 8px}
+@media(min-width:946px){aside{position:sticky;top:10px}}@media(max-width:640px){.extras label{display:flex;width:100%;justify-content:space-between}}
+</style>
+<main>
+<header><div><small class="brand">KAO2KOE &nbsp; / &nbsp; 02.08</small><h1>Cast the character</h1></div>
+<div class="tools"><small id="progress"></small><button id="save">Export choices ↓</button></div></header>
+<nav><div class="tools"><select aria-label="Filter characters" id="filter"><option value="all">All characters</option><option>Thai</option><option>English</option><option>Japanese</option><option>Anime</option><option>Realistic</option></select>
+<label><input id="blind" type="checkbox" checked> Hide versions and checks</label></div>
+<div><button id="prev">← Previous</button> <button id="next">Next →</button></div></nav>
+<div id="strip"></div><p id="hint"></p><details id="overview" hidden><summary>All 24 characters · automated review</summary><div id="stats"></div></details>
+<div id="body"><aside><img id="portrait" alt="Synthetic character"><div>
+<div class="row"><h2 id="id"></h2><span id="meta"></span></div><p id="brief"></p><p id="line"></p>
+<small>Choose the better character fit in each pair. Compare the three voices on each side for variety.</small>
+<div id="diversity"></div>
+<textarea id="notes" aria-label="Notes" rows="3" placeholder="Notes about presentation, character, pacing or pronunciation"></textarea>
+</div></aside><section id="pairs"></section></div>
+<footer><small>Private · Synthetic portraits and voices · Offline playback</small><small id="status">Export to keep a copy of your choices.</small></footer>
+<details><summary>About this comparison</summary>
+<p>The letter follows the original casting slot. Both versions use the same script. M2.8 adds age and personality direction, changes some deliveries based on the previous review, and adjusts take selection. The new brief is a suggested interpretation. Judge overall fit against the portrait. Previews are level-matched per pair.</p>
+<p>Age estimates refer to an audio model trained outside this pilot. They can be inaccurate. The presentation labels describe similarity to groups of synthetic voices. “Uncertain” means the result depends on the encoder or comparison pool. Register compares pitch within each version’s trio. The brief is a starting point. Listen for the voice you’d actually cast.</p></details>
+</main><script>
+const data=/*PRIVATE_DATA*/[], el=id=>document.getElementById(id), langs={th:'Thai',en:'English',ja:'Japanese'},
+ key='Kao2Koe28-'+data.map(c=>c.pairs[0].voices[1].sha256.slice(0,8)).join('');
+let reviews={},list=data,i=0;
+try{reviews=JSON.parse(localStorage.getItem(key)||'{}')}catch{}
+const record=c=>reviews[c.id]??={picks:{},age:{},personality:{},reason:{},variety:{},notes:''};
+const count=c=>Object.values(record(c).picks).filter(x=>x).length;
+function progress(){
+ el('progress').textContent=data.reduce((n,c)=>n+count(c),0)+' of 72 pairs rated';
+ Array.from(el('strip').children).forEach((b,j)=>b.textContent=list[j].id+(count(list[j])===3?' ✓':''))
+}
+function save(){
+ try{localStorage.setItem(key,JSON.stringify(reviews));el('status').textContent='Saved in this browser. Export for a separate copy.'}
+ catch{el('status').textContent='Browser storage unavailable. Export before closing.'}
+ progress()
+}
+function check(c,j){
+ const voices=c.pairs.map(p=>p.voices[j]);
+ const error=voices.reduce((n,v)=>n+v.error_years,0)/3;
+ const flags=voices.filter(v=>v.presentation==='mismatch').length;
+ return [error.toFixed(1)+' y', flags,voices[0].wavlm_panel_mean.toFixed(2)]
+}
+function overview(){
+ const table=document.createElement('table');
+ table.innerHTML='<tr><th>ID</th><th>Language</th><th>Target</th><th>Age error · 2.7 → 2.8</th><th>Flags · 2.7 → 2.8</th><th>WavLM similarity ↓</th></tr>';
+ for(const c of data){
+ const row=table.insertRow(),button=document.createElement('button');button.textContent=c.id;
+ button.onclick=()=>{el('filter').value='all';list=data;i=data.indexOf(c);el('overview').open=false;render()};
+ row.insertCell().append(button);
+ const b=check(c,0),n=check(c,1);
+ for(const text of [langs[c.language],c.target,b[0]+' → '+n[0],b[1]+' → '+n[1],b[2]+' → '+n[2]])row.insertCell().textContent=text
+ }
+ el('stats').replaceChildren(table)
+}
+function rating(select,options,values,key,blind,review){
+ for(const [k,v] of options)select.add(new Option(v,k));
+ select.value=values[key]?.choice||'';
+ select.onchange=()=>{
+  if(select.value)values[key]={choice:select.value,hiddenAtChoice:blind,previouslyRevealed:!!review.revealed};
+  else delete values[key];
+  save()
+ }
+}
+function render(){
+ const c=list[i], r=record(c), blind=el('blind').checked;
+ el('hint').textContent=blind?'First and Second stay consistent across A, B and C for this character. The order changes between characters.':'Left is M2.7. Right is M2.8. Automated presentation checks are provisional.';
+ el('overview').hidden=blind;
+ if(!blind)r.revealed=true
+ el('strip').replaceChildren();
+ list.forEach((x,j)=>{const b=document.createElement('button');b.setAttribute('aria-current',j===i);b.onclick=()=>{i=j;render()};el('strip').append(b)});
+ el('portrait').src=c.image;el('id').textContent=c.id;el('meta').textContent=langs[c.language]+' · '+c.domain;
+ el('brief').textContent='Age '+c.age+' · '+(c.target==='F'?'Feminine':'Masculine')+' target';
+ el('line').textContent=c.line;el('notes').value=r.notes;
+ el('pairs').replaceChildren();
+ for(const pair of c.pairs){
+ const a=document.createElement('article'),vs=pair.voices.slice();
+ if(blind&&pair.flip)vs.reverse();
+ a.innerHTML='<div class="row"><strong></strong><label>Better fit &nbsp;<select></select></label></div><div class="voices"></div>';
+ a.querySelector('strong').textContent=pair.letter+' · '+pair.voices[1].role;
+ a.querySelector('label').firstChild.textContent='Overall fit ';
+ const s=a.querySelector('select');
+ const label=j=>blind?['First','Second'][j]:vs[j].version;
+ const choices=[['','Undecided'],[vs[0].version,label(0)],[vs[1].version,label(1)],['tie','Tie'],['neither','Neither']];
+ rating(s,choices,r.picks,pair.letter,blind,r);
+ const extras=document.createElement('div');extras.className='tools extras';
+ extras.innerHTML='<label>Age fit <select></select></label><label>Personality <select></select></label><label>Main issue <select></select></label>';
+ const controls=extras.querySelectorAll('select');
+ rating(controls[0],choices,r.age,pair.letter,blind,r);
+ rating(controls[1],choices,r.personality,pair.letter,blind,r);
+ const reasons=['Age','Personality','Presentation','Pitch','Too similar','Pronunciation','Audio quality','Other'];
+ rating(controls[2],[['','—'],...reasons.map(x=>[x,x])],r.reason,pair.letter,blind,r);a.append(extras);
+ if(pair.letter==='A'){
+ el('diversity').innerHTML='<label>More distinct trio <select></select></label>';
+ rating(el('diversity').querySelector('select'),choices,r.variety,'trio',blind,r)
+ }
+ vs.forEach((v,j)=>{
+ const box=document.createElement('div');
+ box.innerHTML='<div class="row"><b></b><span></span></div><audio controls preload="metadata"></audio>';
+ box.querySelector('b').textContent=label(j);
+ const audio=box.querySelector('audio');audio.src=v.audio;audio.setAttribute('aria-label',pair.letter+' '+label(j));
+ audio.onplay=()=>document.querySelectorAll('audio').forEach(x=>{if(x!==audio)x.pause()});
+ if(!blind){
+ const badge=box.querySelector('span');badge.className='tag '+v.presentation;
+ badge.textContent=v.presentation==='mismatch'?'Possible mismatch':v.presentation;
+ const small=document.createElement('small');small.textContent='Estimated age '+Math.round(v.age_estimate)+' · '+(v.hz?Math.round(v.hz)+' Hz':'Pitch unavailable')+' · register '+v.register_check+(v.technical_flag?' · check audio':'')+(v.asr_review?' · check wording':'');
+ box.append(small)}
+ a.querySelector('.voices').append(box)});
+ el('pairs').append(a)
+ }
+ if(blind)progress();else save()
+}
+el('notes').oninput=e=>{record(list[i]).notes=e.target.value;save()};
+el('filter').onchange=e=>{const f=e.target.value;list=data.filter(c=>f==='all'||f===langs[c.language]||f.toLowerCase()===c.domain);i=0;render()};
+el('blind').onchange=render;
+for(const [id,d] of [['prev',-1],['next',1]])el(id).onclick=()=>{i=(i+d+list.length)%list.length;render()};
+el('save').onclick=()=>{
+ const review=data.map(c=>({id:c.id,...record(c),pairs:c.pairs.map(p=>({letter:p.letter,versions:p.voices.map(v=>({version:v.version,sha256:v.sha256}))}))}));
+ const a=document.createElement('a');a.download='Kao2Koe-M2.8-private-review.json';
+ a.href=URL.createObjectURL(new Blob([JSON.stringify({schema:'kao2koe.private28',review},null,2)],{type:'application/json'}));
+ a.click();setTimeout(()=>URL.revokeObjectURL(a.href),3000)
+};
+if(data.length){overview();render()}else{
+ el('hint').textContent='Build this template with the private paired results first.';
+ document.querySelectorAll('nav,#body,header .tools').forEach(node=>node.style.display='none')
+}
+</script></html>
