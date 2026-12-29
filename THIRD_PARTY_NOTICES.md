@@ -13,6 +13,8 @@ These summaries help contributors choose appropriate inputs and dependencies. Th
 
 ## Optional image generation
 
+[M2.1](experiments/m2_1_characters/README.md) used OpenAI’s built-in image generation tool for private synthetic portrait intake. The exact model revision was unavailable. Check the applicable [Terms of Use](https://openai.com/policies/terms-of-use/) or [Services Agreement](https://openai.com/policies/services-agreement/), including restrictions on developing competing models, before any downstream use. The repository distributes no portraits and grants no license to them.
+
 [MiniMax H3-Image](https://huggingface.co/MiniMaxAI/MiniMax-H3-Image) has its own [Community License Agreement and Acceptable Use Policy](https://huggingface.co/MiniMaxAI/MiniMax-H3-Image/blob/main/LICENSE). A creator can supply an original image or an independently prepared sheet without using this model.
 
 - **Model improvement.** Section V.3 restricts using H3-Image, its outputs, or its results to improve other AI models. Its exception concerns H3-Image and its own model derivatives. Kao2Koe excludes H3-Image material from model development as described in the [data policy](docs/data-policy.md).

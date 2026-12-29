@@ -1,0 +1,26 @@
+{
+  "schema": "kao2koe.m2.1.v1",
+  "characters": 24,
+  "original_views": 24,
+  "audition_slots": {
+    "anime": {
+      "th": 4,
+      "en": 4,
+      "ja": 4
+    },
+    "realistic": {
+      "th": 4,
+      "en": 4,
+      "ja": 4
+    }
+  },
+  "square_edge_px": [
+    1254
+  ],
+  "distinct_pixel_arrays": 24,
+  "pairs_checked": 276,
+  "min_dhash_distance": 7,
+  "pairs_at_most_5_bits_apart": 0,
+  "pending_review": 24,
+  "approved_for_training": 0
+}
