@@ -16,7 +16,7 @@ A creator uploads an anime illustration, a realistic portrait or a character she
 |---|---|---|
 | MiniMax H3-Image | Prepare an optional consistent sheet for a creator who has only a single image, where terms permit | Nothing |
 | SigLIP 2 Base, 512 px | Extract features independently from the original and individual views | Frozen |
-| Voice design baseline | A vision-language model describes three possible voices. VoxCPM2 reads the same audition line for each | Nothing |
+| Voice design baseline | SigLIP 2 ranks written voice directions by their visual cues. VoxCPM2 reads a shared audition line | Nothing |
 | Image-to-voice adapter | Translate visual features and a casting choice into a short sequence VoxCPM2 can read | Only this network and its small prediction heads |
 | VoxCPM2 | Synthesize auditions, then reuse the approved WAV for dialogue | Frozen, including the audio encoder and decoder |
 | Confucius4-TTS and OmniVoice | Compare cross-language transfer using identical reference clips | Evaluation only |
@@ -65,7 +65,9 @@ These are independent collection targets. Start small. The 600-character set is 
 
 **M2.2 preprocessing.** The [offline pipeline](../experiments/m2_2_preprocessing/README.md) accepts a portrait, a defined grid or individual panel boxes. It preserves all available crops and a missing-view mask. When a portrait accompanies six panels, the combined input keeps the portrait and the first five available panel roles. Sheet-only input retains all six. This provisional ordering keeps the encoder budget fixed. We verified geometry on test patterns.
 
-**M2.3 visual features.** The [frozen SigLIP 2 extractor](../experiments/m2_3_siglip/README.md) saves one 768-dimensional pooled vector per selected view and a unit-length copy for cosine comparisons. The four M2.2 test cases yielded 16 vectors with reproducible CPU output. This technical check leaves feature extraction on approved character artwork and human casting judgments open. M2.4 will examine written voice descriptions as a casting baseline.
+**M2.3 visual features.** The [frozen SigLIP 2 extractor](../experiments/m2_3_siglip/README.md) saves one 768-dimensional pooled vector per selected view and a unit-length copy for cosine comparisons. The four M2.2 test cases yielded 16 vectors with reproducible CPU output. This technical check leaves feature extraction on approved character artwork and human casting judgments open.
+
+**M2.4 written baseline.** The [description experiment](../experiments/m2_4_descriptions/README.md) compares the selected views with two written visual cues per direction and keeps one option each from low, middle and high registers. The bank links visual cues to 12 original voice descriptions by hand. Chime led eight of ten geometric test cases. Before interpreting casting results, check for overuse of a few directions and compare against shuffled images. M2.5 will test three candidates per independently cleared character. Use identical audition lines and check for near-duplicate voices and pronunciation errors before asking listeners to judge fit.
 
 ### How to obtain usable pairings
 

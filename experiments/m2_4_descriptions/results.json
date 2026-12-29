@@ -1,0 +1,62 @@
+{
+  "bank_sha256": "bfefdcfbad90144f95994f432bba6fb20d34ae52ac6f52f755fdbb2610f252f5",
+  "cases": 10,
+  "prompt_entries": 90,
+  "first_choices": {
+    "chime": 8,
+    "pulse": 1,
+    "breeze": 1
+  },
+  "ranked_directions": {
+    "portrait/portrait": [
+      "chime",
+      "linen",
+      "hush"
+    ],
+    "grid/sheet": [
+      "chime",
+      "hush",
+      "wry"
+    ],
+    "partial/sheet": [
+      "chime",
+      "hush",
+      "wry"
+    ],
+    "both/portrait": [
+      "chime",
+      "hush",
+      "wry"
+    ],
+    "both/sheet": [
+      "chime",
+      "hush",
+      "wry"
+    ],
+    "both/combined": [
+      "chime",
+      "hush",
+      "wry"
+    ],
+    "R1/portrait": [
+      "pulse",
+      "chime",
+      "wry"
+    ],
+    "R2/portrait": [
+      "breeze",
+      "glow",
+      "velvet"
+    ],
+    "R3/portrait": [
+      "chime",
+      "hush",
+      "linen"
+    ],
+    "R4/portrait": [
+      "chime",
+      "hush",
+      "wry"
+    ]
+  }
+}

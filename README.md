@@ -4,6 +4,8 @@
 
 Kao2Koe explores how to cast a voice from an anime illustration, a realistic portrait, or a character sheet (設定資料). The goal is to let creators audition several original voices, pick one, and keep that character recognizable across languages and scenes.
 
+**M2.4 · Image-to-voice descriptions** — [Run the casting baseline](experiments/m2_4_descriptions/README.md). Frozen SigLIP 2 ranks 12 written directions, returning three VoxCPM2 prompts per language for each input case. One direction led 8 of 10 geometric cases. Three test clips rendered successfully, with a Thai transcription discrepancy. Character fit remains untested.
+
 **M2.3 · SigLIP 2 features** — [Run the frozen image encoder](experiments/m2_3_siglip/README.md). Extract a 768-value vector for each selected portrait or panel. Two CPU runs on 16 geometric test images produced identical caches. Character images require separate feature-extraction approval.
 
 **M2.2 · Portrait and 設定資料 preprocessing** — [Run the offline example](experiments/m2_2_preprocessing/README.md) or [download the box picker](experiments/m2_2_preprocessing/mark.html). Prepare 512 × 512 views from a portrait, a regular grid or hand-marked panels. Missing views stay empty. Four geometric test cases produced 16 reproducible PNGs.

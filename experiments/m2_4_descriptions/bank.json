@@ -1,0 +1,81 @@
+{
+  "directions": [
+    {
+      "id": "velvet",
+      "register": "low",
+      "visual": ["a portrait with a gentle smile and soft, rounded features", "a character in warm brown or amber clothes with soft flowing lines"],
+      "voice": "A low, warm adult voice with a velvety tone, relaxed vowels and an unhurried rhythm."
+    },
+    {
+      "id": "granite",
+      "register": "low",
+      "visual": ["a character with a stern gaze and a sharply outlined silhouette", "a portrait with dark angular armor or a heavy structured jacket"],
+      "voice": "A deep, resonant adult voice with a grainy edge, deliberate pauses and firm consonants."
+    },
+    {
+      "id": "hush",
+      "register": "low",
+      "visual": ["a portrait with a quiet, distant gaze and a subdued expression", "a character dressed in dark blue or gray with understated details"],
+      "voice": "A low-pitched adult voice with a soft airy texture, close conversational volume and slow, connected phrasing."
+    },
+    {
+      "id": "pulse",
+      "register": "low",
+      "visual": ["a character with a broad grin and a bold, animated pose", "a portrait with vivid red or orange clothing and strong contrasts"],
+      "voice": "A low adult voice with a bright brassy ring, punchy syllables and a lively, quick rhythm."
+    },
+    {
+      "id": "linen",
+      "register": "middle",
+      "visual": ["a portrait with a relaxed expression and a natural comfortable pose", "a character in casual green or earth-tone clothes with simple shapes"],
+      "voice": "A clear mid-range adult voice with a warm, lightly textured tone and an easy conversational pace."
+    },
+    {
+      "id": "precision",
+      "register": "middle",
+      "visual": ["a portrait with an attentive gaze and neatly arranged hair", "a character in a tailored uniform with a high collar and crisp geometric details"],
+      "voice": "An even mid-pitched adult voice with a focused, clean tone, precise diction and measured timing."
+    },
+    {
+      "id": "wry",
+      "register": "middle",
+      "visual": ["a character with an asymmetric smile and one raised eyebrow", "a portrait with an off-center hairstyle and unusual contrasting accessories"],
+      "voice": "A mid-range adult voice with a dry, slightly nasal timbre, clipped phrases and a small playful lift at the end."
+    },
+    {
+      "id": "glow",
+      "register": "middle",
+      "visual": ["a portrait with a welcoming smile and expressive eyes", "a character with soft curls and flowing clothing in violet or rose"],
+      "voice": "A mellow mid-pitched adult voice with a rounded, silky tone, gentle pitch movement and a steady flowing pace."
+    },
+    {
+      "id": "spark",
+      "register": "high",
+      "visual": ["a character with a wide smile and an energetic, forward-leaning pose", "a portrait with vivid yellow accents and a bold, sporty outfit"],
+      "voice": "A bright high-pitched adult voice with a light metallic ring, clear attacks and a quick bouncing rhythm."
+    },
+    {
+      "id": "breeze",
+      "register": "high",
+      "visual": ["a portrait with a slight smile and a delicate, serene expression", "a character in pastel colors with fine, airy details and soft edges"],
+      "voice": "A soft higher-pitched adult voice with a breathy texture, smooth transitions and a gentle, slower pace."
+    },
+    {
+      "id": "chime",
+      "register": "high",
+      "visual": ["a portrait with a steady, direct gaze and an upright pose", "a character dressed in blue or teal with clean, simple lines"],
+      "voice": "A higher-register adult voice with a bell-like clarity, crisp consonants and calm, regular pacing."
+    },
+    {
+      "id": "reed",
+      "register": "high",
+      "visual": ["a character with wide curious eyes and a tilted head", "a portrait with tousled hair and playful patterned clothing"],
+      "voice": "A high, reedy adult voice with a fine raspy edge, varied phrase lengths and a curious rising inflection."
+    }
+  ],
+  "lines": {
+    "th": "วางกุญแจไว้บนโต๊ะข้างประตูแล้วนะ",
+    "en": "I left the keys on the table by the door.",
+    "ja": "鍵はドアのそばのテーブルに置いておいたよ。"
+  }
+}
