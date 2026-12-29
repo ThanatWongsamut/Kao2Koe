@@ -1,0 +1,38 @@
+{
+  "encoder": "microsoft/wavlm-base-plus-sv",
+  "revision": "feb593a6c23c1cc3d9510425c29b0a14d2b07b1e",
+  "dimension": 512,
+  "python": "3.12.12",
+  "platform": "Darwin-arm64",
+  "versions": {
+    "torch": "2.14.0",
+    "transformers": "5.16.1",
+    "numpy": "2.5.2",
+    "scipy": "1.18.1",
+    "soundfile": "0.14.0"
+  },
+  "design_sha256": "ae53b3178fe209de694132bd27dadf71ffdac15a13f2f92f8dee2250c4bdc09b",
+  "groups": {
+    "all": {
+      "n": 36,
+      "mean_cosine": 0.876807,
+      "top1_12": 23,
+      "top1_4": 30,
+      "mean_margin12": 0.038801
+    },
+    "same": {
+      "n": 12,
+      "mean_cosine": 0.939924,
+      "top1_12": 10,
+      "top1_4": 11,
+      "mean_margin12": 0.133236
+    },
+    "cross": {
+      "n": 24,
+      "mean_cosine": 0.845248,
+      "top1_12": 13,
+      "top1_4": 19,
+      "mean_margin12": -0.008416
+    }
+  }
+}

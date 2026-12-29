@@ -4,7 +4,7 @@
 
 Kao2Koe explores how to cast a voice from an anime illustration, a realistic portrait, or a character sheet (設定資料). The goal is to let creators audition several original voices, pick one, and keep that character recognizable across languages and scenes.
 
-**Current milestone** · [M1.2 — Speaker similarity](experiments/m1_2_similarity/README.md) measured the [M1.1 synthetic voice](experiments/m1_voice_identity/README.md) against its English reference. WavLM cosine similarity was 0.733 for Thai, 0.965 for English and 0.714 for Japanese in the listening set. Thai used a retry. Only English ranked the original recording ahead of both alternatives generated from the same voice description. The [research plan](docs/research-plan.md) describes how to test whether listeners recognize the speaker.
+**Current milestone** · [M1.3 — 12 synthetic voices across nine language pairs](experiments/m1_3_benchmark/README.md). WavLM ranked the intended reference first among 12 choices in **23 of 36** VoxCPM2 first takes. Same-language trials scored 10/12 and cross-language trials 13/24. English → Thai scored 0/4. These results use one neutral line per language. Blinded listening and native pronunciation review remain open.
 
 ## Run the pilot
 
@@ -26,6 +26,19 @@ python -m pip install -e '.[similarity]'
 python -m kao2koe.similarity --out runs/first-take-scores
 ```
 
+## Run the 12-voice benchmark
+
+Use the same environment with both extras installed. This run generates 12 references and 36 outputs locally. Review the [M1.3 protocol and findings](experiments/m1_3_benchmark/README.md) for the reference selection procedure and limitations.
+
+```sh
+python -m pip install -e '.[voxcpm,similarity]'
+python -m kao2koe.benchmark design
+python -m kao2koe.benchmark screen
+# Listen to the references and check runs/m1.3/screen/references.csv.
+python -m kao2koe.benchmark render
+python -m kao2koe.benchmark score
+```
+
 ## What a creator would do
 
 1. Upload a portrait or character sheet. A single image is enough to start.
@@ -42,7 +55,7 @@ For example, a creator could listen for the same speaker across these lines.
 
 ## How we plan to test it
 
-**Voice consistency comes first.** We plan to start with 12 approved reference voices, four per language. Listeners will compare the same speaker across all nine reference and output language combinations. Native speakers will also assess pronunciation and naturalness.
+**Voice consistency comes first.** The next listening study calls for 12 approved reference voices, four per language. Listeners will compare the same speaker across all nine reference and output language combinations. Native speakers will also assess pronunciation and naturalness.
 
 **Casting comes next.** A 24-character pilot will compare portraits with full character sheets. We’ll test whether a learned image adapter helps listeners find a better fit than a written voice description alone.
 

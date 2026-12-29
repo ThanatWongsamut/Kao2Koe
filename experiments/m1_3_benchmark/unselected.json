@@ -1,0 +1,56 @@
+{
+  "ja1": {
+    "voice": "ja1",
+    "seed": 13050,
+    "description": "An older Japanese woman with a low, weathered, slightly raspy voice, speaking gently in standard Japanese. Clean studio recording.",
+    "sha256": "010cb59cfe152815eb388ad897c2fcf4ae2430245c4f06a90f21ac4ff4c8bb53",
+    "seconds": 11.04
+  },
+  "ja4": {
+    "voice": "ja4",
+    "seed": 13080,
+    "description": "A young adult Japanese man with a light clear tenor voice, speaking briskly and politely in standard Tokyo Japanese. Clean studio recording.",
+    "sha256": "7c542968f2c5adc0a71e4276c6f48fe38423adc0fbd19c44d97d17155468fdeb",
+    "seconds": 7.52
+  },
+  "th1": {
+    "voice": "th1",
+    "seed": 13010,
+    "description": "A middle-aged Thai woman speaking natural Bangkok Thai, with a low smoky, slightly husky voice and calm deliberate delivery. Clean studio recording.",
+    "sha256": "ed40e77821914989386ffc2de1c31240343eebb9d27d4a0302e7974ae53463c6",
+    "seconds": 6.72
+  },
+  "ja1a": {
+    "voice": "ja1",
+    "seed": 13150,
+    "description": "A Japanese woman with a mature low, heavy and husky contralto voice. Clear and confident standard Japanese delivery. Clean studio recording.",
+    "sha256": "19a4cc113cbbe418ac6cccc1c4890f45eccd846adea163d9330b8b6bfca54eed",
+    "seconds": 8.96
+  },
+  "ja4a": {
+    "voice": "ja4",
+    "seed": 13180,
+    "description": "A young adult Japanese man with a very nasal high pitched voice. Brisk standard Japanese. Clean studio recording.",
+    "sha256": "689d375f128f905b7c5ef39ea6fa2d70b69164318ae23efe8a553cba50a3221c",
+    "seconds": 7.68
+  },
+  "th3a": {
+    "voice": "th3",
+    "seed": 13130,
+    "description": "A middle-aged Thai man with a very deep and full bass voice, confident calm delivery, speaking clear native Bangkok Thai. Clean studio recording.",
+    "sha256": "23c262368d9ba431d792a07ea1d609d51fbf9307d90c111712f0787ca4c9ef8c",
+    "seconds": 7.04
+  },
+  "ja4b": {
+    "voice": "ja4",
+    "seed": 13280,
+    "description": "一位三十岁的日本男性，说标准日语，声音浑厚有磁性，中低音，热情开朗，语速偏快，清晰的录音棚音质。",
+    "status": "Stopped after exceeding the 20-second duration limit"
+  },
+  "ja4d": {
+    "voice": "ja4",
+    "seed": 13480,
+    "description": "An adult male Japanese narrator with a deep, smooth and warm baritone voice. Clean studio recording.",
+    "status": "Backup attempt stopped when ja4c passed screening"
+  }
+}

@@ -1,0 +1,49 @@
+clip,expected,detected,exact,transcript
+en1,en,en,1,"I left my notebook by the window this morning. When I came back, there was a little sketch of a bird tucked inside."
+en1_th,th,th,0,วางคุณแจ้ไว้บนโต๊ะข้างประตูแล้วนะ
+en1_en,en,en,1,I left the keys on the table by the door.
+en1_ja,ja,ja,0,おー、鍵はドアのそばのテーブルに置いておいたよ
+en2,en,en,1,"I left my notebook by the window this morning. When I came back, there was a little sketch of a bird tucked inside."
+en2_th,th,th,0,วางคุณแจ้ไว้บนโต๊ะข้างประตูแล้วนะ
+en2_en,en,en,1,I left the keys on the table by the door.
+en2_ja,ja,ja,1,鍵はドアのそばのテーブルに置いておいたよ
+en3,en,en,1,"I left my notebook by the window this morning. When I came back, there was a little sketch of a bird tucked inside."
+en3_th,th,th,0,วางคุณแจ้ไว้บนโต๊ะ ข้างประตูแล้วนะ
+en3_en,en,en,1,I left the keys on the table by the door.
+en3_ja,ja,ja,1,鍵はドアのそばのテーブルに置いておいたよ
+en4,en,en,1,I left my notebook by the window this morning when I came back. There was a little sketch of a bird tucked inside.
+en4_th,th,th,0,วางกุญแจไว้บนตกข้างประตูแล้วนะ
+en4_en,en,en,1,I left the keys on the table by the door.
+en4_ja,ja,ja,0,うー、鍵はドアのそばのテーブルに置いておいたよ
+ja1,ja,ja,0,近所窓のそばにノートを置いておきました。戻ってみると中に小さな鳥の絵が描いてありました。
+ja1_th,th,th,1,วางกุญแจไว้บนโต๊ะข้างประตูแล้วนะ
+ja1_en,en,en,1,I left the keys on the table by the door.
+ja1_ja,ja,ja,1,鍵はドアのそばのテーブルに置いておいたよ
+ja2,ja,ja,0,緊張窓のそばにノートを置いておきました。戻ってみると中に小さな鳥の絵が描いてありました。
+ja2_th,th,th,0,วางกุญแจไว้บนตกข้างประตูแล้วนะ
+ja2_en,en,en,1,I left the keys on the table by the door.
+ja2_ja,ja,ja,1,鍵はドアのそばのテーブルに置いておいたよ
+ja3,ja,ja,0,ちみつは窓のそばにノートを置いておきました。戻ってみると、中に小さな鳥の絵が描いてありました。
+ja3_th,th,th,0,วางคุณแจ้ไว้บนโต๊ะข้างประตูแล้วนะ
+ja3_en,en,en,1,I left the keys on the table by the door.
+ja3_ja,ja,ja,1,鍵はドアのそばのテーブルに置いておいたよ
+ja4,ja,ja,0,けさ、まどのそばにノートをおいておきました。もどってみると、なかにちいさなとりのえがかいてありました。
+ja4_th,th,th,0,วางคุณแจไว้บนโต๊ะข้างประตูแล้วนะ
+ja4_en,en,en,1,I left the keys on the table by the door.
+ja4_ja,ja,ja,1,鍵はドアのそばのテーブルに置いておいたよ
+th1,th,th,0,เมื่อเช้าฉันวางสมุดไว้ข้างหน้าต่างๆ พอกลับมาก็เจอรูปนกตัวเล็กๆ อยู่ในสมุด
+th1_th,th,th,1,วางกุญแจไว้บนโต๊ะข้างประตูแล้วนะ
+th1_en,en,en,1,I left the keys on the table by the door.
+th1_ja,ja,ja,1,鍵はドアのそばのテーブルに置いておいたよ
+th2,th,th,1,เมื่อเช้าฉันวางสมุดไว้ข้างหน้าต่าง พอกลับมาก็เจอรูปนกตัวเล็กอยู่ในสมุด
+th2_th,th,th,0,กล้องกาวขวานวิว วางคุณแจ้วไว้บนโต๊ะข้างประตูแล้วนะ
+th2_en,en,en,1,I left the keys on the table by the door.
+th2_ja,ja,ja,1,鍵はドアのそばのテーブルに置いておいたよ
+th3,th,th,0,หลังสมุทธ์ไว้ข้างหน้าต่าง พอกลับมาก็เจอรูปนุกตัวเล็กอยู่ในสมุทธ์
+th3_th,th,th,0,หวังกุญแจไว้บนโต๊ะข้างประตูแล้วนะ
+th3_en,en,en,1,I left the keys on the table by the door.
+th3_ja,ja,ja,0,モリーはドアのそばのテーブルに置いておいたよ
+th4,th,th,0,เมื่อเช้าฉันวางสมุดไว้ข้างหน้าต่างๆ พอกลับมาก็เจอรูปนกตัวเล็กๆ อยู่ในสมุด
+th4_th,th,th,1,วางกุญแจไว้บนโต๊ะข้างประตูแล้วนะ
+th4_en,en,en,1,I left the keys on the table by the door.
+th4_ja,ja,ja,1,鍵はドアのそばのテーブルに置いておいたよ

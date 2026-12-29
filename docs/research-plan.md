@@ -220,6 +220,8 @@ First profile 100 training steps on the available hardware before estimating cos
 
 ### Can listeners recognize the same speaker?
 
+**Pilot evidence.** [M1.3](../experiments/m1_3_benchmark/README.md) tested the neutral line in all nine directions with 12 synthetic voices. A speaker encoder retrieved the intended voice from 12 references in 13 of 24 cross-language trials. Prioritize English → Thai in the listening study below. The listener results table remains open because this automated task has different candidates and scoring.
+
 1. Collect 12 clean, authorized reference clips from distinct speakers, four per source language. Start with 8–10 seconds of neutral speech each, with exact transcripts. Include similar-sounding speakers for a challenging comparison.
 2. Start with VoxCPM2 in reference mode and [Confucius4-TTS](https://github.com/netease-youdao/Confucius4-TTS). Supply identical reference recordings and scripts. Keep [OmniVoice](https://github.com/k2-fsa/OmniVoice) as a third comparison if the first two disagree or miss the targets. Report whether a mode uses transcripts and keep generated references separate from human ones.
 3. Write three lines in each target language, including a neutral line, a question and a pronunciation challenge. Ask native speakers to review them. Render 12 voices × 3 target languages × 3 lines × 2 models = **216 clips**. Adding OmniVoice brings the total to 324. Count repeats after reload separately.
