@@ -1,0 +1,12 @@
+{
+  "a": {"seed": 271828},
+  "b": {"seed": 161803},
+  "c": {
+    "seed": 271828,
+    "voice_design": "An adult woman with a high, bright, slightly nasal voice, energetic rapid delivery and crisp articulation. Clean studio recording."
+  },
+  "d": {
+    "seed": 161803,
+    "voice_design": "An older adult man with a deep, gravelly bass voice, low pitch, unhurried and serious delivery. Clean studio recording."
+  }
+}

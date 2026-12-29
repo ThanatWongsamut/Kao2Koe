@@ -4,7 +4,7 @@
 
 Kao2Koe explores how to cast a voice from an anime illustration, a realistic portrait, or a character sheet (設定資料). The goal is to let creators audition several original voices, pick one, and keep that character recognizable across languages and scenes.
 
-**Current milestone** · [M1.1 — One voice, three languages](experiments/m1_voice_identity/README.md) is a runnable speech experiment. It designs a synthetic voice, saves its recording and reloads it for three new lines. The image adapter and larger listening study remain in the [research plan](docs/research-plan.md).
+**Current milestone** · [M1.2 — Speaker similarity](experiments/m1_2_similarity/README.md) measured the [M1.1 synthetic voice](experiments/m1_voice_identity/README.md) against its English reference. WavLM cosine similarity was 0.733 for Thai, 0.965 for English and 0.714 for Japanese in the listening set. Thai used a retry. Only English ranked the original recording ahead of both alternatives generated from the same voice description. The [research plan](docs/research-plan.md) describes how to test whether listeners recognize the speaker.
 
 ## Run the pilot
 
@@ -18,6 +18,13 @@ python -m kao2koe.verify --preview
 ```
 
 Listen to `runs/m1.1/preview.wav` for the unedited first takes in Thai, English, then Japanese. The [pilot observations](experiments/m1_voice_identity/results.md) explain why Thai needs a follow-up and how to reproduce it. Generated audio remains local.
+
+To score the three first takes against each other and the saved reference, run the following commands after the pilot. The [full experiment](experiments/m1_2_similarity/README.md#reproduce-the-run) also includes the listening set, alternate takes and four comparison recordings.
+
+```sh
+python -m pip install -e '.[similarity]'
+python -m kao2koe.similarity --out runs/first-take-scores
+```
 
 ## What a creator would do
 

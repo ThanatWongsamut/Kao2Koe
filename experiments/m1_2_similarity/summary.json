@@ -1,0 +1,130 @@
+{
+  "encoder": "microsoft/wavlm-base-plus-sv",
+  "revision": "feb593a6c23c1cc3d9510425c29b0a14d2b07b1e",
+  "dimension": 512,
+  "runtime": "Python 3.12.12 / Darwin arm64 / CPU",
+  "input_sha256": {
+    "reference": "5e6be3b7358cbb619cb914e94c22289ec36e2fda95bc51122c27cd5bd5475002",
+    "th": "c1fd8a881376da2bf8a7fce5ae6c70676b831800577e0e521e93d2ff62ee3a98",
+    "en": "33f99c1c92660ed2742cc31b95c83423f0b30e7744538a32295383d3a21463dc",
+    "ja": "373cc24146b5ee2b17989efd3b1730af36406b1cfc83dbc6c8c933060f8f95e6",
+    "th2": "0e0f84b2356458874b017d48085a5844df6449b8503da600d899f9243ade6162",
+    "th3": "a768811dedb14a94da9e8119516b437a40da257fbbff3335f5beef133e090838",
+    "th4": "6fb4de9bb7dc7f949ef320de047d85391a159d8c31130647dd703db7439c0940",
+    "th5": "f4ff91ee20bbf6d3dd296ed2908bd81ac1025dc9d38990ca56932f3686ade876",
+    "ja2": "f126f381d0d5e37203df001705bc987ac3165d21c706019db6f2c8e0638d6490",
+    "th6": "a8b5c72246513260b7cfb87d815ad601feeeb016397aa92345c139f39801a5c5",
+    "th7": "2bd140b74895a58d260740d95171636ed28a9884fde53d9994be77ac16d68ecf",
+    "th8": "b3d614eb2d04d45b6f22d917d23c5dfe7967935af0bc6065ac706e9b4030d790",
+    "control_a": "e5581427a14faf600d9a75b1d8d8419957145ba86b91cd14e516cb5b0d808b08",
+    "control_b": "02c532bceb789cb83d8cbd944f6488d66727a47fe07c22fe90031e4219dc37f0",
+    "control_c": "a82f0742e510f933ec6d5a2f7628e9e4686f6c31c9b4b5052d1262ee1ed5c035",
+    "control_d": "47c62370e6d0064ed74d7b534e17885ea10159eb17263b614ea505205d6a8545"
+  },
+  "versions": {
+    "torch": "2.14.0",
+    "transformers": "5.16.1",
+    "numpy": "2.5.2",
+    "scipy": "1.18.1",
+    "soundfile": "0.14.0"
+  },
+  "duration_s": {
+    "reference": 6.72,
+    "th": 3.36,
+    "en": 3.36,
+    "ja": 4.16,
+    "th2": 2.08,
+    "th3": 2.88,
+    "th4": 1.76,
+    "th5": 3.52,
+    "ja2": 4.0,
+    "th6": 2.88,
+    "th7": 2.4,
+    "th8": 2.56,
+    "control_a": 7.68,
+    "control_b": 9.6,
+    "control_c": 4.8,
+    "control_d": 8.0
+  },
+  "reference_sha256": "5e6be3b7358cbb619cb914e94c22289ec36e2fda95bc51122c27cd5bd5475002",
+  "full": {
+    "first": {
+      "clips": [
+        "th",
+        "en",
+        "ja"
+      ],
+      "mean_reference": 0.79776,
+      "mean_between_outputs": 0.796431,
+      "margin_vs_same_brief": {
+        "th": -0.060011,
+        "en": 0.005221,
+        "ja": -0.002422
+      },
+      "margin_vs_changed_brief": {
+        "th": 0.109806,
+        "en": 0.195459,
+        "ja": 0.037673
+      }
+    },
+    "listening": {
+      "clips": [
+        "th7",
+        "en",
+        "ja"
+      ],
+      "mean_reference": 0.803725,
+      "mean_between_outputs": 0.804019,
+      "margin_vs_same_brief": {
+        "th7": -0.04631,
+        "en": 0.005221,
+        "ja": -0.002422
+      },
+      "margin_vs_changed_brief": {
+        "th7": 0.136337,
+        "en": 0.195459,
+        "ja": 0.037673
+      }
+    }
+  },
+  "center_2s": {
+    "first": {
+      "clips": [
+        "th",
+        "en",
+        "ja"
+      ],
+      "mean_reference": 0.753882,
+      "mean_between_outputs": 0.800895,
+      "margin_vs_same_brief": {
+        "th": -0.12997,
+        "en": -0.002203,
+        "ja": -0.207178
+      },
+      "margin_vs_changed_brief": {
+        "th": 0.004647,
+        "en": 0.222638,
+        "ja": 0.031591
+      }
+    },
+    "listening": {
+      "clips": [
+        "th7",
+        "en",
+        "ja"
+      ],
+      "mean_reference": 0.742309,
+      "mean_between_outputs": 0.778766,
+      "margin_vs_same_brief": {
+        "th7": -0.161355,
+        "en": -0.002203,
+        "ja": -0.207178
+      },
+      "margin_vs_changed_brief": {
+        "th7": 0.18511,
+        "en": 0.222638,
+        "ja": 0.031591
+      }
+    }
+  }
+}
