@@ -1,0 +1,43 @@
+{
+  "raw_takes": 216,
+  "candidates": 72,
+  "languages": {
+    "th": {
+      "candidates": 24,
+      "technical_flags": 0,
+      "seconds": 58.72,
+      "review_wording": 24,
+      "medium_first": 5,
+      "medium_selected": 9,
+      "small_first": 0,
+      "small_selected": 0
+    },
+    "en": {
+      "candidates": 24,
+      "technical_flags": 0,
+      "seconds": 68.0,
+      "review_wording": 1,
+      "medium_first": 24,
+      "medium_selected": 24,
+      "small_first": 24,
+      "small_selected": 23
+    },
+    "ja": {
+      "candidates": 24,
+      "technical_flags": 0,
+      "seconds": 103.2,
+      "review_wording": 2,
+      "medium_first": 21,
+      "medium_selected": 23,
+      "small_first": 20,
+      "small_selected": 23
+    }
+  },
+  "technical_flags_raw": 5,
+  "distinct_prompts": 32,
+  "within_panel_pairs": 72,
+  "pairs_at_or_above_limit": 0,
+  "pair_limit": 0.75,
+  "max_cosine": 0.499144,
+  "median_cosine": 0.132612
+}

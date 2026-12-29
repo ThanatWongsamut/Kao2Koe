@@ -4,13 +4,15 @@
 
 Kao2Koe explores how to cast a voice from an anime illustration, a realistic portrait, or a character sheet (設定資料). The goal is to let creators audition several original voices, pick one, and keep that character recognizable across languages and scenes.
 
+**M2.5 · Voice auditions** — [Experiment and results](experiments/m2_5_auditions/README.md). We generated 216 VoxCPM2 takes for 24 synthetic characters and selected three candidates per character. Of 72 selected recordings, 27 need wording review, including all 24 Thai takes. Portraits and audio remain private.
+
 **M2.4 · Image-to-voice descriptions** — [Run the casting baseline](experiments/m2_4_descriptions/README.md). Frozen SigLIP 2 ranks 12 written directions, returning three VoxCPM2 prompts per language for each input case. One direction led 8 of 10 geometric cases. Three test clips rendered successfully, with a Thai transcription discrepancy. Character fit remains untested.
 
 **M2.3 · SigLIP 2 features** — [Run the frozen image encoder](experiments/m2_3_siglip/README.md). Extract a 768-value vector for each selected portrait or panel. Two CPU runs on 16 geometric test images produced identical caches. Character images require separate feature-extraction approval.
 
 **M2.2 · Portrait and 設定資料 preprocessing** — [Run the offline example](experiments/m2_2_preprocessing/README.md) or [download the box picker](experiments/m2_2_preprocessing/mark.html). Prepare 512 × 512 views from a portrait, a regular grid or hand-marked panels. Missing views stay empty. Four geometric test cases produced 16 reproducible PNGs.
 
-**M2.1 · Character references** — [Collection report](experiments/m2_1_characters/README.md). We collected 12 anime and 12 realistic synthetic portraits for private inspection. Each style has four planned auditions per language. All 24 files passed integrity checks. Research permissions remain pending.
+**M2.1 · Character references** — [Collection report](experiments/m2_1_characters/README.md). We collected 12 anime and 12 realistic synthetic portraits for private inspection. Each style has four planned auditions per language. All 24 files passed integrity checks. The owner subsequently verified private M2.5 audition uses. Study and training permissions remain separate.
 
 **M1 complete · Automated speech baseline** — [M1.7 final report](experiments/m1_7_validation/README.md). Across 1,080 takes of 30 new lines, the frozen selector chose 360 clips. Compared with using seed 42, matches on the separate Whisper small check rose from **154 to 179**. ECAPA retrieved the intended voice in **359/360** selected clips and WavLM in **257/360**. There were 132 review flags, including spelling differences. Native listening and second-generator evaluation remain open.
 
