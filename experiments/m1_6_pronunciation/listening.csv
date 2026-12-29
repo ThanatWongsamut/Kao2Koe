@@ -1,0 +1,37 @@
+group,number,first,second,third,clearer,note
+form,1,th1_th_keys_b_42,th1_th_keys_42,th1_th_keys_a_42,tie,"All three convey the sentence. The first two sound very similar. The third breaks it into long, separate phrases."
+form,2,en3_th_keys_b_1729,en3_th_keys_a_1729,en3_th_keys_1729,tie,All three convey the keys and the table. The middle take separates the phrases more distinctly.
+form,3,ja2_ja_time_a_1729,ja2_ja_time_b_1729,ja2_ja_time_1729,ja2_ja_time_b_1729,The middle take separates tomorrow from morning clearly. The last sounds like saa instead of a distinct asa. The first has an unusual vowel before ji.
+form,4,th4_ja_time_a_2026,th4_ja_time_2026,th4_ja_time_b_2026,tie,All three have an audible asa kuji. The last runs the words together more quickly.
+form,5,en3_th_time_2026,en3_th_time_b_2026,en3_th_time_a_2026,tie,The meeting time is clear throughout. The third take pauses noticeably after tomorrow.
+form,6,ja1_th_time_42,ja1_th_time_b_42,ja1_th_time_a_42,ja1_th_time_42,"The hour is clear in each. Tomorrow is clear in the first, reduced to a fragment in the second and preceded by extra speech in the third."
+form,7,th4_ja_shop_b_42,th4_ja_shop_a_42,th4_ja_shop_42,tie,"All three have the rice, eggs and full request. The first starts with a breath and is more emphatic."
+form,8,en2_ja_shop_b_1729,en2_ja_shop_a_1729,en2_ja_shop_1729,en2_ja_shop_b_1729,The first is closest to the rice and eggs wording. The rice sounds altered in the other two and the middle take distorts both items.
+form,9,ja1_th_shop_a_1729,ja1_th_shop_1729,ja1_th_shop_b_1729,ja1_th_shop_1729,The second sounds most fluent and clear. The first markedly stretches the vowels and the third breaks up the phrase about eggs.
+form,10,th3_th_shop_b_2026,th3_th_shop_2026,th3_th_shop_a_2026,th3_th_shop_2026,The opening consonant is weak throughout. The second connects the items most clearly. The third inserts a long pause after buy.
+form,11,en2_ja_train_2026,en2_ja_train_a_2026,en2_ja_train_b_2026,en2_ja_train_2026,The first warning is crisp. The second compresses the first word and the third starts with an extra sound and a strained syllable.
+form,12,ja4_ja_train_a_42,ja4_ja_train_b_42,ja4_ja_train_42,tie,"All convey the warning and the train clearly, with similar background hiss."
+selection,13,th1_th_keys_42,th1_th_keys_1729,,tie,"Both have a very similar key word, table and door phrase."
+selection,14,en2_th_keys_2026,en2_th_keys_42,,en2_th_keys_2026,The last two syllables sound more distinct in the first.
+selection,15,ja3_th_keys_42,ja3_th_keys_b_2026,,ja3_th_keys_b_2026,The first has an extra opening ah. The second pauses around the table word but has a cleaner start.
+selection,16,th4_th_keys_42,th4_th_keys_42,,tie,Both sound the same with a distinct pause before the location.
+selection,17,en1_ja_time_1729,en1_ja_time_42,,en1_ja_time_1729,The first separates asa and kuji. Morning sounds like soo in the second.
+selection,18,ja2_ja_time_42,ja2_ja_time_2026,,ja2_ja_time_2026,The first has saa before kuji. The second has the full asa.
+selection,19,th3_ja_time_2026,th3_ja_time_42,,th3_ja_time_2026,The first pauses then gives a distinct asa. The second sounds like saa.
+selection,20,en4_ja_time_1729,en4_ja_time_42,,en4_ja_time_1729,The first has a clearer kuji. The second has an unusual nasal sound in the hour.
+selection,21,ja1_th_time_2026,ja1_th_time_42,,ja1_th_time_2026,Both give the hour. The first articulates the opening consonant cluster more fully.
+selection,22,th2_th_time_1729,th2_th_time_42,,th2_th_time_1729,The second compresses tomorrow to an unclear sound. The first preserves the two syllables.
+selection,23,en3_th_time_2026,en3_th_time_42,,tie,"Both are clear on tomorrow and nine, with a slight difference in pitch."
+selection,24,ja4_th_time_1729,ja4_th_time_42,,tie,The second pauses after tomorrow. Both give the meeting time clearly.
+selection,25,th1_ja_shop_42,th1_ja_shop_2026,,th1_ja_shop_42,The first includes the whole request. The second cuts off during kudasai.
+selection,26,en2_ja_shop_42,en2_ja_shop_2026,,en2_ja_shop_2026,A loud extra syllable precedes the first take. The second starts with the rice word.
+selection,27,ja3_ja_shop_42,ja3_ja_shop_42,,tie,Both give the ingredients and request very similarly.
+selection,28,th4_ja_shop_42,th4_ja_shop_2026,,tie,Both have the full line with a distinct pause before the request.
+selection,29,en1_th_shop_1729,en1_th_shop_42,,tie,Both grocery lists are clear. The first stresses the rice and the second is quicker.
+selection,30,ja2_th_shop_42,ja2_th_shop_b_42,,tie,Both are intelligible with a difference in the final pitch.
+selection,31,th3_th_shop_42,th3_th_shop_42,,tie,The opening and both items sound the same.
+selection,32,en4_th_shop_42,en4_th_shop_42,,tie,Both repeat the same fast request.
+selection,33,ja1_ja_train_42,ja1_ja_train_2026,,ja1_ja_train_2026,Both warnings are clear. The first has a short extra sound at the end.
+selection,34,th2_ja_train_b_2026,th2_ja_train_42,,th2_ja_train_b_2026,Both have extra vocal sounds. The second starts abruptly and stretches the final vowel into a shout.
+selection,35,en3_ja_train_42,en3_ja_train_42,,tie,Both give the same low warning and pause.
+selection,36,ja4_ja_train_1729,ja4_ja_train_42,,tie,The first runs the last words together slightly. Both warnings are intelligible.

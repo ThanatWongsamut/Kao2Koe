@@ -1,4 +1,4 @@
-"""M1.5 experiment grid and immutable inputs."""
+"""M1.5 reference grid and paired M1.6 alternative scripts."""
 import json
 from itertools import product
 from pathlib import Path
@@ -7,6 +7,7 @@ from .benchmark import DESIGN, LANGUAGES, VOICES, collect, digest, read_json, sa
 from .encoders import BASELINE, read_table
 
 SPEC = Path("experiments/m1_5_robustness/scripts.json")
+ALTERNATIVES = Path("experiments/m1_6_pronunciation/scripts.json")
 RUN = Path("runs/m1.5")
 
 
@@ -27,6 +28,31 @@ def jobs(spec):
                    line=line["id"], seed=seed, text=line[lang])
 
 
+def variant_jobs(spec):
+    """M1.6 pairs each alternate input with the original spoken target."""
+    original = read_json(SPEC)
+    lines = {r["id"]: r for r in original["lines"]}
+    expected = {("th", "keys"), ("ja", "train"),
+                ("th", "time"), ("ja", "time"), ("th", "shop"), ("ja", "shop")}
+    pairs = [(r["target"], r["line"]) for r in spec["variants"]]
+    if len(pairs) != len(expected) or set(pairs) != expected or spec["seeds"] != original["seeds"]:
+        raise ValueError("Unexpected M1.6 design")
+    texts = set()
+    for item in spec["variants"]:
+        lang, base = item["target"], item["line"]
+        target = lines[base][lang]
+        for variant in ("a", "b"):
+            text = item[variant]
+            if not text.strip() or text in texts or text == target:
+                raise ValueError("Missing or repeated alternative")
+            texts.add(text)
+            line = base + "_" + variant
+            for voice, seed in product(VOICES, spec["seeds"]):
+                yield dict(clip=f"{voice}_{lang}_{line}_{seed}", voice=voice,
+                           source=voice[:2], target=lang, line=line, seed=seed,
+                           text=text, canonical=target, variant=variant, base=base)
+
+
 def references(folder):
     for filename in ("design.json", "clips.csv"):
         if digest(DESIGN.with_name(filename)) != BASELINE[filename]:
@@ -42,14 +68,14 @@ def references(folder):
     return clips
 
 
-def prepare(folder, run):
+def prepare(folder, run, alternatives=False):
     import torch
     import numpy as np
     from .voxcpm2 import Renderer
 
     references(folder)
-    spec = read_json(SPEC)
-    grid = list(jobs(spec))
+    spec = read_json(ALTERNATIVES if alternatives else SPEC)
+    grid = list(variant_jobs(spec) if alternatives else jobs(spec))
     run.mkdir(exist_ok=True, parents=True)
     save_json(run / "scripts.json", spec)
     model = Renderer(read_json(DESIGN), "cpu", True).model
@@ -112,8 +138,10 @@ def wait_for(path, wait):
 
 
 def checked_run(run):
-    spec = read_json(SPEC)
-    if spec != read_json(run / "scripts.json"):
+    spec = read_json(run / "scripts.json")
+    if "variants" in spec and spec == read_json(ALTERNATIVES):
+        return list(variant_jobs(spec))
+    if spec != read_json(SPEC):
         raise ValueError("Run scripts changed")
     return list(jobs(spec))
 
@@ -223,10 +251,13 @@ def main():
     parser.add_argument("--run", type=Path, default=RUN)
     parser.add_argument("--checkpoint", type=Path)
     parser.add_argument("--offline", action="store_true")
+    parser.add_argument("--alternatives", action="store_true", help="Prepare M1.6 inputs")
     parser.add_argument("--wait", action="store_true")
     args = parser.parse_args()
+    if args.alternatives and (args.phase != "prepare" or args.run == RUN):
+        parser.error("Specify prepare --alternatives with a new --run directory")
     if args.phase == "prepare":
-        prepare(args.baseline, args.run)
+        prepare(args.baseline, args.run, args.alternatives)
     elif args.phase == "decode":
         decode(args.baseline, args.run, args.wait)
     else:

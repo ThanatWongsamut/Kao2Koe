@@ -79,7 +79,7 @@ def join(folder, run):
         if info["reference_sha256"] != refs[voice] or speech["sha256"] != info["sha256"]:
             raise ValueError(f"Reference or transcript mismatch for {clip}")
         row = dict(**job, **speech, seconds=info["seconds"], at_cap=int(info["at_cap"]))
-        row.update(quality(job["text"], speech["transcript"], job["target"]))
+        row.update(quality(job.get("canonical", job["text"]), speech["transcript"], job["target"]))
         for model in MODELS:
             scores = tables[model][clip]
             if scores["sha256"] != info["sha256"]:

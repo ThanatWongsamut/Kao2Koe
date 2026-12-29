@@ -12,6 +12,7 @@ from mlx_whisper import audio, decoding, whisper
 
 from .robustness import RUN, checked_run, digest, read_json, save_json, wait_for
 
+SMALL = "9ecf779972d90ba49c06d968637d720dd632c55bbf19d441fb42bf17a411e794"
 MEDIUM = "345ae4da62f9b3d59415adc60127b97c714f32e89e936602e85993674d08dcb1"
 
 
@@ -26,11 +27,11 @@ def attention(module, q, k, v, mask=None):
     return x.transpose(0, 2, 1, 3).reshape(q.shape), None
 
 
-def load_medium(path):
+def load_model(path, expected):
     import torch
     with path.open("rb") as f:
-        if hashlib.file_digest(f, "sha256").hexdigest() != MEDIUM:
-            raise ValueError("Expected OpenAI multilingual medium checkpoint")
+        if hashlib.file_digest(f, "sha256").hexdigest() != expected:
+            raise ValueError("Unexpected Whisper checkpoint")
     state = torch.load(path, map_location="cpu", weights_only=True)
     model = whisper.Whisper(whisper.ModelDimensions(**state["dims"]), mx.float16)
     weights = []
@@ -64,13 +65,14 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--run", type=Path, default=RUN)
     parser.add_argument("--model", type=Path, default=Path.home() / ".cache/whisper/medium.pt")
+    parser.add_argument("--audit", action="store_true", help="Use multilingual small for M1.6 audit")
     parser.add_argument("--wait", action="store_true")
     args = parser.parse_args()
     grid = checked_run(args.run)
-    out = args.run / "whisper"
+    out = args.run / ("audit" if args.audit else "whisper")
     out.mkdir(exist_ok=True)
     mx.set_cache_limit(550 * 1024**2)
-    model = load_medium(args.model)
+    model = load_model(args.model, SMALL if args.audit else MEDIUM)
     for i in range(0, len(grid), 6):
         jobs = grid[i:i+6]
         paths = [args.run / "audio" / (j["clip"] + ".wav") for j in jobs]

@@ -7,7 +7,7 @@ import time
 import mlx.core as mx
 import numpy as np
 
-from .robustness import DESIGN, RUN, SPEC, VOICES, jobs, read_json
+from .robustness import DESIGN, RUN, SPEC, VOICES, checked_run, read_json
 
 DTYPE = mx.float16
 DIT = "feat_decoder.estimator."
@@ -180,14 +180,12 @@ def main():
     cfg = read_json(DESIGN)
     folder = Path(snapshot_download(cfg["model"], revision=cfg["revision"], local_files_only=True))
     run = args.run
-    spec = read_json(SPEC)
-    if spec != read_json(run / "scripts.json"):
-        raise ValueError("Run scripts changed")
+    grid = checked_run(run)
     mx.set_cache_limit(700 * 1024**2)
     start = time.monotonic()
     model = BatchModel(folder, run)
     print("Ready", time.monotonic() - start, flush=True)
-    for text, group in groupby(jobs(spec), key=lambda row: row["text"]):
+    for text, group in groupby(grid, key=lambda row: row["text"]):
         batch = list(group)
         tag = batch[0]["line"] + "_" + batch[0]["target"]
         if args.test and tag != "keys_en":

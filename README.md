@@ -4,7 +4,7 @@
 
 Kao2Koe explores how to cast a voice from an anime illustration, a realistic portrait, or a character sheet (設定資料). The goal is to let creators audition several original voices, pick one, and keep that character recognizable across languages and scenes.
 
-**Current milestone** · [M1.5 — Voice identity and pronunciation across 540 takes](experiments/m1_5_robustness/README.md). We tested the same 12 synthetic voices with five sentences per language and three seeds. ECAPA-TDNN ranked the intended voice first on **531/540** takes and WavLM on **402/540**. In 75 takes both found the right voice but the transcript still differed from the script after spelling normalization. [See the per-take results](experiments/m1_5_robustness/trials.csv).
+**Current milestone** · [M1.6 — Pronunciation and take selection](experiments/m1_6_pronunciation/README.md). We tested 432 Thai and Japanese text alternatives alongside 540 previous recordings. Choosing among three original seeds raised full-script matches on a separate Whisper checkpoint from **115 to 129 of 180** compared with seed 42. Japanese accounted for 12 of the 14 net gains. Native-speaker pronunciation ratings remain open.
 
 ## Run the pilot
 
@@ -55,6 +55,14 @@ The [M1.5 protocol](experiments/m1_5_robustness/README.md#reproduction) covers b
 ```sh
 python -m pip install -e .
 python -m unittest discover -s tests
+```
+
+## Compare text inputs and select a take
+
+The [M1.6 experiment](experiments/m1_6_pronunciation/README.md#design-and-reproducibility) compares fixed seeds, speaker ranking, three-seed selection and extra renders using alternate text. Recompute all decisions from the public transcript and score tables with the base installation.
+
+```sh
+python -m kao2koe.selection --public --out runs/m1.6-public
 ```
 
 ## What a creator would do
