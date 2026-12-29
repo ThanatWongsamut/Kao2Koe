@@ -4,6 +4,8 @@
 
 Kao2Koe explores how to cast a voice from an anime illustration, a realistic portrait, or a character sheet (設定資料). The goal is to let creators audition several original voices, pick one, and keep that character recognizable across languages and scenes.
 
+**M3.1 · Training data audit** — [Source checks, measurements and M3.2 proposal](experiments/m3_1_datasets/README.md). AItuber links 195 Japanese personas to multiple lines per voice. LAION offers 1,336 synthetic character demos with predominantly English speech. Both need artwork and independent casting judgments. We also checked 11,255 anime avatar records and 7,442 actor video–audio matches. No pairs have entered training.
+
 **M2.9 · Adaptive pitch and age cues** — [Paired results and English audio investigation](experiments/m2_9_adaptive/README.md). Across all 24 characters, estimated age error fell from 17.81 to 13.26 years and in-range voices rose from 44 to 49 of 72. Tempo matches fell from 45 to 37. English audio tags were associated with lower high-frequency energy in some masters. The revised blind player records which side sounds worse and why.
 
 **M2.8 · Age, personality and voice variety** — [Paired comparison and private reviewer](experiments/m2_8_casting/README.md). We used 72 prior listening choices to revise prompts and produced 216 new takes for 24 characters. With the original selector, estimated age error fell from 20.94 to 16.85 years. The experimental selector matched more requested tempos and pitch orders. Perceived personality and variety still need listening judgments.

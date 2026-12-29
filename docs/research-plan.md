@@ -8,6 +8,8 @@ A creator uploads an anime illustration, a realistic portrait or a character she
 
 **First decision.** Test whether VoxCPM2 can preserve a chosen voice across languages before paying for a large paired dataset. Then test whether a learned image adapter improves casting over a written voice description. The [M1.7 report](../experiments/m1_7_validation/README.md) closes the automated speech baseline on synthetic voices. The image adapter has not been trained. Collection targets, training settings and human listening thresholds remain proposals.
 
+**M3.1 source audit.** [The measured inventory](../experiments/m3_1_datasets/README.md) prioritizes a new Japanese feasibility pilot before the larger collection. M3.2 would connect 24 eligible synthetic AItuber roles to two original views per role, one anime and one realistic, then validate casting with listeners. Use LAION character demos only after resolving provenance and avoid counting processed variants as distinct utterances. Source Thai voices separately. The M2 materials have no training grant.
+
 **Research status.** The separate human listening study needs 12 approved recordings and nine scripts. The proposed casting pilot needs 24 characters and 24 development voices. Approve the larger collection only after checking human agreement and whether a short learned sequence can carry a recognizable voice.
 
 ## 1 · Architecture and scope
@@ -109,7 +111,7 @@ Assign character families, actors, voice families and near-duplicate artwork fir
 | [JVS](https://sites.google.com/site/shinnosuketakamichi/research-topics/jvs_corpus) | Japanese shared-script and voice variation research | Separate commercial terms and redistribution limits |
 | VoxCeleb and LRS3 | Historical references for real-person face and speech alignment | Access and rights require independent review. Matching a real speaker is a different task from fictional casting |
 
-None of these corpora is required to begin. Prioritize the commissioned pilot. VoxCPM2-designed synthetic voices can support a separately tagged, human-reviewed bootstrap experiment where rights permit. Keep the final evaluation anchored in independent characters and recordings. Compare natural-only training against mixed training to detect imitation of the baseline.
+For measured character data, see the [M3.1 decision table](../experiments/m3_1_datasets/README.md). None of the speech corpora in this table is required to begin. Prioritize the commissioned pilot. VoxCPM2-designed synthetic voices can support a separately tagged, human-reviewed bootstrap experiment where rights permit. Keep the final evaluation anchored in independent characters and recordings. Compare natural-only training against mixed training to detect imitation of the baseline.
 
 ### Example data records
 

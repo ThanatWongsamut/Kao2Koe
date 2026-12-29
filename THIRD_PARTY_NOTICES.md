@@ -4,6 +4,15 @@ Kao2Koe’s [Apache 2.0 license](LICENSE) covers original project code and docum
 
 These summaries help contributors choose appropriate inputs and dependencies. The upstream terms govern each artifact. Check the exact revision and delivery method before use or redistribution.
 
+## M3.1 source audit
+
+The [audit](experiments/m3_1_datasets/README.md) publishes original aggregate analysis. Changes include grouping metadata, checking links and measuring selected audio locally. The [revision inventory](experiments/m3_1_datasets/REPRODUCE.md) identifies the exact sources. No raw data, transcripts or model weights are included.
+
+- [LAION 6K Diverse Reference Voices](https://huggingface.co/datasets/laion/6k-diverse-reference-voices) by LAION, derived from [TTS-AGI/moss-reference-voices-consolidated](https://huggingface.co/datasets/TTS-AGI/moss-reference-voices-consolidated), [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). OpenAI Whisper small was used for language estimates.
+- [AItuber Persona Voices JA](https://huggingface.co/datasets/kizuna-intelligence/AItuber-Persona-Voices-JA) by Kizuna Intelligence, [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). The source database [AItuber-Personas-Japan](https://huggingface.co/datasets/DataPilot/AItuber-Personas-Japan) by DataPilot is available under [ODC-By](https://opendatacommons.org/licenses/by/1-0/).
+- [TA2.0 Animation Dataset](https://huggingface.co/datasets/neosapience/TA2.0_animation_dataset) by Neosapience, Apache 2.0 with [separate audio credits](https://huggingface.co/datasets/neosapience/TA2.0_animation_dataset/blob/main/ATTRIBUTION.md). Only metadata and file listings were inspected.
+- The [CREMA-D](https://github.com/CheyneyComputerScience/CREMA-D) filename counts use the public Git tree. The database is available under [ODbL 1.0](https://opendatacommons.org/licenses/odbl/1-0/) and the individual contents under [DbCL 1.0](https://opendatacommons.org/licenses/dbcl/1-0/).
+
 ## Core models
 
 | Project | Proposed use | Upstream terms |

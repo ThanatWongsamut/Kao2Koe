@@ -1,0 +1,336 @@
+{
+  "aituber": {
+    "blank_text": {
+      "reference": 195
+    },
+    "categories": {
+      "descriptive": 8964,
+      "emotional": 9489,
+      "original": 1950,
+      "reference": 195
+    },
+    "declared_rows": 20793,
+    "distinct_persona_scripts": 14321,
+    "distinct_texts": 14315,
+    "max_rows": 530,
+    "max_script_repeat": 49,
+    "min_rows": 11,
+    "min_scripts_per_persona": 10,
+    "name_in_concept": 195,
+    "one_reference": 195,
+    "personas": 195,
+    "positional_id_equals_internal": 2,
+    "rows": 20598,
+    "sample_lines": {
+      "clips": 297,
+      "duplicate_pcm_excess": 0,
+      "duration_seconds": [
+        4.88,
+        6.6,
+        9.0
+      ],
+      "mono": 297,
+      "peak_ge_one": 30,
+      "quiet": 0,
+      "rates": {
+        "44100": 297
+      },
+      "rms_dbfs": [
+        -22.376,
+        -18.295,
+        -16.787
+      ],
+      "three_near": 64,
+      "total_hours": 0.567,
+      "under_3s": 1,
+      "under_5s": 33
+    },
+    "sample_personas": 5,
+    "sample_references": {
+      "clips": 3,
+      "duplicate_pcm_excess": 0,
+      "duration_seconds": [
+        6.928,
+        7.44,
+        11.792
+      ],
+      "mono": 3,
+      "peak_ge_one": 0,
+      "quiet": 0,
+      "rates": {
+        "24000": 3
+      },
+      "rms_dbfs": [
+        -23.377,
+        -22.755,
+        -22.095
+      ],
+      "three_near": 0,
+      "total_hours": 0.008,
+      "under_3s": 0,
+      "under_5s": 0
+    },
+    "shared_texts": 1,
+    "unique_names": 191
+  },
+  "crema": {
+    "actors": 91,
+    "audio": 7442,
+    "matched": 7442,
+    "max_pairs": 82,
+    "min_pairs": 76,
+    "unmatched": 0,
+    "video": 7442
+  },
+  "laion": {
+    "character_audio": {
+      "card_best": {
+        "clips": 1336,
+        "duplicate_pcm_excess": 0,
+        "duration_seconds": [
+          4.72,
+          6.32,
+          12.115
+        ],
+        "mono": 1336,
+        "peak_ge_one": 1,
+        "quiet": 0,
+        "rates": {
+          "24000": 653,
+          "48000": 683
+        },
+        "rms_dbfs": [
+          -22.081,
+          -18.665,
+          -16.606
+        ],
+        "three_near": 0,
+        "total_hours": 2.767,
+        "under_3s": 0,
+        "under_5s": 216
+      },
+      "cbx": {
+        "clips": 1336,
+        "duplicate_pcm_excess": 0,
+        "duration_seconds": [
+          4.72,
+          6.32,
+          12.12
+        ],
+        "mono": 1336,
+        "peak_ge_one": 1,
+        "quiet": 0,
+        "rates": {
+          "24000": 1336
+        },
+        "rms_dbfs": [
+          -18.84,
+          -17.447,
+          -16.047
+        ],
+        "three_near": 0,
+        "total_hours": 2.767,
+        "under_3s": 0,
+        "under_5s": 216
+      },
+      "orig": {
+        "clips": 1336,
+        "duplicate_pcm_excess": 0,
+        "duration_seconds": [
+          4.72,
+          6.32,
+          12.105
+        ],
+        "mono": 1336,
+        "peak_ge_one": 1,
+        "quiet": 0,
+        "rates": {
+          "48000": 1336
+        },
+        "rms_dbfs": [
+          -23.111,
+          -20.59,
+          -18.394
+        ],
+        "three_near": 0,
+        "total_hours": 2.766,
+        "under_3s": 0,
+        "under_5s": 216
+      },
+      "sidon": {
+        "clips": 1336,
+        "duplicate_pcm_excess": 0,
+        "duration_seconds": [
+          4.72,
+          6.32,
+          12.105
+        ],
+        "mono": 1336,
+        "peak_ge_one": 0,
+        "quiet": 0,
+        "rates": {
+          "24000": 1336
+        },
+        "rms_dbfs": [
+          -18.046,
+          -17.12,
+          -16.403
+        ],
+        "three_near": 0,
+        "total_hours": 2.766,
+        "under_3s": 0,
+        "under_5s": 216
+      }
+    },
+    "distinct_k_prefixes": 567,
+    "index": {
+      "anime": {
+        "age_strings": 77,
+        "best": {
+          "cbx": 77,
+          "orig": 148,
+          "sidon": 75
+        },
+        "dnsmos_orig": [
+          2.821,
+          3.347,
+          3.536
+        ],
+        "labels": {
+          "Female": 272,
+          "Male": 28
+        },
+        "languages": {
+          "English": 300
+        },
+        "rows": 300
+      },
+      "char": {
+        "age_strings": 243,
+        "best": {
+          "cbx": 328,
+          "orig": 683,
+          "sidon": 325
+        },
+        "dnsmos_orig": [
+          2.641,
+          3.337,
+          3.516
+        ],
+        "labels": {
+          "Androgynous": 107,
+          "Female": 493,
+          "Feminine": 1,
+          "Male": 719,
+          "Masculine": 7,
+          "Non-human": 8,
+          "missing": 1
+        },
+        "languages": {
+          "missing": 1336
+        },
+        "rows": 1336
+      },
+      "emolia": {
+        "age_strings": 125,
+        "best": {
+          "cbx": 1076,
+          "orig": 879,
+          "sidon": 1045
+        },
+        "dnsmos_orig": [
+          3.263,
+          3.415,
+          3.517
+        ],
+        "labels": {
+          "Female": 614,
+          "Male": 2385,
+          "missing": 1
+        },
+        "languages": {
+          "English": 2994,
+          "English and Spanish": 2,
+          "German": 1,
+          "Japanese": 1,
+          "Korean": 1,
+          "missing": 1
+        },
+        "rows": 3000
+      },
+      "mediathek": {
+        "age_strings": 75,
+        "best": {
+          "cbx": 146,
+          "orig": 168,
+          "sidon": 158
+        },
+        "dnsmos_orig": [
+          2.802,
+          3.421,
+          3.547
+        ],
+        "labels": {
+          "Androgynous": 2,
+          "Female": 116,
+          "Male": 354
+        },
+        "languages": {
+          "German": 472
+        },
+        "rows": 472
+      },
+      "refvoice": {
+        "age_strings": 104,
+        "best": {
+          "cbx": 180,
+          "orig": 439,
+          "sidon": 337
+        },
+        "dnsmos_orig": [
+          3.283,
+          3.466,
+          3.577
+        ],
+        "labels": {
+          "Female": 180,
+          "Male": 776
+        },
+        "languages": {
+          "English": 956
+        },
+        "rows": 956
+      }
+    },
+    "repeated_prefixes": 500
+  },
+  "talking_avatar": {
+    "clips": 11255,
+    "estimated_snr": [
+      6.585,
+      18.788,
+      41.985
+    ],
+    "estimated_vqa": [
+      0.367,
+      0.466,
+      0.586
+    ],
+    "hours": 30.265,
+    "languages": {
+      "de": 1439,
+      "en": 4974,
+      "es": 423,
+      "fr": 1139,
+      "it": 425,
+      "ko": 1510,
+      "nl": 762,
+      "pl": 209,
+      "pt": 374
+    },
+    "padded": 10822,
+    "refs": 6487,
+    "refs_multilingual": 3586,
+    "refs_one_clip": 1719
+  }
+}
