@@ -42,9 +42,9 @@ def validate(root):
     return rows, jobs, grant['casting']
 
 
-def extract(root, mode, checkpoint, wait):
-    rows, jobs, _ = validate(root)
-    run = root / 'm2.8'
+def extract(root, mode, checkpoint, wait, *, validator=validate, current='m2.8', previous='m2.7'):
+    rows, jobs, _ = validator(root)
+    run = root / current
     if mode == 'pitch':
         data = {}
         for job in sorted(jobs, key=lambda r: (r['language'], r['take'], r['clip'])):
@@ -59,7 +59,7 @@ def extract(root, mode, checkpoint, wait):
         grid = frozen_inputs(root / 'grid')
         audio = {k: x for k, x in grid.items() if '_' in k}
         hashes = {}
-        for folder, records, prefix in ((root / 'm2.7', rows, 'old-'), (run, jobs, 'new-')):
+        for folder, records, prefix in ((root / previous, rows, 'old-'), (run, jobs, 'new-')):
             for job in records:
                 key = prefix + job['clip']
                 path, meta = a.verified_wav(folder, job['clip'], wait)

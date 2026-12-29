@@ -1,4 +1,4 @@
-"""M2.5, M2.7 and M2.8 private voice-design auditions from a reviewed M2.4 description report."""
+"""M2.5 and M2.7–M2.9 private voice-design auditions from a reviewed M2.4 description report."""
 
 import argparse
 from collections import Counter
@@ -53,6 +53,12 @@ def plan(report, review):
         require(guided and isinstance(feedback, dict) and set(feedback) == set(ids)
                 and grants.get("scope") == "private_local_feedback_auditions"
                 and grants.get("reviewer") and grants.get("evidence"), "invalid casting review")
+    adaptive = grants.get("adaptive")
+    if "adaptive" in grants:
+        from .adaptive import SCOPE
+        require(guided and feedback is None and isinstance(adaptive, dict) and set(adaptive) == set(ids)
+                and grants.get("scope") == SCOPE and grants.get("reviewer") and grants.get("evidence"),
+                "invalid adaptive review")
     jobs, cells = [], Counter()
     for i, case in enumerate(cases):
         cid = case["character_id"]
@@ -70,6 +76,8 @@ def plan(report, review):
                 "expected three distinct pitch registers")
         if feedback is not None:
             require(set(feedback[cid]) == {d["id"] for d in choices}, "missing reviewed direction")
+        if adaptive is not None:
+            require(set(adaptive[cid]) == {d["id"] for d in choices}, "missing adaptive slot")
         for slot, choice in enumerate(choices):
             direction = library[choice["id"]]
             require(all(choice[k] == v for k, v in direction.items())
@@ -80,6 +88,10 @@ def plan(report, review):
                 from .casting import design
                 text = design(direction, targets[cid], feedback[cid][direction["id"]])
                 prompt = prompts(text, data["lines"])[lang]
+            if adaptive is not None:
+                from .adaptive import design
+                text = design(targets[cid], adaptive[cid][direction["id"]], lang)
+                prompt = prompts(text, data["lines"])[lang]
             for take in range(ATTEMPTS):
                 seed = 250000 + i * 100 + slot * 10 + take
                 jobs.append(dict(clip=f"{cid}_{slot+1}_{take+1}", character=cid, domain=grant["domain"],
@@ -89,6 +101,8 @@ def plan(report, review):
     schema = "kao2koe.m2.7.jobs.v1" if guided else "kao2koe.m2.5.jobs.v1"
     if feedback is not None:
         schema = "kao2koe.m2.8.jobs.v1"
+    if adaptive is not None:
+        schema = "kao2koe.m2.9.jobs.v1"
     return dict(schema=schema, descriptions_sha256=fingerprint,
                 review_sha256=grant_sha, model=VOX, jobs=jobs)
 

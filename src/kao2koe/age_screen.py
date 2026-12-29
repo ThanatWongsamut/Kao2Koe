@@ -76,11 +76,16 @@ def main():
     parser.add_argument('--checkpoint', required=True, type=Path)
     parser.add_argument('--stream', action='store_true', help='read safetensors from stdin')
     parser.add_argument('--wait', action='store_true')
+    parser.add_argument('--adaptive', action='store_true', help='M2.9 vs reviewed M2.8 masters')
     args = parser.parse_args()
-    run = args.root / 'm2.8'
+    run = args.root / ('m2.9' if args.adaptive else 'm2.8')
     jobs = checked(run)
-    previous = args.root / 'm2.7'
-    prior = read_json(previous / 'candidates.json')['candidates']
+    if args.adaptive:
+        previous = args.root / 'm2.8'
+        prior = read_json(previous / 'paired-private.json')['selected']
+    else:
+        previous = args.root / 'm2.7'
+        prior = read_json(previous / 'candidates.json')['candidates']
     if len(prior) != 72 or len(jobs) != 216:
         raise ValueError('Expected the approved development pilot')
     estimate = load_age(args.checkpoint, args.stream)
