@@ -1,4 +1,4 @@
-"""M2.5 private voice-design auditions from a reviewed M2.4 description report."""
+"""M2.5 and M2.7 private voice-design auditions from a reviewed M2.4 description report."""
 
 import argparse
 from collections import Counter
@@ -18,6 +18,14 @@ from .robustness_results import distance, units
 ATTEMPTS = 3
 PAIR_LIMIT = 0.75
 ROOT = Path("runs/m2.5")
+CUES = {"F": "An adult woman. ", "M": "An adult man. ", "open": ""}
+
+
+def with_presentation(prompt, target):
+    """Apply a creator-selected presentation to the design, leaving the script intact."""
+    require(isinstance(target, str) and target in CUES, "invalid presentation target")
+    require(prompt.startswith("(") and ")" in prompt, "expected a design prompt")
+    return "(" + CUES[target] + prompt[1:]
 
 
 def plan(report, review):
@@ -35,6 +43,11 @@ def plan(report, review):
     ids = [identifier(c["character_id"]) for c in cases]
     require(len(set(ids)) == len(ids) == 24 and set(ids) == set(grants["characters"]),
             "expected 24 unique reviewed characters")
+    guided = "presentation" in grants
+    targets = grants.get("presentation", {})
+    if guided:
+        require(isinstance(targets, dict) and set(targets) == set(ids),
+                "each character needs an explicit presentation target or open")
     jobs, cells = [], Counter()
     for i, case in enumerate(cases):
         cid = case["character_id"]
@@ -55,13 +68,15 @@ def plan(report, review):
             require(all(choice[k] == v for k, v in direction.items())
                     and choice["prompts"] == prompts(direction["voice"], data["lines"]),
                     "changed voice prompt")
+            prompt = with_presentation(choice["prompts"][lang], targets.get(cid, "open"))
             for take in range(ATTEMPTS):
                 seed = 250000 + i * 100 + slot * 10 + take
                 jobs.append(dict(clip=f"{cid}_{slot+1}_{take+1}", character=cid, domain=grant["domain"],
                                  language=lang, direction=direction["id"], rank=slot+1, take=take+1,
-                                 seed=seed, prompt=choice["prompts"][lang], line=data["lines"][lang]))
+                                 seed=seed, prompt=prompt, line=data["lines"][lang]))
     require(len(cells) == 6 and set(cells.values()) == {4}, "unbalanced language slots")
-    return dict(schema="kao2koe.m2.5.jobs.v1", descriptions_sha256=fingerprint,
+    schema = "kao2koe.m2.7.jobs.v1" if guided else "kao2koe.m2.5.jobs.v1"
+    return dict(schema=schema, descriptions_sha256=fingerprint,
                 review_sha256=grant_sha, model=VOX, jobs=jobs)
 
 

@@ -55,6 +55,24 @@ class AuditionTests(unittest.TestCase):
             self.assertEqual(len({j["line"] for j in group}), 1)
             self.assertTrue(all(j["prompt"].endswith(")" + j["line"]) for j in group))
 
+    def test_guidance_changes_only_design(self):
+        baseline = self.generate()
+        grant = json.loads(self.review.read_text())
+        targets = {cid: ("F", "M", "open")[i % 3] for i, cid in enumerate(self.grants)}
+        grant["presentation"] = targets
+        self.review.write_text(json.dumps(grant))
+        guided = a.plan(self.report, self.review)
+        self.assertEqual(guided["schema"], "kao2koe.m2.7.jobs.v1")
+        for old, new in zip(baseline, guided["jobs"], strict=True):
+            target = targets[old["character"]]
+            expected = {"F": "An adult woman. ", "M": "An adult man. ", "open": ""}[target]
+            self.assertEqual(new, {**old, "prompt": "(" + expected + old["prompt"][1:]})
+        for bad in (None, {}, {**targets, "demo00": "m)"}, {**targets, "unknown": "F"}):
+            grant["presentation"] = bad
+            self.review.write_text(json.dumps(grant))
+            with self.assertRaises(ValueError):
+                a.plan(self.report, self.review)
+
     def test_held_or_incomplete(self):
         for key, value in [("h3_derived", True), ("h3_derived", None),
                            ("voice_audition", "hold"),

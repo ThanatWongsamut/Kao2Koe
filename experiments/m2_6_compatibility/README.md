@@ -45,7 +45,7 @@ As a diagnostic, we reassigned the two feminine and two masculine targets among 
 
 The offline reviewer preserves the shuffled M2.5 A/B/C labels. Turn off automated checks before judging fit. The optional listening order favors presentation alignment, then correct register position, then avoids opposite pacing, then uses the original image rank. A trio without an aligned candidate gets no recommendation. Overrides change the private recommendation only. An open target disables it. The original aggregate stays fixed. Export private ratings separately from this screen.
 
-Next, compare the unchanged directions with creator-specified presentation cues while holding character, line, direction and generation settings fixed. Include an open option. Collect blinded judgments of overall fit and perceived presentation separately, with ties and rejection available. Keep wording review separate, especially for Thai. Require separate authorization before new generation, external listening or training.
+[M2.7](../m2_7_presentation/README.md) subsequently compared the unchanged directions with explicit presentation cues under a separate approval. The generation code also supports an open option. Collect blinded judgments of overall fit and perceived presentation separately, with ties and rejection available. Keep wording review separate, especially for Thai. Require separate authorization before new generation, external listening or training.
 
 ## Reproduction
 

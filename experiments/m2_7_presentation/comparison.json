@@ -1,0 +1,765 @@
+{
+  "baseline": {
+    "overall": {
+      "characters": 24,
+      "clips": 72,
+      "aligned": 24,
+      "mismatch": 20,
+      "uncertain": 28,
+      "rank1_aligned": 7,
+      "rank1_mismatch": 8,
+      "has_alignment": 17,
+      "all_mismatch": 0,
+      "has_both": 9,
+      "ordered_trios": 9,
+      "register_aligned": 31,
+      "register_uncertain": 24
+    },
+    "pace": {
+      "unscored": 32,
+      "aligned": 21,
+      "uncertain": 10,
+      "off": 9
+    },
+    "full_pool": {
+      "mismatch": 30,
+      "aligned": 31,
+      "uncertain": 11
+    },
+    "rank1_and_register": 4,
+    "language": {
+      "en": {
+        "characters": 8,
+        "clips": 24,
+        "aligned": 6,
+        "mismatch": 6,
+        "uncertain": 12,
+        "rank1_aligned": 3,
+        "rank1_mismatch": 2,
+        "has_alignment": 6,
+        "all_mismatch": 0,
+        "has_both": 2,
+        "ordered_trios": 1,
+        "register_aligned": 5,
+        "register_uncertain": 9
+      },
+      "ja": {
+        "characters": 8,
+        "clips": 24,
+        "aligned": 8,
+        "mismatch": 9,
+        "uncertain": 7,
+        "rank1_aligned": 2,
+        "rank1_mismatch": 4,
+        "has_alignment": 6,
+        "all_mismatch": 0,
+        "has_both": 3,
+        "ordered_trios": 3,
+        "register_aligned": 10,
+        "register_uncertain": 12
+      },
+      "th": {
+        "characters": 8,
+        "clips": 24,
+        "aligned": 10,
+        "mismatch": 5,
+        "uncertain": 9,
+        "rank1_aligned": 2,
+        "rank1_mismatch": 2,
+        "has_alignment": 5,
+        "all_mismatch": 0,
+        "has_both": 4,
+        "ordered_trios": 5,
+        "register_aligned": 16,
+        "register_uncertain": 3
+      }
+    },
+    "domain": {
+      "anime": {
+        "characters": 12,
+        "clips": 36,
+        "aligned": 12,
+        "mismatch": 8,
+        "uncertain": 16,
+        "rank1_aligned": 4,
+        "rank1_mismatch": 4,
+        "has_alignment": 9,
+        "all_mismatch": 0,
+        "has_both": 5,
+        "ordered_trios": 4,
+        "register_aligned": 13,
+        "register_uncertain": 15
+      },
+      "realistic": {
+        "characters": 12,
+        "clips": 36,
+        "aligned": 12,
+        "mismatch": 12,
+        "uncertain": 12,
+        "rank1_aligned": 3,
+        "rank1_mismatch": 4,
+        "has_alignment": 8,
+        "all_mismatch": 0,
+        "has_both": 4,
+        "ordered_trios": 5,
+        "register_aligned": 18,
+        "register_uncertain": 9
+      }
+    },
+    "target": {
+      "F": {
+        "characters": 12,
+        "clips": 36,
+        "aligned": 11,
+        "mismatch": 9,
+        "uncertain": 16,
+        "rank1_aligned": 3,
+        "rank1_mismatch": 3,
+        "has_alignment": 9,
+        "all_mismatch": 0,
+        "has_both": 5,
+        "ordered_trios": 5,
+        "register_aligned": 17,
+        "register_uncertain": 9
+      },
+      "M": {
+        "characters": 12,
+        "clips": 36,
+        "aligned": 13,
+        "mismatch": 11,
+        "uncertain": 12,
+        "rank1_aligned": 4,
+        "rank1_mismatch": 5,
+        "has_alignment": 8,
+        "all_mismatch": 0,
+        "has_both": 4,
+        "ordered_trios": 4,
+        "register_aligned": 14,
+        "register_uncertain": 15
+      }
+    },
+    "register": {
+      "low": {
+        "counts": {
+          "aligned": 7,
+          "uncertain": 11,
+          "mismatch": 6
+        },
+        "reliable": 22,
+        "median_hz": 128.4
+      },
+      "middle": {
+        "counts": {
+          "mismatch": 7,
+          "uncertain": 9,
+          "aligned": 8
+        },
+        "reliable": 19,
+        "median_hz": 160.2
+      },
+      "high": {
+        "counts": {
+          "uncertain": 8,
+          "aligned": 9,
+          "mismatch": 7
+        },
+        "reliable": 21,
+        "median_hz": 221.4
+      }
+    }
+  },
+  "fixed_seed": {
+    "overall": {
+      "characters": 24,
+      "clips": 72,
+      "aligned": 44,
+      "mismatch": 2,
+      "uncertain": 26,
+      "rank1_aligned": 17,
+      "rank1_mismatch": 0,
+      "has_alignment": 22,
+      "all_mismatch": 0,
+      "has_both": 13,
+      "ordered_trios": 8,
+      "register_aligned": 31,
+      "register_uncertain": 19
+    },
+    "pace": {
+      "unscored": 32,
+      "off": 5,
+      "aligned": 23,
+      "uncertain": 12
+    },
+    "full_pool": {
+      "aligned": 62,
+      "uncertain": 8,
+      "mismatch": 2
+    },
+    "rank1_and_register": 9,
+    "language": {
+      "en": {
+        "characters": 8,
+        "clips": 24,
+        "aligned": 11,
+        "mismatch": 0,
+        "uncertain": 13,
+        "rank1_aligned": 5,
+        "rank1_mismatch": 0,
+        "has_alignment": 7,
+        "all_mismatch": 0,
+        "has_both": 4,
+        "ordered_trios": 3,
+        "register_aligned": 11,
+        "register_uncertain": 3
+      },
+      "ja": {
+        "characters": 8,
+        "clips": 24,
+        "aligned": 15,
+        "mismatch": 1,
+        "uncertain": 8,
+        "rank1_aligned": 5,
+        "rank1_mismatch": 0,
+        "has_alignment": 7,
+        "all_mismatch": 0,
+        "has_both": 5,
+        "ordered_trios": 3,
+        "register_aligned": 11,
+        "register_uncertain": 8
+      },
+      "th": {
+        "characters": 8,
+        "clips": 24,
+        "aligned": 18,
+        "mismatch": 1,
+        "uncertain": 5,
+        "rank1_aligned": 7,
+        "rank1_mismatch": 0,
+        "has_alignment": 8,
+        "all_mismatch": 0,
+        "has_both": 4,
+        "ordered_trios": 2,
+        "register_aligned": 9,
+        "register_uncertain": 8
+      }
+    },
+    "domain": {
+      "anime": {
+        "characters": 12,
+        "clips": 36,
+        "aligned": 25,
+        "mismatch": 1,
+        "uncertain": 10,
+        "rank1_aligned": 10,
+        "rank1_mismatch": 0,
+        "has_alignment": 12,
+        "all_mismatch": 0,
+        "has_both": 5,
+        "ordered_trios": 4,
+        "register_aligned": 14,
+        "register_uncertain": 14
+      },
+      "realistic": {
+        "characters": 12,
+        "clips": 36,
+        "aligned": 19,
+        "mismatch": 1,
+        "uncertain": 16,
+        "rank1_aligned": 7,
+        "rank1_mismatch": 0,
+        "has_alignment": 10,
+        "all_mismatch": 0,
+        "has_both": 8,
+        "ordered_trios": 4,
+        "register_aligned": 17,
+        "register_uncertain": 5
+      }
+    },
+    "target": {
+      "F": {
+        "characters": 12,
+        "clips": 36,
+        "aligned": 27,
+        "mismatch": 1,
+        "uncertain": 8,
+        "rank1_aligned": 10,
+        "rank1_mismatch": 0,
+        "has_alignment": 12,
+        "all_mismatch": 0,
+        "has_both": 7,
+        "ordered_trios": 4,
+        "register_aligned": 17,
+        "register_uncertain": 7
+      },
+      "M": {
+        "characters": 12,
+        "clips": 36,
+        "aligned": 17,
+        "mismatch": 1,
+        "uncertain": 18,
+        "rank1_aligned": 7,
+        "rank1_mismatch": 0,
+        "has_alignment": 10,
+        "all_mismatch": 0,
+        "has_both": 6,
+        "ordered_trios": 4,
+        "register_aligned": 14,
+        "register_uncertain": 12
+      }
+    },
+    "register": {
+      "low": {
+        "counts": {
+          "aligned": 15,
+          "uncertain": 8,
+          "mismatch": 1
+        },
+        "reliable": 24,
+        "median_hz": 139.4
+      },
+      "middle": {
+        "counts": {
+          "uncertain": 10,
+          "aligned": 14
+        },
+        "reliable": 22,
+        "median_hz": 191.3
+      },
+      "high": {
+        "counts": {
+          "uncertain": 8,
+          "aligned": 15,
+          "mismatch": 1
+        },
+        "reliable": 22,
+        "median_hz": 199.5
+      }
+    }
+  },
+  "selected": {
+    "overall": {
+      "characters": 24,
+      "clips": 72,
+      "aligned": 45,
+      "mismatch": 2,
+      "uncertain": 25,
+      "rank1_aligned": 17,
+      "rank1_mismatch": 0,
+      "has_alignment": 22,
+      "all_mismatch": 0,
+      "has_both": 11,
+      "ordered_trios": 6,
+      "register_aligned": 27,
+      "register_uncertain": 15
+    },
+    "pace": {
+      "unscored": 32,
+      "off": 8,
+      "aligned": 24,
+      "uncertain": 8
+    },
+    "full_pool": {
+      "aligned": 63,
+      "mismatch": 3,
+      "uncertain": 6
+    },
+    "rank1_and_register": 8,
+    "language": {
+      "en": {
+        "characters": 8,
+        "clips": 24,
+        "aligned": 13,
+        "mismatch": 0,
+        "uncertain": 11,
+        "rank1_aligned": 5,
+        "rank1_mismatch": 0,
+        "has_alignment": 7,
+        "all_mismatch": 0,
+        "has_both": 4,
+        "ordered_trios": 2,
+        "register_aligned": 10,
+        "register_uncertain": 3
+      },
+      "ja": {
+        "characters": 8,
+        "clips": 24,
+        "aligned": 13,
+        "mismatch": 2,
+        "uncertain": 9,
+        "rank1_aligned": 4,
+        "rank1_mismatch": 0,
+        "has_alignment": 7,
+        "all_mismatch": 0,
+        "has_both": 4,
+        "ordered_trios": 2,
+        "register_aligned": 9,
+        "register_uncertain": 6
+      },
+      "th": {
+        "characters": 8,
+        "clips": 24,
+        "aligned": 19,
+        "mismatch": 0,
+        "uncertain": 5,
+        "rank1_aligned": 8,
+        "rank1_mismatch": 0,
+        "has_alignment": 8,
+        "all_mismatch": 0,
+        "has_both": 3,
+        "ordered_trios": 2,
+        "register_aligned": 8,
+        "register_uncertain": 6
+      }
+    },
+    "domain": {
+      "anime": {
+        "characters": 12,
+        "clips": 36,
+        "aligned": 20,
+        "mismatch": 2,
+        "uncertain": 14,
+        "rank1_aligned": 7,
+        "rank1_mismatch": 0,
+        "has_alignment": 11,
+        "all_mismatch": 0,
+        "has_both": 6,
+        "ordered_trios": 4,
+        "register_aligned": 16,
+        "register_uncertain": 8
+      },
+      "realistic": {
+        "characters": 12,
+        "clips": 36,
+        "aligned": 25,
+        "mismatch": 0,
+        "uncertain": 11,
+        "rank1_aligned": 10,
+        "rank1_mismatch": 0,
+        "has_alignment": 11,
+        "all_mismatch": 0,
+        "has_both": 5,
+        "ordered_trios": 2,
+        "register_aligned": 11,
+        "register_uncertain": 7
+      }
+    },
+    "target": {
+      "F": {
+        "characters": 12,
+        "clips": 36,
+        "aligned": 26,
+        "mismatch": 0,
+        "uncertain": 10,
+        "rank1_aligned": 8,
+        "rank1_mismatch": 0,
+        "has_alignment": 12,
+        "all_mismatch": 0,
+        "has_both": 6,
+        "ordered_trios": 4,
+        "register_aligned": 16,
+        "register_uncertain": 7
+      },
+      "M": {
+        "characters": 12,
+        "clips": 36,
+        "aligned": 19,
+        "mismatch": 2,
+        "uncertain": 15,
+        "rank1_aligned": 9,
+        "rank1_mismatch": 0,
+        "has_alignment": 10,
+        "all_mismatch": 0,
+        "has_both": 5,
+        "ordered_trios": 2,
+        "register_aligned": 11,
+        "register_uncertain": 8
+      }
+    },
+    "register": {
+      "low": {
+        "counts": {
+          "aligned": 17,
+          "uncertain": 7
+        },
+        "reliable": 24,
+        "median_hz": 154.4
+      },
+      "middle": {
+        "counts": {
+          "uncertain": 10,
+          "aligned": 13,
+          "mismatch": 1
+        },
+        "reliable": 22,
+        "median_hz": 206.0
+      },
+      "high": {
+        "counts": {
+          "aligned": 15,
+          "uncertain": 8,
+          "mismatch": 1
+        },
+        "reliable": 23,
+        "median_hz": 200.7
+      }
+    }
+  },
+  "paired": {
+    "fixed_seed": {
+      "transitions": {
+        "aligned": {
+          "aligned": 20,
+          "mismatch": 0,
+          "uncertain": 4
+        },
+        "mismatch": {
+          "aligned": 9,
+          "mismatch": 2,
+          "uncertain": 9
+        },
+        "uncertain": {
+          "aligned": 15,
+          "mismatch": 0,
+          "uncertain": 13
+        }
+      },
+      "characters": {
+        "aligned": {
+          "gained": 14,
+          "lost": 1,
+          "unchanged": 9,
+          "delta_pp": 27.78,
+          "interval_pp": [
+            15.28,
+            40.28
+          ]
+        },
+        "mismatch": {
+          "gained": 0,
+          "lost": 14,
+          "unchanged": 10,
+          "delta_pp": -25.0,
+          "interval_pp": [
+            -34.72,
+            -15.28
+          ]
+        },
+        "has_alignment": {
+          "gained": 5,
+          "lost": 0,
+          "unchanged": 19,
+          "delta_pp": 20.83,
+          "interval_pp": [
+            4.17,
+            37.5
+          ]
+        },
+        "rank1_aligned": {
+          "gained": 11,
+          "lost": 1,
+          "unchanged": 12,
+          "delta_pp": 41.67,
+          "interval_pp": [
+            16.67,
+            62.5
+          ]
+        },
+        "has_both": {
+          "gained": 7,
+          "lost": 3,
+          "unchanged": 14,
+          "delta_pp": 16.67,
+          "interval_pp": [
+            -8.33,
+            41.67
+          ]
+        }
+      },
+      "same_seed": 72
+    },
+    "selected": {
+      "transitions": {
+        "aligned": {
+          "aligned": 19,
+          "mismatch": 0,
+          "uncertain": 5
+        },
+        "mismatch": {
+          "aligned": 9,
+          "mismatch": 1,
+          "uncertain": 10
+        },
+        "uncertain": {
+          "aligned": 17,
+          "mismatch": 1,
+          "uncertain": 10
+        }
+      },
+      "characters": {
+        "aligned": {
+          "gained": 18,
+          "lost": 2,
+          "unchanged": 4,
+          "delta_pp": 29.17,
+          "interval_pp": [
+            16.67,
+            41.67
+          ]
+        },
+        "mismatch": {
+          "gained": 0,
+          "lost": 14,
+          "unchanged": 10,
+          "delta_pp": -25.0,
+          "interval_pp": [
+            -34.72,
+            -15.28
+          ]
+        },
+        "has_alignment": {
+          "gained": 6,
+          "lost": 1,
+          "unchanged": 17,
+          "delta_pp": 20.83,
+          "interval_pp": [
+            0.0,
+            41.67
+          ]
+        },
+        "rank1_aligned": {
+          "gained": 11,
+          "lost": 1,
+          "unchanged": 12,
+          "delta_pp": 41.67,
+          "interval_pp": [
+            16.67,
+            62.5
+          ]
+        },
+        "has_both": {
+          "gained": 7,
+          "lost": 5,
+          "unchanged": 12,
+          "delta_pp": 8.33,
+          "interval_pp": [
+            -20.83,
+            37.5
+          ]
+        }
+      },
+      "same_seed": 29
+    }
+  },
+  "higher_panel_median_cosine": 19,
+  "auditions": {
+    "baseline": {
+      "raw_takes": 216,
+      "candidates": 72,
+      "languages": {
+        "th": {
+          "candidates": 24,
+          "technical_flags": 0,
+          "seconds": 58.72,
+          "review_wording": 24,
+          "medium_first": 5,
+          "medium_selected": 9,
+          "small_first": 0,
+          "small_selected": 0
+        },
+        "en": {
+          "candidates": 24,
+          "technical_flags": 0,
+          "seconds": 68.0,
+          "review_wording": 1,
+          "medium_first": 24,
+          "medium_selected": 24,
+          "small_first": 24,
+          "small_selected": 23
+        },
+        "ja": {
+          "candidates": 24,
+          "technical_flags": 0,
+          "seconds": 103.2,
+          "review_wording": 2,
+          "medium_first": 21,
+          "medium_selected": 23,
+          "small_first": 20,
+          "small_selected": 23
+        }
+      },
+      "technical_flags_raw": 5,
+      "distinct_prompts": 32,
+      "within_panel_pairs": 72,
+      "pairs_at_or_above_limit": 0,
+      "pair_limit": 0.75,
+      "max_cosine": 0.499144,
+      "median_cosine": 0.132612
+    },
+    "selected": {
+      "raw_takes": 216,
+      "candidates": 72,
+      "languages": {
+        "th": {
+          "candidates": 24,
+          "technical_flags": 0,
+          "seconds": 58.72,
+          "review_wording": 24,
+          "medium_first": 4,
+          "medium_selected": 14,
+          "small_first": 0,
+          "small_selected": 0
+        },
+        "en": {
+          "candidates": 24,
+          "technical_flags": 0,
+          "seconds": 73.6,
+          "review_wording": 0,
+          "medium_first": 24,
+          "medium_selected": 24,
+          "small_first": 24,
+          "small_selected": 24
+        },
+        "ja": {
+          "candidates": 24,
+          "technical_flags": 0,
+          "seconds": 100.96,
+          "review_wording": 1,
+          "medium_first": 18,
+          "medium_selected": 24,
+          "small_first": 20,
+          "small_selected": 23
+        }
+      },
+      "technical_flags_raw": 0,
+      "distinct_prompts": 48,
+      "within_panel_pairs": 72,
+      "pairs_at_or_above_limit": 0,
+      "pair_limit": 0.75,
+      "max_cosine": 0.556075,
+      "median_cosine": 0.362566
+    }
+  },
+  "controls": {
+    "th": {
+      "ecapa": 11,
+      "wavlm": 10,
+      "aligned": 10,
+      "mismatch": 1,
+      "uncertain": 1
+    },
+    "en": {
+      "ecapa": 8,
+      "wavlm": 9,
+      "aligned": 7,
+      "mismatch": 2,
+      "uncertain": 3
+    },
+    "ja": {
+      "ecapa": 9,
+      "wavlm": 10,
+      "aligned": 9,
+      "mismatch": 2,
+      "uncertain": 1
+    }
+  }
+}
