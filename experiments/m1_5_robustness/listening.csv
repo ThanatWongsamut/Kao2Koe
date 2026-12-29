@@ -1,0 +1,46 @@
+clip,status,note
+th1_th_keys_42,Clear,The final particle is short.
+en2_th_keys_1729,Clear,Fast but the location and object are audible.
+ja3_th_keys_2026,Clear,Longer pause after the table.
+th2_en_keys_1729,Clear,Strong stress on keys and door.
+en3_en_keys_2026,Clear,The low delivery preserves the whole sentence.
+ja4_en_keys_42,Clear,Light breath at the start.
+th3_ja_keys_2026,Clear,The opening kagi is audible.
+en4_ja_keys_42,Extra,A brief vocal sound precedes the sentence.
+ja1_ja_keys_1729,Clear,Slow with distinct syllables.
+th2_th_walk_1729,Clear,Fast connected delivery.
+en3_th_walk_2026,Clear,A pause separates the two clauses.
+ja4_th_walk_42,Clear,Both clauses are intelligible.
+th3_en_walk_2026,Clear,Noticeable background hiss but the question is intelligible.
+en4_en_walk_42,Clear,The second clause is more emphatic.
+ja1_en_walk_1729,Clear,Audible accent and deliberate rhythm.
+th4_ja_walk_42,Clear,Emphasis on the opening vowel.
+en1_ja_walk_1729,Clear,Quiet second clause.
+ja2_ja_walk_2026,Clear,Pause before the question.
+th3_th_time_2026,Review,The first word is reduced and there is a long pause. The time is clear.
+en4_th_time_42,Review,The start of พรุ่งนี้ sounds distorted. The time remains intelligible.
+ja1_th_time_1729,Clear,The time and day are audible.
+th4_en_time_42,Clear,Strong stress on nine.
+en1_en_time_1729,Clear,All words are audible.
+ja2_en_time_2026,Clear,High pitch with emphasis on nine.
+th1_ja_time_1729,Clear,The morning and hour are audible.
+en2_ja_time_2026,Review,The vowel in 朝 is compressed. Check the reading in context.
+ja3_ja_time_42,Clear,Deliberate timing and clear hour.
+th4_th_shop_42,Clear,Both grocery items are audible.
+en1_th_shop_1729,Clear,Both items are intelligible at a fast pace.
+ja2_th_shop_2026,Review,The first two syllables of ช่วยซื้อ sound garbled.
+th1_en_shop_1729,Review,The final consonants in eggs sound close to eks.
+en2_en_shop_2026,Clear,The items are clear.
+ja3_en_shop_42,Review,The ending of eggs sounds devoiced. Check the final consonants.
+th2_ja_shop_2026,Extra,Hesitant vocalizations before the grocery list.
+en3_ja_shop_42,Mismatch,The rice word sounds altered and I cannot hear the full 買ってきてください request.
+ja4_ja_shop_1729,Clear,Both items and the polite request are audible.
+th1_th_train_1729,Clear,The initial consonant in ระวัง is softened but the warning is clear.
+en2_th_train_2026,Clear,Emphatic warning followed by a clear train phrase.
+ja3_th_train_42,Clear,The sentence is intelligible at a low volume.
+th2_en_train_2026,Clear,"Loud, quick warning with clear stress."
+en3_en_train_42,Clear,A marked pause separates the warning from the rest of the line.
+ja4_en_train_1729,Clear,The warning has an accent but all words are audible.
+th3_ja_train_42,Clear,Long pause after the warning and audible hiss.
+en4_ja_train_1729,Extra,An extra ke-like syllable precedes 気をつけて.
+ja1_ja_train_2026,Clear,Both parts of the warning are audible.

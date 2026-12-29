@@ -1,0 +1,10 @@
+{
+  "seeds": [42, 1729, 2026],
+  "lines": [
+    {"id": "keys", "th": "วางกุญแจไว้บนโต๊ะข้างประตูแล้วนะ", "en": "I left the keys on the table by the door.", "ja": "鍵はドアのそばのテーブルに置いておいたよ。"},
+    {"id": "walk", "th": "ตอนนี้ฝนหยุดตกแล้ว เราไปเดินเล่นกันไหม", "en": "The rain stopped. Want to go for a walk?", "ja": "雨がやんだね。散歩に行かない？"},
+    {"id": "time", "th": "พรุ่งนี้เจอกันตอนเก้าโมงเช้านะ", "en": "Let's meet at nine tomorrow morning.", "ja": "明日の朝九時に会いましょう。"},
+    {"id": "shop", "th": "ช่วยซื้อข้าวกับไข่ให้หน่อยนะ", "en": "Please buy some rice and eggs.", "ja": "お米と卵を買ってきてください。"},
+    {"id": "train", "th": "ระวัง รถไฟกำลังมา", "en": "Watch out, the train is coming!", "ja": "気をつけて、電車が来るよ！"}
+  ]
+}

@@ -4,7 +4,7 @@
 
 Kao2Koe explores how to cast a voice from an anime illustration, a realistic portrait, or a character sheet (設定資料). The goal is to let creators audition several original voices, pick one, and keep that character recognizable across languages and scenes.
 
-**Current milestone** · [M1.4 — ECAPA-TDNN vs WavLM](experiments/m1_4_encoders/README.md). On the same 48 recordings, ECAPA-TDNN ranked the intended voice first in **36/36** trials and WavLM in **23/36**. English → Thai changed from 0/4 with WavLM to 4/4 with ECAPA. The closest win was only 0.012 ahead of the next reference. Listener recognition remains untested.
+**Current milestone** · [M1.5 — Voice identity and pronunciation across 540 takes](experiments/m1_5_robustness/README.md). We tested the same 12 synthetic voices with five sentences per language and three seeds. ECAPA-TDNN ranked the intended voice first on **531/540** takes and WavLM on **402/540**. In 75 takes both found the right voice but the transcript still differed from the script after spelling normalization. [See the per-take results](experiments/m1_5_robustness/trials.csv).
 
 ## Run the pilot
 
@@ -46,6 +46,15 @@ With the original M1.3 audio and manifests, use a fresh Python 3.12 environment 
 ```sh
 python -m pip install -e '.[ecapa]'
 python -m kao2koe.encoders --run runs/m1.3 --out runs/m1.4
+```
+
+## Test multiple sentences and seeds
+
+The [M1.5 protocol](experiments/m1_5_robustness/README.md#reproduction) covers batched VoxCPM2 generation on Apple silicon, both speaker encoders and Whisper transcription. The public tests recompute the ranks and transcript metrics from the published tables without downloading models or recordings.
+
+```sh
+python -m pip install -e .
+python -m unittest discover -s tests
 ```
 
 ## What a creator would do

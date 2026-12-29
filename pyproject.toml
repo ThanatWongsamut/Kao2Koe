@@ -12,6 +12,10 @@ requires-python = ">=3.11"
 dependencies = ["numpy>=1.26", "soundfile>=0.12"]
 
 [project.optional-dependencies]
+apple = [
+    "mlx==0.33.0",
+    "mlx-whisper==0.4.3",
+]
 ecapa = [
     "speechbrain==1.0.3",
     "torch==2.6.0",
