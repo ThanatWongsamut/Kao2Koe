@@ -4,6 +4,10 @@ Kao2Koe’s [Apache 2.0 license](LICENSE) covers original project code and docum
 
 These summaries help contributors choose appropriate inputs and dependencies. The upstream terms govern each artifact. Check the exact revision and delivery method before use or redistribution.
 
+## M3.3 portrait generation
+
+The [portrait pilot](experiments/m3_3_portraits/README.md) runs [Qwen-Image by the Qwen team](https://huggingface.co/Qwen/Qwen-Image/tree/75e0b4be04f60ec59a75f475837eced720f823b6) directly on a Google Colab GPU using Hugging Face Diffusers, Transformers and Accelerate. The [pinned release license](https://huggingface.co/Qwen/Qwen-Image/blob/75e0b4be04f60ec59a75f475837eced720f823b6/LICENSE) is Apache 2.0. We use the frozen SigLIP 2 vision model below for local evaluation. No weights, generated portraits or voice pairings are distributed.
+
 ## M3.2 image generator assessment
 
 The [license review](experiments/m3_2_generators/README.md) and [release register](experiments/m3_2_generators/releases.json) document candidate generators. Only public release metadata and terms were examined. No generator is bundled. The proposed [Qwen-Image release](https://huggingface.co/Qwen/Qwen-Image/blob/75e0b4be04f60ec59a75f475837eced720f823b6/LICENSE) lists Apache 2.0. If Cosmos outputs are used to train a future model, follow the attribution requirement in [NVIDIA §3.2](https://www.nvidia.com/en-us/agreements/enterprise-software/nvidia-open-model-license/).

@@ -4,6 +4,8 @@
 
 Kao2Koe explores how to cast a voice from an anime illustration, a realistic portrait, or a character sheet (設定資料). The goal is to let creators audition several original voices, pick one, and keep that character recognizable across languages and scenes.
 
+**M3.3 · Qwen-Image portrait pilot** — [Results and reproduction](experiments/m3_3_portraits/README.md). SigLIP 2 matched all 24 portraits to the correct brief across anime and realistic styles, even after excluding the matching seed. Visual review found all four requested cues and no visible corner mark in 12 portraits. Only two of four briefs had a passing image in both styles. No training pairs were created.
+
 **M3.2 · Portrait generator licenses** — [Compare ten alternatives and check the release evidence](experiments/m3_2_generators/README.md). Qwen-Image is the proposed local generator for both anime and realistic portraits. NVIDIA Cosmos explicitly addresses output training with attribution. H3-Image stays outside model development. No images or training pairs were created in this review.
 
 **M3.1 · Training data audit** — [Source checks, measurements and pilot proposal](experiments/m3_1_datasets/README.md). AItuber links 195 Japanese personas to multiple lines per voice. LAION offers 1,336 synthetic character demos with predominantly English speech. Both need artwork and independent casting judgments. We also checked 11,255 anime avatar records and 7,442 actor video–audio matches. No pairs have entered training.

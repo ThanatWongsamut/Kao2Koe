@@ -1,0 +1,91 @@
+{
+  "plan": "102bdbc8491d290f25b4e23453367325b946770da8f1ac1aba3e304a7ecdbabd",
+  "checked_images": 24,
+  "runtime": {
+    "gpu": "NVIDIA L4",
+    "dtype": "bfloat16",
+    "cpu_blocks": 35,
+    "packages": {
+      "torch": "2.14.1+cu130",
+      "diffusers": "0.37.1",
+      "transformers": "4.57.6",
+      "accelerate": "1.13.0",
+      "Pillow": "13.0.0"
+    },
+    "python": "3.13.18"
+  },
+  "panel_seconds": [
+    609.15,
+    553.69,
+    553.99,
+    553.6,
+    553.13,
+    550.53,
+    551.87,
+    551.34
+  ],
+  "encoder": {
+    "model": "google/siglip2-base-patch16-512",
+    "revision": "a89f5c5093f902bf39d3cd4d81d2c09867f0724b",
+    "files": {
+      "config.json": "a15bc39fbcd92498dea6d5d3cb2b0d8b9ba389d6a3f2b565ea66128a2d141934",
+      "preprocessor_config.json": "63ff380d3e424f93e6fbca5cc8e74eeed882e96fd6be2b7728aed308f3ad1513",
+      "model.safetensors": "690cc81acc8f6c80c8c9d549cd0f55000105e4c52dfa570fcc4f4994437b079f"
+    },
+    "device": "cpu",
+    "torch": "2.14.0",
+    "transformers": "5.16.1",
+    "pooling": "pooler_output",
+    "dtype": "float32",
+    "width": 768,
+    "parameters": 93520128
+  },
+  "retrieval": {
+    "whole": {
+      "top1": 24,
+      "exclude_seed": 24,
+      "queries": 24,
+      "by_brief": [
+        6,
+        6,
+        6,
+        6
+      ],
+      "by_query_style": [
+        12,
+        12
+      ],
+      "same_brief": 0.86155,
+      "different_brief": 0.67756,
+      "same_style_across_seeds": [
+        0.99023,
+        0.98441
+      ],
+      "assignments_at_least_observed": 1,
+      "assignments": 24
+    },
+    "center": {
+      "top1": 24,
+      "exclude_seed": 24,
+      "queries": 24,
+      "by_brief": [
+        6,
+        6,
+        6,
+        6
+      ],
+      "by_query_style": [
+        12,
+        12
+      ],
+      "same_brief": 0.81681,
+      "different_brief": 0.64531,
+      "same_style_across_seeds": [
+        0.9731,
+        0.97708
+      ],
+      "assignments_at_least_observed": 1,
+      "assignments": 24
+    }
+  }
+}
