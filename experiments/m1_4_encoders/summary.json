@@ -1,0 +1,96 @@
+{
+  "encoder": "speechbrain/spkrec-ecapa-voxceleb",
+  "revision": "0f99f2d0ebe89ac095bcc5903c4dd8f72b367286",
+  "checkpoint_sha256": "0575cb64845e6b9a10db9bcb74d5ac32b326b8dc90352671d345e2ee3d0126a2",
+  "dimension": 192,
+  "m13_sha256": {
+    "design.json": "ae53b3178fe209de694132bd27dadf71ffdac15a13f2f92f8dee2250c4bdc09b",
+    "clips.csv": "371bc1933dc02d24bedb1ce1a8e71f5838b4647fe83770926cb3564020de47f9",
+    "scores.csv": "3a0fb6ef8a7486a538146fcc2b46cbf7340c0a4474ec4f8c050f432203503a33"
+  },
+  "python": "3.12.12",
+  "platform": "Darwin-arm64",
+  "device": "cpu",
+  "versions": {
+    "torch": "2.6.0",
+    "torchaudio": "2.6.0",
+    "speechbrain": "1.0.3",
+    "numpy": "2.5.2",
+    "scipy": "1.18.1",
+    "soundfile": "0.14.0"
+  },
+  "wavlm": {
+    "all": {
+      "n": 36,
+      "mean_cosine": 0.876807,
+      "top1_12": 23,
+      "top1_4": 30,
+      "mean_margin12": 0.038801
+    },
+    "same": {
+      "n": 12,
+      "mean_cosine": 0.939924,
+      "top1_12": 10,
+      "top1_4": 11,
+      "mean_margin12": 0.133236
+    },
+    "cross": {
+      "n": 24,
+      "mean_cosine": 0.845248,
+      "top1_12": 13,
+      "top1_4": 19,
+      "mean_margin12": -0.008416
+    }
+  },
+  "ecapa": {
+    "all": {
+      "n": 36,
+      "mean_cosine": 0.641476,
+      "top1_12": 36,
+      "top1_4": 36,
+      "mean_margin12": 0.364185
+    },
+    "same": {
+      "n": 12,
+      "mean_cosine": 0.729378,
+      "top1_12": 12,
+      "top1_4": 12,
+      "mean_margin12": 0.427621
+    },
+    "cross": {
+      "n": 24,
+      "mean_cosine": 0.597524,
+      "top1_12": 24,
+      "top1_4": 24,
+      "mean_margin12": 0.332466
+    }
+  },
+  "paired": {
+    "all": {
+      "both_correct": 23,
+      "wavlm_only": 0,
+      "ecapa_only": 13,
+      "both_missed": 0,
+      "same_winner": 23
+    },
+    "same": {
+      "both_correct": 10,
+      "wavlm_only": 0,
+      "ecapa_only": 2,
+      "both_missed": 0,
+      "same_winner": 10
+    },
+    "cross": {
+      "both_correct": 13,
+      "wavlm_only": 0,
+      "ecapa_only": 11,
+      "both_missed": 0,
+      "same_winner": 13
+    }
+  },
+  "output_only": {
+    "n": 72,
+    "wavlm": 46,
+    "ecapa": 72
+  }
+}

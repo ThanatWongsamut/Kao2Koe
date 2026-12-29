@@ -4,7 +4,7 @@
 
 Kao2Koe explores how to cast a voice from an anime illustration, a realistic portrait, or a character sheet (設定資料). The goal is to let creators audition several original voices, pick one, and keep that character recognizable across languages and scenes.
 
-**Current milestone** · [M1.3 — 12 synthetic voices across nine language pairs](experiments/m1_3_benchmark/README.md). WavLM ranked the intended reference first among 12 choices in **23 of 36** VoxCPM2 first takes. Same-language trials scored 10/12 and cross-language trials 13/24. English → Thai scored 0/4. These results use one neutral line per language. Blinded listening and native pronunciation review remain open.
+**Current milestone** · [M1.4 — ECAPA-TDNN vs WavLM](experiments/m1_4_encoders/README.md). On the same 48 recordings, ECAPA-TDNN ranked the intended voice first in **36/36** trials and WavLM in **23/36**. English → Thai changed from 0/4 with WavLM to 4/4 with ECAPA. The closest win was only 0.012 ahead of the next reference. Listener recognition remains untested.
 
 ## Run the pilot
 
@@ -37,6 +37,15 @@ python -m kao2koe.benchmark screen
 # Listen to the references and check runs/m1.3/screen/references.csv.
 python -m kao2koe.benchmark render
 python -m kao2koe.benchmark score
+```
+
+## Compare speaker encoders
+
+With the original M1.3 audio and manifests, use a fresh Python 3.12 environment for the [M1.4 comparison](experiments/m1_4_encoders/README.md#reproduce-the-comparison). The runner checks the original recording hashes and uses the published WavLM matrix. The [paired results](experiments/m1_4_encoders/trials.csv) are available without the private audio.
+
+```sh
+python -m pip install -e '.[ecapa]'
+python -m kao2koe.encoders --run runs/m1.3 --out runs/m1.4
 ```
 
 ## What a creator would do
