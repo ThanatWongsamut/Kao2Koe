@@ -13,6 +13,13 @@ dependencies = ["numpy>=1.26", "soundfile>=0.12"]
 
 [project.optional-dependencies]
 portraits = ["Pillow>=11.3"]
+vision = [
+    "Pillow>=11.3",
+    "torch>=2.6",
+    "transformers==5.16.1",
+    "safetensors>=0.5",
+    "httpx>=0.27",
+]
 apple = [
     "mlx==0.33.0",
     "mlx-whisper==0.4.3",

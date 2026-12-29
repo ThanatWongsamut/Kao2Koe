@@ -63,7 +63,9 @@ These are independent collection targets. Start small. The 600-character set is 
 
 **M2.1 inventory.** The [first collection](../experiments/m2_1_characters/README.md) contains 24 private synthetic candidates with one original portrait each. All downstream uses await separate approval. The commissioned casting pilot remains open.
 
-**M2.2 preprocessing.** The [offline pipeline](../experiments/m2_2_preprocessing/README.md) accepts a portrait, a defined grid or individual panel boxes. It preserves all available crops and a missing-view mask. When a portrait accompanies six panels, the combined input keeps the portrait and the first five available panel roles. Sheet-only input retains all six. This provisional ordering keeps the encoder budget fixed. We verified geometry on test patterns. The next step is M2.3, frozen SigLIP 2 feature extraction on inputs cleared for that use.
+**M2.2 preprocessing.** The [offline pipeline](../experiments/m2_2_preprocessing/README.md) accepts a portrait, a defined grid or individual panel boxes. It preserves all available crops and a missing-view mask. When a portrait accompanies six panels, the combined input keeps the portrait and the first five available panel roles. Sheet-only input retains all six. This provisional ordering keeps the encoder budget fixed. We verified geometry on test patterns.
+
+**M2.3 visual features.** The [frozen SigLIP 2 extractor](../experiments/m2_3_siglip/README.md) saves one 768-dimensional pooled vector per selected view and a unit-length copy for cosine comparisons. The four M2.2 test cases yielded 16 vectors with reproducible CPU output. This technical check leaves feature extraction on approved character artwork and human casting judgments open. M2.4 will examine written voice descriptions as a casting baseline.
 
 ### How to obtain usable pairings
 

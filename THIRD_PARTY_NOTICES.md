@@ -9,7 +9,7 @@ These summaries help contributors choose appropriate inputs and dependencies. Th
 | Project | Proposed use | Upstream terms |
 |---|---|---|
 | [VoxCPM2 by OpenBMB](https://github.com/OpenBMB/VoxCPM) | M1.1–M1.7 speech experiments. The [M1.5 implementation](src/kao2koe/mlx_batch.py) changes execution to batched MLX inference with separate codec processing. | Apache 2.0 for the [code](https://github.com/OpenBMB/VoxCPM/blob/main/LICENSE) and [model weights](https://huggingface.co/openbmb/VoxCPM2) |
-| [SigLIP 2 by Google](https://huggingface.co/google/siglip2-base-patch16-512) | Encode portraits and character sheet views | The linked Base/16 512 checkpoint lists Apache 2.0 |
+| [SigLIP 2 by Google](https://huggingface.co/google/siglip2-base-patch16-512) | [M2.3](experiments/m2_3_siglip/README.md) uses the frozen vision tower. The downloader repacks its tensor index locally and retains the original weight values. | The [pinned Base/16 512 checkpoint](https://huggingface.co/google/siglip2-base-patch16-512/tree/a89f5c5093f902bf39d3cd4d81d2c09867f0724b) lists Apache 2.0 |
 
 ## Optional image generation
 
