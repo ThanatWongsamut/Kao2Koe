@@ -4,6 +4,8 @@
 
 Kao2Koe explores how to cast a voice from an anime illustration, a realistic portrait, or a character sheet (設定資料). The goal is to let creators audition several original voices, pick one, and keep that character recognizable across languages and scenes.
 
+**M2.6 · Character–voice compatibility** — [Results and review method](experiments/m2_6_compatibility/README.md). Across 24 synthetic characters, 17 had a candidate aligned with a provisional presentation target and seven had one ranked first. The automated screen flagged 20 of 72 clips for possible gender mismatch and left 28 uncertain. Listener preference remains open.
+
 **M2.5 · Voice auditions** — [Experiment and results](experiments/m2_5_auditions/README.md). We generated 216 VoxCPM2 takes for 24 synthetic characters and selected three candidates per character. Of 72 selected recordings, 27 need wording review, including all 24 Thai takes. Portraits and audio remain private.
 
 **M2.4 · Image-to-voice descriptions** — [Run the casting baseline](experiments/m2_4_descriptions/README.md). Frozen SigLIP 2 ranks 12 written directions, returning three VoxCPM2 prompts per language for each input case. One direction led 8 of 10 geometric cases. Three test clips rendered successfully, with a Thai transcription discrepancy. Character fit remains untested.

@@ -1,0 +1,96 @@
+<!doctype html>
+<html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src data:; media-src data:; style-src 'unsafe-inline'; script-src 'unsafe-inline'">
+<title>Kao2Koe · Casting review</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f3f3ed;color:#1d312d;font:15px/1.45 system-ui,sans-serif}main{max-width:1290px;margin:auto;padding:24px}
+h1,h2,p{margin:0}h1{font:500 clamp(28px,4vw,42px) Georgia}h2{font-size:20px}small,.muted{font-size:13px;color:#526560}
+header,nav,.row,footer{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}header{margin-bottom:16px}
+button,select,textarea{cursor:pointer;border:1px solid #cbd3cc;border-radius:8px;color:inherit;background:white;font:inherit;padding:8px 12px;max-width:100%}
+button:hover,select:hover{border-color:#227566}button[aria-current=true],#save{background:#174f46;color:white}
+#strip{display:grid;grid-template-columns:repeat(12,1fr);gap:5px;margin:12px 0 20px}#strip button{padding:6px 0;font-size:13px}
+#grid{display:grid;grid-template-columns:1.08fr repeat(3,1fr);gap:12px}article,aside{min-width:0;padding:16px;border-radius:15px;background:#fff;box-shadow:0 2px 4px #17393209}
+aside{background:#e1e9df}img{width:100%;aspect-ratio:1;display:block;border-radius:10px;object-fit:cover;margin:10px 0}
+audio{width:100%;margin:12px 0 5px;height:42px}article label,aside label{display:flex;align-items:center;justify-content:space-between;font-size:14px;gap:6px;margin-top:6px}
+article select,aside select{font-size:14px;padding:6px;min-width:65px}
+.tag{font-size:13px;border-radius:6px;padding:4px 8px;display:inline-block;background:#efeee9}.aligned{background:#d8f3e4;color:#14563d}.mismatch{background:#fbe0d2;color:#843818}
+.box{padding:11px;background:#f5f6f3;border-radius:10px;font-size:13px;margin:6px 0 12px;min-height:136px}.box p{margin-top:6px}
+details{font-size:13px;margin-top:10px}summary{cursor:pointer;font-weight:600}footer{margin:15px 0}textarea{flex:1;min-width:200px;cursor:text}
+#context{padding:12px 0;font-size:14px}#guide{border-top:1px solid #ccd5cd;padding-top:12px;max-width:1000px}
+@media(max-width:1010px){#grid{grid-template-columns:repeat(2,1fr)}#strip{grid-template-columns:repeat(8,1fr)}}
+@media(max-width:590px){main{padding:14px}#grid{grid-template-columns:1fr}#strip{grid-template-columns:repeat(6,1fr)}aside img{max-width:280px;margin:12px auto}#grid article{padding:14px}.box{min-height:auto}}
+</style>
+<main>
+<header><div><small>KAO2KOE &nbsp; / &nbsp; M2.6 &nbsp; / &nbsp; PRIVATE · SYNTHETIC</small><h1>Character casting review</h1></div>
+<div><button id="save">Export my review ↓</button> <small id="count"></small></div></header>
+<nav><div><select id="filter" aria-label="Show characters"><option value="all">All characters</option><option value="unresolved">No clear match · original brief</option><option value="th">Thai</option><option value="en">English</option><option value="ja">Japanese</option><option value="anime">Anime</option><option value="realistic">Realistic</option></select>
+<label><input type="checkbox" id="show" checked> Show automated checks</label></div>
+<div><button id="prev">← Previous</button> <button id="next">Next →</button></div></nav>
+<div id="context"></div><div id="strip"></div><div id="grid"></div>
+<footer><label for="choice">My pick</label><select id="choice"><option value="">Undecided</option><option>A</option><option>B</option><option>C</option><option>Reject all</option><option>Tie</option></select>
+<textarea rows="1" id="notes" aria-label="Review notes" placeholder="Casting notes, pronunciation or reasons to recast"></textarea></footer>
+<small id="status">Your ratings are separate from the automated checks. Export to keep a copy.</small>
+<details id="guide"><summary>How to read this screen</summary>
+<p>1 = poor, 3 = plausible, 5 = excellent. Judge the character, age, personality and naturalness separately. Turn off automated checks to listen without suggestions. A, B and C retain their M2.5 positions. All three read the same line.</p>
+<p>The provisional target follows the written adult character brief. Change it freely. “Open” skips the presentation test. F and M indicate similarity to synthetic voices prompted as feminine or masculine. Disagreements across encoders or reference subsets stay uncertain. These are weak cues, not identity labels or listener ratings.</p>
+<p>Register compares median pitch with the other two takes. Pace compares total line duration with the language median where a quick or slow delivery was requested. “Listen first” prioritizes an aligned group, then register agreement, avoids contrary pacing where possible, then uses the original image rank. The public summary uses the original briefs. Local overrides affect this review only.</p>
+</details></main>
+<script>
+const data=/*PRIVATE_DATA*/[], el=id=>document.getElementById(id), langs={th:'Thai',ja:'Japanese',en:'English'},
+ groups={F:'Feminine',M:'Masculine','?':'Uncertain',open:'Open'}, key='kao2koe26-'+data.map(c=>c.voices[0].sha256.slice(0,8)).join('');
+let reviews={},list=data,i=0;
+try{reviews=JSON.parse(localStorage.getItem(key)||'{}')}catch{}
+const state=c=>reviews[c.id]??={target:c.target,choice:'',notes:'',ratings:[{},{},{}]};
+function count(){el('count').textContent=data.filter(c=>state(c).choice).length+' / '+data.length+' decided'}
+function save(){
+ try{localStorage.setItem(key,JSON.stringify(reviews));el('status').textContent='Saved in this browser. Export to keep a separate copy.'}
+ catch{el('status').textContent='Browser storage unavailable. Export before closing.'}count()
+}
+function select(parent,label,values,obj,field,callback){
+ const l=document.createElement('label'),s=document.createElement('select');l.textContent=label;
+ for(const [id,name] of Object.entries(values))s.add(new Option(name,id));
+ s.value=obj[field]||'';s.onchange=()=>{obj[field]=s.value;save();if(callback)callback()};l.append(s);parent.append(l)
+}
+function flag(r,t){return t==='open'?'open':r.proxy==='?'?'uncertain':r.proxy===t?'aligned':'mismatch'}
+function first(c,t){
+ const a=c.voices.map(v=>v.row).filter(r=>flag(r,t)==='aligned');
+ const score=r=>(r.register_check==='aligned'?0:20)+(r.pace_check==='off'?5:0)+r.rank;
+ return a.sort((x,y)=>score(x)-score(y))[0]?.letter
+}
+function render(){
+ const c=list[i],s=state(c),show=el('show').checked,pick=first(c,s.target);
+ el('strip').replaceChildren();list.forEach((x,j)=>{const b=document.createElement('button');b.textContent=x.id+(state(x).choice?' ✓':'');b.setAttribute('aria-current',i===j);b.onclick=()=>{i=j;render()};el('strip').append(b)});
+ el('context').textContent=show?'Original briefs · 72 clips · 24 aligned · 20 possible mismatches · 28 uncertain. Current target · '+(pick?'Listen to '+pick+' first.':s.target==='open'?'Open casting.':'No clear match. Review all three.'):'Listen to each candidate before choosing. Scores of 1 to 5 are optional.';
+ const grid=el('grid');grid.replaceChildren();const aside=document.createElement('aside');
+ aside.innerHTML='<div class="row"><h2>'+c.id+'</h2><span>'+langs[c.language]+' · '+c.domain+'</span></div><img id="portrait" alt="Synthetic character"><p id="line"></p>';
+ aside.querySelector('img').src=c.img;aside.querySelector('p').textContent=c.line;
+ const info=document.createElement('small');info.textContent='Brief · age '+c.age+' · '+groups[c.target]+' default';aside.append(info);
+ select(aside,'Voice target',{F:'Feminine',M:'Masculine',open:'Open'},s,'target',render);grid.append(aside);
+ c.voices.forEach((v,j)=>{
+ const a=document.createElement('article'),r=v.row,f=flag(r,s.target);
+ a.innerHTML='<div class="row"><h2>Voice '+r.letter+'</h2><small>'+r.seconds.toFixed(2)+' s</small></div><audio controls preload="metadata"></audio>';
+ const audio=a.querySelector('audio');audio.src=v.audio;audio.onplay=()=>document.querySelectorAll('audio').forEach(x=>{if(x!==audio)x.pause()});
+ if(show){
+ const box=document.createElement('div');box.className='box';
+ box.innerHTML='<span class="tag '+f+'">'+(f==='mismatch'?'Possible mismatch':f)+'</span><p>'+groups[r.proxy]+' proxy · '+(r.hz?Math.round(r.hz)+' Hz':'pitch uncertain')+'</p><p>'+r.direction+' · rank '+r.rank+'<br>'+r.register+' register · '+r.register_check+'<br>Pace · '+(r.pace_target||'unspecified')+' · '+r.pace_check+'</p>';
+ const more=document.createElement('details');more.innerHTML='<summary>Direction &amp; checks</summary>';const p=document.createElement('p');p.textContent=v.voice+' ECAPA '+r.ecapa_group+' · WavLM '+r.wavlm_group+'. '+v.check+'.';more.append(p);box.append(more);a.append(box)}
+ const rating=s.ratings[j];select(a,'I hear',{'':'—',F:'Feminine',M:'Masculine',mixed:'Mixed',unsure:'Unsure'},rating,'heard');
+ for(const [k,label] of Object.entries({fit:'Overall fit',age:'Age fit',personality:'Personality',natural:'Naturalness'})){
+ select(a,label,{'':'—',1:1,2:2,3:3,4:4,5:5},rating,k)}
+ select(a,'Pronunciation',{'':'—',ok:'OK',check:'Check',unsure:'Unsure'},rating,'speech');grid.append(a)
+ });
+ el('choice').value=s.choice;el('notes').value=s.notes;count()
+}
+el('choice').onchange=e=>{state(list[i]).choice=e.target.value;save();render()};
+el('notes').oninput=e=>{state(list[i]).notes=e.target.value;save()};
+el('filter').onchange=e=>{const f=e.target.value;list=data.filter(c=>[c.domain,c.language,'all'].includes(f)||(f==='unresolved'&&!first(c,c.target)));i=0;render()};
+el('show').onchange=render;
+for(const [id,n] of [['prev',-1],['next',1]])el(id).onclick=()=>{i=(i+n+list.length)%list.length;render()};
+el('save').onclick=()=>{
+ const review=data.map(c=>({id:c.id,briefTarget:c.target,...state(c),clips:c.voices.map(v=>v.clip)}));
+ const a=document.createElement('a');a.download='Kao2Koe-M2.6-private-review.json';
+ a.href=URL.createObjectURL(new Blob([JSON.stringify({schema:'kao2koe.private26',review},null,2)],{type:'application/json'}));
+ a.click();setTimeout(()=>URL.revokeObjectURL(a.href),3000)
+};
+if(data.length)render();else el('context').textContent='Build this template with the private M2.5 player and M2.6 results first.';
+</script></html>

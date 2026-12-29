@@ -1,0 +1,202 @@
+{
+  "overall": {
+    "characters": 24,
+    "clips": 72,
+    "aligned": 24,
+    "mismatch": 20,
+    "uncertain": 28,
+    "rank1_aligned": 7,
+    "rank1_mismatch": 8,
+    "has_alignment": 17,
+    "all_mismatch": 0,
+    "has_both": 9,
+    "ordered_trios": 9,
+    "register_aligned": 31,
+    "register_uncertain": 24
+  },
+  "pace": {
+    "unscored": 32,
+    "aligned": 21,
+    "uncertain": 10,
+    "off": 9
+  },
+  "permutation": {
+    "assignments": 46656,
+    "observed": 24,
+    "mean": 22.0,
+    "at_least_observed": 12150
+  },
+  "rank1_permutation": {
+    "assignments": 46656,
+    "observed": 7,
+    "mean": 7.5,
+    "at_least_observed": 34236
+  },
+  "controls": {
+    "th": {
+      "ecapa": 11,
+      "wavlm": 10,
+      "aligned": 10,
+      "mismatch": 1,
+      "uncertain": 1
+    },
+    "en": {
+      "ecapa": 8,
+      "wavlm": 9,
+      "aligned": 7,
+      "mismatch": 2,
+      "uncertain": 3
+    },
+    "ja": {
+      "ecapa": 9,
+      "wavlm": 10,
+      "aligned": 9,
+      "mismatch": 2,
+      "uncertain": 1
+    }
+  },
+  "full_pool": {
+    "mismatch": 30,
+    "aligned": 31,
+    "uncertain": 11
+  },
+  "missing_pitch": 10,
+  "rank1_and_register": 4,
+  "language": {
+    "en": {
+      "characters": 8,
+      "clips": 24,
+      "aligned": 6,
+      "mismatch": 6,
+      "uncertain": 12,
+      "rank1_aligned": 3,
+      "rank1_mismatch": 2,
+      "has_alignment": 6,
+      "all_mismatch": 0,
+      "has_both": 2,
+      "ordered_trios": 1,
+      "register_aligned": 5,
+      "register_uncertain": 9
+    },
+    "ja": {
+      "characters": 8,
+      "clips": 24,
+      "aligned": 8,
+      "mismatch": 9,
+      "uncertain": 7,
+      "rank1_aligned": 2,
+      "rank1_mismatch": 4,
+      "has_alignment": 6,
+      "all_mismatch": 0,
+      "has_both": 3,
+      "ordered_trios": 3,
+      "register_aligned": 10,
+      "register_uncertain": 12
+    },
+    "th": {
+      "characters": 8,
+      "clips": 24,
+      "aligned": 10,
+      "mismatch": 5,
+      "uncertain": 9,
+      "rank1_aligned": 2,
+      "rank1_mismatch": 2,
+      "has_alignment": 5,
+      "all_mismatch": 0,
+      "has_both": 4,
+      "ordered_trios": 5,
+      "register_aligned": 16,
+      "register_uncertain": 3
+    }
+  },
+  "domain": {
+    "anime": {
+      "characters": 12,
+      "clips": 36,
+      "aligned": 12,
+      "mismatch": 8,
+      "uncertain": 16,
+      "rank1_aligned": 4,
+      "rank1_mismatch": 4,
+      "has_alignment": 9,
+      "all_mismatch": 0,
+      "has_both": 5,
+      "ordered_trios": 4,
+      "register_aligned": 13,
+      "register_uncertain": 15
+    },
+    "realistic": {
+      "characters": 12,
+      "clips": 36,
+      "aligned": 12,
+      "mismatch": 12,
+      "uncertain": 12,
+      "rank1_aligned": 3,
+      "rank1_mismatch": 4,
+      "has_alignment": 8,
+      "all_mismatch": 0,
+      "has_both": 4,
+      "ordered_trios": 5,
+      "register_aligned": 18,
+      "register_uncertain": 9
+    }
+  },
+  "target": {
+    "F": {
+      "characters": 12,
+      "clips": 36,
+      "aligned": 11,
+      "mismatch": 9,
+      "uncertain": 16,
+      "rank1_aligned": 3,
+      "rank1_mismatch": 3,
+      "has_alignment": 9,
+      "all_mismatch": 0,
+      "has_both": 5,
+      "ordered_trios": 5,
+      "register_aligned": 17,
+      "register_uncertain": 9
+    },
+    "M": {
+      "characters": 12,
+      "clips": 36,
+      "aligned": 13,
+      "mismatch": 11,
+      "uncertain": 12,
+      "rank1_aligned": 4,
+      "rank1_mismatch": 5,
+      "has_alignment": 8,
+      "all_mismatch": 0,
+      "has_both": 4,
+      "ordered_trios": 4,
+      "register_aligned": 14,
+      "register_uncertain": 15
+    }
+  },
+  "register": {
+    "low": {
+      "proxy": {
+        "M": 10,
+        "?": 11,
+        "F": 3
+      },
+      "median_hz": 128.4
+    },
+    "middle": {
+      "proxy": {
+        "F": 7,
+        "?": 9,
+        "M": 8
+      },
+      "median_hz": 160.2
+    },
+    "high": {
+      "proxy": {
+        "?": 8,
+        "F": 12,
+        "M": 4
+      },
+      "median_hz": 221.4
+    }
+  }
+}

@@ -12,6 +12,7 @@ requires-python = ">=3.11"
 dependencies = ["numpy>=1.26", "soundfile>=0.12"]
 
 [project.optional-dependencies]
+casting = ["librosa==1.0.0", "scipy>=1.11"]
 portraits = ["Pillow>=11.3"]
 vision = [
     "Pillow>=11.3",

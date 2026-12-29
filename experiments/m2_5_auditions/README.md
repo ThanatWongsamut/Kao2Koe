@@ -4,6 +4,8 @@
 
 [Aggregate results](summary.json) · [Job planning and selection](../../src/kao2koe/auditions.py) · [Batched VoxCPM2 generation](../../src/kao2koe/audition_mlx.py) · [Tests](../../tests/test_auditions.py)
 
+[M2.6 follow-up](../m2_6_compatibility/README.md) checks presentation, register and pace under a separate private evaluation approval.
+
 ## What to review
 
 Each language has 24 selected recordings. Counts below are full-line transcript matches after [M1.6 normalization](../../src/kao2koe/robustness_results.py). The first-take baseline uses the first seed for each of the 72 directions. Whisper medium contributed to selection. Whisper small was held out.
