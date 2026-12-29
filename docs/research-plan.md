@@ -6,9 +6,9 @@
 
 A creator uploads an anime illustration, a realistic portrait or a character sheet (設定資料). Three voices audition with the same line. The creator saves one and can reopen it later to speak new dialogue in any of the three languages. For realistic portraits, the goal is an original voice the creator finds plausible.
 
-**First decision.** Test whether VoxCPM2 can preserve a chosen voice across languages before paying for a large paired dataset. Then test whether a learned image adapter improves casting over a written voice description. This document specifies experiments. All collection targets, hyperparameters and thresholds are proposals. No models have been trained or benchmarked here.
+**First decision.** Test whether VoxCPM2 can preserve a chosen voice across languages before paying for a large paired dataset. Then test whether a learned image adapter improves casting over a written voice description. The [M1.7 report](../experiments/m1_7_validation/README.md) closes the automated speech baseline on synthetic voices. The image adapter has not been trained. Collection targets, training settings and human listening thresholds remain proposals.
 
-**Start here.** The first speech test needs just 12 approved recordings and nine scripts. The first casting pilot needs 24 characters and 24 development voices. Approve the larger collection only after checking human agreement and whether a short learned sequence can carry a recognizable voice.
+**Research status.** The separate human listening study needs 12 approved recordings and nine scripts. The proposed casting pilot needs 24 characters and 24 development voices. Approve the larger collection only after checking human agreement and whether a short learned sequence can carry a recognizable voice.
 
 ## 1 · Architecture and scope
 
@@ -225,6 +225,10 @@ First profile 100 training steps on the available hardware before estimating cos
 **Robustness.** [M1.5](../experiments/m1_5_robustness/README.md) expanded the same 12 voices to five sentences per language and three seeds. Across 360 cross-language takes ECAPA-TDNN retrieved the intended voice 351 times and WavLM 238 times. Use ECAPA as the primary retrieval diagnostic for this panel and retain WavLM for disagreement analysis. Have native speakers evaluate wording and pronunciation separately from identity. Include the Thai keys line, Japanese meeting time, short train warnings and cases where both encoders succeeded despite a transcript mismatch.
 
 **Pronunciation and selection.** [M1.6](../experiments/m1_6_pronunciation/README.md) compared text alternatives and automatic selection across 972 synthetic takes. Use the three-seed selector as the next baseline, keeping all decisions available for review. Test digit formatting for Japanese times on unseen lines. For Thai, ask native listeners to transcribe short clips without seeing the script first, then rate target words, tones and pauses. Include both ASR disagreements and clips where the recognizers agreed. Evaluate voice identity separately.
+
+**M1 closeout.** [M1.7](../experiments/m1_7_validation/README.md) freezes a reproducible baseline for casting research. Reuse one approved WAV, produce three takes with fixed seeds, use ECAPA and Whisper medium to rank them and retain small and WavLM as separate checks. Review names, numbers, short lines and endings by ear. Keep the initial panel separate from casting development and locked evaluation. This closes the automated research milestone. Human identification, native-language pronunciation, naturalness and a second-generator comparison remain separate studies.
+
+### Planned human listening study
 
 1. Collect 12 clean, authorized reference clips from distinct speakers, four per source language. Start with 8–10 seconds of neutral speech each, with exact transcripts. Include similar-sounding speakers for a challenging comparison.
 2. Start with VoxCPM2 in reference mode and [Confucius4-TTS](https://github.com/netease-youdao/Confucius4-TTS). Supply identical reference recordings and scripts. Keep [OmniVoice](https://github.com/k2-fsa/OmniVoice) as a third comparison if the first two disagree or miss the targets. Report whether a mode uses transcripts and keep generated references separate from human ones.

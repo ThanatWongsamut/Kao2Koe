@@ -1,0 +1,15 @@
+{
+  "seeds": [42, 1729, 2026],
+  "lines": [
+    {"id":"window", "th":"หน้าต่างยังเปิดอยู่", "en":"The window is still open.", "ja":"窓はまだ開いているよ。"},
+    {"id":"choice", "th":"ชอบสีไหนมากกว่ากัน", "en":"Which color do you like better?", "ja":"どっちの色が好き？"},
+    {"id":"clock", "th":"ร้านเปิดตอนเก้าโมงเช้า", "en":"The store opens at nine.", "ja":"店は朝9時に開きます。"},
+    {"id":"name", "th":"มาลีมาถึงแล้ว", "en":"Maya just arrived.", "ja":"美咲が着いたよ。"},
+    {"id":"warning", "th":"อย่าแตะนะ มันร้อน", "en":"Don't touch it! It's hot!", "ja":"熱いから触らないで！"},
+    {"id":"count", "th":"ขอตั๋วสองใบครับ", "en":"Two tickets, please.", "ja":"切符を二枚ください。"},
+    {"id":"date", "th":"วันเกิดฉันคือวันที่ห้าพฤษภาคม", "en":"My birthday is May fifth.", "ja":"誕生日は五月五日です。"},
+    {"id":"relief", "th":"โล่งอกไปที ปลอดภัยแล้ว", "en":"What a relief! We're safe.", "ja":"よかった、もう安心だね。"},
+    {"id":"contrast", "th":"ข้าวถุงนี้สีขาว", "en":"She sells fresh fish.", "ja":"切手を切ってください。"},
+    {"id":"request", "th":"ช่วยปิดประตูเบา ๆ หน่อย", "en":"Please close the door quietly.", "ja":"静かにドアを閉めてね。"}
+  ]
+}

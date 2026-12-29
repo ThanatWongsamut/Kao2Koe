@@ -32,7 +32,7 @@ def validate(cfg):
         raise ValueError("Seed outside uint32 range.")
 
 
-def measure(wav, rate):
+def measure(wav, rate, *, record_quiet=False):
     x = np.asarray(wav, dtype=np.float64)
     if x.ndim != 1 or rate != 48000 or not np.isfinite(x).all():
         raise ValueError("Expected finite mono 48 kHz audio.")
@@ -40,9 +40,10 @@ def measure(wav, rate):
     if not 0.6 <= duration <= 20:
         raise ValueError(f"Unexpected duration: {duration:.2f}s")
     rms = np.sqrt(np.mean(x ** 2))
-    if rms < 0.001:
+    if rms == 0 or (rms < 0.001 and not record_quiet):
         raise ValueError("Silent or near-silent audio.")
-    return {"seconds": round(duration, 3), "peak": round(float(np.max(np.abs(x))), 6),
+    return {**({"near_silent": True} if rms < 0.001 else {}),
+            "seconds": round(duration, 3), "peak": round(float(np.max(np.abs(x))), 6),
             "rms_dbfs": round(float(20 * np.log10(rms)), 2)}
 
 

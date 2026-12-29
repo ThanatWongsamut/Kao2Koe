@@ -1,0 +1,31 @@
+number,text,first,second,clearer,note
+1,หน้าต่างยังเปิดอยู่,th1_th_window_2026,th1_th_window_42,tie,The window phrase and the final vowel sound very similar.
+2,The window is still open.,en3_en_window_1729,en3_en_window_42,tie,Both include still open. The first stretches still and open.
+3,窓はまだ開いているよ。,ja1_ja_window_2026,ja1_ja_window_42,tie,Both have a clear ending and similar background noise.
+4,ชอบสีไหนมากกว่ากัน,en2_th_choice_42,en2_th_choice_42,tie,Both give the color question quickly with a clear ending.
+5,Which color do you like better?,ja4_en_choice_2026,ja4_en_choice_42,tie,The first delivery is slower and the second is brisk. Both questions are clear.
+6,どっちの色が好き？,th2_ja_choice_1729,th2_ja_choice_42,first,The first question is clear. The second begins with an extra burst and loses the ending.
+7,ร้านเปิดตอนเก้าโมงเช้า,ja3_th_clock_42,ja3_th_clock_42,tie,Both have the opening and the time in a low even voice.
+8,The store opens at nine.,th1_en_clock_1729,th1_en_clock_42,tie,Nine is clear in both. The first holds the vowel a little longer.
+9,店は朝9時に開きます。,en3_ja_clock_42,en3_ja_clock_2026,second,The first sounds like nise and the second like mise. Both read the hour clearly.
+10,มาลีมาถึงแล้ว,th4_th_name_42,th4_th_name_42,tie,Both versions have the same sounding name and arrival phrase.
+11,Maya just arrived.,en2_en_name_42,en2_en_name_2026,tie,Both say Maya. The first ends with a questioning rise and the second with a statement.
+12,美咲が着いたよ。,ja4_ja_name_2026,ja4_ja_name_42,first,The first is closer to Misaki but sounds like Misagi. The second sounds like Maisaki.
+13,อย่าแตะนะ มันร้อน,en1_th_warning_42,en1_th_warning_42,tie,The warning and the pause before hot sound similar in both.
+14,Don't touch it! It's hot!,ja3_en_warning_2026,ja3_en_warning_42,tie,Both give the two clauses with a measured pause.
+15,熱いから触らないで！,th1_ja_warning_42,th1_ja_warning_42,tie,Both start with a sharp breath and then deliver the full warning.
+16,ขอตั๋วสองใบครับ,ja2_th_count_1729,ja2_th_count_42,first,The opening request is clearer in the first. The second starts with an unusual ha sound.
+17,"Two tickets, please.",th4_en_count_42,th4_en_count_42,tie,Both have the quantity and please. The end of tickets is soft.
+18,切符を二枚ください。,en2_ja_count_2026,en2_ja_count_42,second,Neither clearly says kippu. The second preserves ni mai kudasai more clearly.
+19,วันเกิดฉันคือวันที่ห้าพฤษภาคม,th3_th_date_1729,th3_th_date_42,tie,Both include the day and a similar sounding month. The middle of the month is quick.
+20,My birthday is May fifth.,en1_en_date_1729,en1_en_date_42,tie,The birthday and May fifth are clear in both.
+21,誕生日は五月五日です。,ja3_ja_date_42,ja3_ja_date_1729,tie,Both read the date as gogatsu itsuka. The first pauses longer before the month.
+22,โล่งอกไปที ปลอดภัยแล้ว,en4_th_relief_42,en4_th_relief_1729,first,The first opening sounds closer to the target. The second loses a consonant in the first word.
+23,What a relief! We're safe.,ja2_en_relief_1729,ja2_en_relief_42,first,The first has more distinct syllables. The second sounds strained and much higher but both include safe.
+24,よかった、もう安心だね。,th4_ja_relief_42,th4_ja_relief_42,tie,The little breath and the phrase of relief are alike in both.
+25,ข้าวถุงนี้สีขาว,ja1_th_contrast_42,ja1_th_contrast_42,tie,Both have a similar sounding contrast between the first and last words. Check the tones with a native listener.
+26,She sells fresh fish.,th3_en_contrast_1729,th3_en_contrast_42,tie,Both have a clear final fish after fresh. There is background noise.
+27,切手を切ってください。,en1_ja_contrast_42,en1_ja_contrast_42,tie,Both sound alike and the first part is garbled. I cannot hear kitte o clearly in either.
+28,ช่วยปิดประตูเบา ๆ หน่อย,th2_th_request_42,th2_th_request_42,tie,The request is fast in both with a very compressed opening.
+29,Please close the door quietly.,en4_en_request_42,en4_en_request_2026,tie,The second has a longer pause after please. Both preserve quietly.
+30,静かにドアを閉めてね。,ja2_ja_request_42,ja2_ja_request_42,tie,Both include the whole request and final ne.

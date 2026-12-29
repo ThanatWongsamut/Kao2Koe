@@ -1,0 +1,205 @@
+{
+  "host": "Apple M1 Pro, 32 GB unified memory",
+  "device": "MLX GPU, CPU codec and speaker encoders",
+  "cpu_threads_env": 4,
+  "stage_timing": {
+    "mlx": {
+      "start_offset_s": 0.0,
+      "elapsed_s": 410.79,
+      "exit_code": 0
+    },
+    "decode": {
+      "start_offset_s": 9.6,
+      "elapsed_s": 542.73,
+      "exit_code": 1
+    },
+    "resume": {
+      "start_offset_s": 592.73,
+      "elapsed_s": 50.27,
+      "exit_code": 0
+    },
+    "ecapa": {
+      "start_offset_s": 643.04,
+      "elapsed_s": 32.13,
+      "exit_code": 0
+    },
+    "wavlm": {
+      "start_offset_s": 675.2,
+      "elapsed_s": 92.54,
+      "exit_code": 0
+    },
+    "medium": {
+      "start_offset_s": 411.24,
+      "elapsed_s": 504.85,
+      "exit_code": 0
+    },
+    "small": {
+      "start_offset_s": 916.13,
+      "elapsed_s": 170.03,
+      "exit_code": 0
+    }
+  },
+  "preparation_separate_s": 16.512,
+  "output_seconds": 2083.04,
+  "min_duration_s": 0.96,
+  "max_duration_s": 10.24,
+  "cap_hits": 2,
+  "render_wall_seconds": 643.0,
+  "render_seconds_per_candidate": 0.595,
+  "amortized_render_seconds_per_three": 1.786,
+  "render_real_time_factor": 0.3087,
+  "all_stages_wall_seconds": 1086.15,
+  "notes": "Monotonic process durations and wall-clock offsets. An initial decoder stop on a near-silent clip and the recovery interval are included. Overlapping stages include startup and waits. Rendering spans MLX start through last codec process exit. The full interval ends after the last encoder or recognizer. Excludes separate preparation, analysis, packaging and review.",
+  "batches": [
+    {
+      "batch": "window_th",
+      "seconds": 10.63,
+      "audio_seconds": 51.04
+    },
+    {
+      "batch": "window_en",
+      "seconds": 16.65,
+      "audio_seconds": 76.0
+    },
+    {
+      "batch": "window_ja",
+      "seconds": 14.96,
+      "audio_seconds": 74.4
+    },
+    {
+      "batch": "choice_th",
+      "seconds": 11.65,
+      "audio_seconds": 56.16
+    },
+    {
+      "batch": "choice_en",
+      "seconds": 12.91,
+      "audio_seconds": 68.0
+    },
+    {
+      "batch": "choice_ja",
+      "seconds": 14.89,
+      "audio_seconds": 75.04
+    },
+    {
+      "batch": "clock_th",
+      "seconds": 12.39,
+      "audio_seconds": 65.92
+    },
+    {
+      "batch": "clock_en",
+      "seconds": 12.9,
+      "audio_seconds": 68.64
+    },
+    {
+      "batch": "clock_ja",
+      "seconds": 19.19,
+      "audio_seconds": 86.08
+    },
+    {
+      "batch": "name_th",
+      "seconds": 9.4,
+      "audio_seconds": 47.36
+    },
+    {
+      "batch": "name_en",
+      "seconds": 10.42,
+      "audio_seconds": 56.64
+    },
+    {
+      "batch": "name_ja",
+      "seconds": 11.83,
+      "audio_seconds": 59.68
+    },
+    {
+      "batch": "warning_th",
+      "seconds": 10.73,
+      "audio_seconds": 55.68
+    },
+    {
+      "batch": "warning_en",
+      "seconds": 16.7,
+      "audio_seconds": 80.16
+    },
+    {
+      "batch": "warning_ja",
+      "seconds": 14.3,
+      "audio_seconds": 72.32
+    },
+    {
+      "batch": "count_th",
+      "seconds": 9.48,
+      "audio_seconds": 48.48
+    },
+    {
+      "batch": "count_en",
+      "seconds": 10.54,
+      "audio_seconds": 55.68
+    },
+    {
+      "batch": "count_ja",
+      "seconds": 14.44,
+      "audio_seconds": 76.0
+    },
+    {
+      "batch": "date_th",
+      "seconds": 18.28,
+      "audio_seconds": 93.76
+    },
+    {
+      "batch": "date_en",
+      "seconds": 13.39,
+      "audio_seconds": 71.04
+    },
+    {
+      "batch": "date_ja",
+      "seconds": 16.04,
+      "audio_seconds": 84.0
+    },
+    {
+      "batch": "relief_th",
+      "seconds": 15.61,
+      "audio_seconds": 80.48
+    },
+    {
+      "batch": "relief_en",
+      "seconds": 14.16,
+      "audio_seconds": 75.04
+    },
+    {
+      "batch": "relief_ja",
+      "seconds": 16.67,
+      "audio_seconds": 88.0
+    },
+    {
+      "batch": "contrast_th",
+      "seconds": 10.78,
+      "audio_seconds": 56.16
+    },
+    {
+      "batch": "contrast_en",
+      "seconds": 12.46,
+      "audio_seconds": 67.84
+    },
+    {
+      "batch": "contrast_ja",
+      "seconds": 13.1,
+      "audio_seconds": 68.16
+    },
+    {
+      "batch": "request_th",
+      "seconds": 12.86,
+      "audio_seconds": 64.0
+    },
+    {
+      "batch": "request_en",
+      "seconds": 14.94,
+      "audio_seconds": 80.0
+    },
+    {
+      "batch": "request_ja",
+      "seconds": 16.01,
+      "audio_seconds": 81.28
+    }
+  ]
+}

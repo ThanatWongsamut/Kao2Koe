@@ -1,6 +1,6 @@
 # Third-party notices
 
-Kao2Koe’s [Apache 2.0 license](LICENSE) covers original project code and documentation. The [research plan](docs/research-plan.md) references the projects below. This repository distributes no third-party checkpoints or datasets. The M1.5 and M1.6 Apple silicon implementation adapts the VoxCPM2 inference procedure.
+Kao2Koe’s [Apache 2.0 license](LICENSE) covers original project code and documentation. The [research plan](docs/research-plan.md) references the projects below. This repository distributes no third-party checkpoints or datasets. The M1.5–M1.7 Apple silicon implementation adapts the VoxCPM2 inference procedure.
 
 These summaries help contributors choose appropriate inputs and dependencies. The upstream terms govern each artifact. Check the exact revision and delivery method before use or redistribution.
 
@@ -8,7 +8,7 @@ These summaries help contributors choose appropriate inputs and dependencies. Th
 
 | Project | Proposed use | Upstream terms |
 |---|---|---|
-| [VoxCPM2 by OpenBMB](https://github.com/OpenBMB/VoxCPM) | M1.1–M1.6 speech experiments. The [M1.5 implementation](src/kao2koe/mlx_batch.py) changes execution to batched MLX inference with separate codec processing. | Apache 2.0 for the [code](https://github.com/OpenBMB/VoxCPM/blob/main/LICENSE) and [model weights](https://huggingface.co/openbmb/VoxCPM2) |
+| [VoxCPM2 by OpenBMB](https://github.com/OpenBMB/VoxCPM) | M1.1–M1.7 speech experiments. The [M1.5 implementation](src/kao2koe/mlx_batch.py) changes execution to batched MLX inference with separate codec processing. | Apache 2.0 for the [code](https://github.com/OpenBMB/VoxCPM/blob/main/LICENSE) and [model weights](https://huggingface.co/openbmb/VoxCPM2) |
 | [SigLIP 2 by Google](https://huggingface.co/google/siglip2-base-patch16-512) | Encode portraits and character sheet views | The linked Base/16 512 checkpoint lists Apache 2.0 |
 
 ## Optional image generation
@@ -24,12 +24,12 @@ These summaries help contributors choose appropriate inputs and dependencies. Th
 
 | Project | What to check |
 |---|---|
-| [OpenAI Whisper](https://github.com/openai/whisper) | M1.1, M1.3, M1.5 and M1.6 use the multilingual medium model. M1.6 also checks the selected takes with multilingual small. The upstream project lists its code and weights under the [MIT license](https://github.com/openai/whisper/blob/main/LICENSE). |
-| [MLX](https://github.com/ml-explore/mlx) and [MLX Whisper](https://github.com/ml-explore/mlx-examples/tree/main/whisper) | M1.5 and M1.6 run synthesis and transcription on Apple silicon with these MIT-licensed dependencies. The [transcription runner](src/kao2koe/speech_check.py) loads Whisper weights locally and uses fused encoder attention. |
+| [OpenAI Whisper](https://github.com/openai/whisper) | M1.1, M1.3 and M1.5–M1.7 use the multilingual medium model. M1.6 and M1.7 also evaluate the recordings with multilingual small. The upstream project lists its code and weights under the [MIT license](https://github.com/openai/whisper/blob/main/LICENSE). |
+| [MLX](https://github.com/ml-explore/mlx) and [MLX Whisper](https://github.com/ml-explore/mlx-examples/tree/main/whisper) | M1.5–M1.7 run synthesis and transcription on Apple silicon with these MIT-licensed dependencies. The [transcription runner](src/kao2koe/speech_check.py) loads Whisper weights locally and uses fused encoder attention. |
 | [Confucius4-TTS](https://github.com/netease-youdao/Confucius4-TTS) | The [repository license](https://github.com/netease-youdao/Confucius4-TTS/blob/main/LICENSE) is Apache 2.0. Check the separate checkpoints and supporting models before use. |
 | [OmniVoice](https://huggingface.co/k2-fsa/OmniVoice) | The model card distinguishes Apache 2.0 code from CC BY-NC pretrained weights. Keep the weights out of commercial use unless separately authorized. |
-| [SpeechBrain ECAPA-TDNN](https://huggingface.co/speechbrain/spkrec-ecapa-voxceleb) | M1.4 through M1.6 use the [pinned embedding checkpoint](https://huggingface.co/speechbrain/spkrec-ecapa-voxceleb/tree/0f99f2d0ebe89ac095bcc5903c4dd8f72b367286) locally. The model card lists Apache 2.0. We distribute no model weights. |
-| [WavLM Base Plus SV](https://huggingface.co/microsoft/wavlm-base-plus-sv) | M1.2 through M1.6 use this model locally for speaker evaluation. No weights are distributed. The model card points to [Microsoft’s UniSpeech license](https://github.com/microsoft/UniSpeech/blob/main/LICENSE), which states CC BY-SA 3.0. Review the exact artifact and any attribution and share-alike obligations before using it as a training signal. |
+| [SpeechBrain ECAPA-TDNN](https://huggingface.co/speechbrain/spkrec-ecapa-voxceleb) | M1.4 through M1.7 use the [pinned embedding checkpoint](https://huggingface.co/speechbrain/spkrec-ecapa-voxceleb/tree/0f99f2d0ebe89ac095bcc5903c4dd8f72b367286) locally. The model card lists Apache 2.0. We distribute no model weights. |
+| [WavLM Base Plus SV](https://huggingface.co/microsoft/wavlm-base-plus-sv) | M1.2 through M1.7 use this model locally for speaker evaluation. No weights are distributed. The model card points to [Microsoft’s UniSpeech license](https://github.com/microsoft/UniSpeech/blob/main/LICENSE), which states CC BY-SA 3.0. Review the exact artifact and any attribution and share-alike obligations before using it as a training signal. |
 | Irodori Character Voice by p1atdev | The [SigLIP](https://huggingface.co/p1atdev/Irodori-TTS-500M-v2-Character-Voice-SigLIP) and [Tagger](https://huggingface.co/p1atdev/Irodori-TTS-500M-v2-Character-Voice-Tagger) variants list MIT. Review the underlying encoders and codec separately. |
 
 The datasets and papers cited in the research plan are references. Their inclusion in the bibliography grants no permission to redistribute recordings, reproduce a particular voice, or use images for training.

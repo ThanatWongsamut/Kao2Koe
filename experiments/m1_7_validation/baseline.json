@@ -1,0 +1,166 @@
+{
+  "version": "M1.7",
+  "source_commit": "a6a6da9565bf5d6fe51c2097bf75a1231cc5e014",
+  "scripts_sha256": "06f0503244c7e12a9d16fc49775c09bf1d3f6e40ba289456b2b5041703619b5f",
+  "protocol_sha256": "2aedd12dd4daf71cd834f306ef7b94561d898c378370dc9da922cf16a4403d4f",
+  "inference": {
+    "model": "openbmb/VoxCPM2",
+    "revision": "32279effe8c19989596f05d353d1447f51d9e915",
+    "cfg_value": 2.0,
+    "inference_timesteps": 10,
+    "mode": "reference WAV without transcript",
+    "device": "Apple MLX FP16 and PyTorch CPU FP32 codec",
+    "max_patches": 64,
+    "sample_rate": 48000,
+    "seeds": [
+      42,
+      1729,
+      2026
+    ],
+    "retries": 0
+  },
+  "reference_sha256": {
+    "th1": "e46f315768ad1e0db2311de0b37e275e86c2f84935cc743b6d449303025f3a31",
+    "th2": "6b43d56f1df3ec4bd51b089413e257070a4d9c1623f1fa01b938fdf9be698416",
+    "th3": "acaab2cd2bbf092fdc711418a993adba3f77264431abb3f774caaf8d2521c2f4",
+    "th4": "4353db0236ce89846c6ebf87f5b9836de117673c25c3c1fc4606993bfbbe5554",
+    "en1": "5e6be3b7358cbb619cb914e94c22289ec36e2fda95bc51122c27cd5bd5475002",
+    "en2": "a82f0742e510f933ec6d5a2f7628e9e4686f6c31c9b4b5052d1262ee1ed5c035",
+    "en3": "47c62370e6d0064ed74d7b534e17885ea10159eb17263b614ea505205d6a8545",
+    "en4": "bd6e3455a5c1f99cd3991987d322ff351ed3762629cc8a84e585c0a9d0ffa0ff",
+    "ja1": "dff92bc8d2b29f7f2226c0d1f7b73aff95bbd2b44be46a0a7bcad38f4f96a2e0",
+    "ja2": "ac7ec4ff0d2f5d6015fa9ba22a39a920d35162ad7912178d1bc5b016b67ef573",
+    "ja3": "42fc39b6023273c40a95a8f9cdec0f65c107f9cf298af9d4effa286cbaebd9af",
+    "ja4": "1fb64d42689b0a04a7a815f883e959143b28ba49daa255aac4ad9a4333a98c22"
+  },
+  "encoders": {
+    "ecapa": [
+      "speechbrain/spkrec-ecapa-voxceleb",
+      "0f99f2d0ebe89ac095bcc5903c4dd8f72b367286"
+    ],
+    "wavlm": [
+      "microsoft/wavlm-base-plus-sv",
+      "feb593a6c23c1cc3d9510425c29b0a14d2b07b1e"
+    ]
+  },
+  "recognizers": {
+    "medium": "345ae4da62f9b3d59415adc60127b97c714f32e89e936602e85993674d08dcb1",
+    "small": "9ecf779972d90ba49c06d968637d720dd632c55bbf19d441fb42bf17a411e794"
+  },
+  "selection": [
+    "ecapa_top1",
+    "min_medium_edits",
+    "max_ecapa_margin",
+    "seed_order"
+  ],
+  "code_sha256": {
+    "selection": "3fea668a0c457bb842f95d03bfa250cf7926e240bd2b30f2e3b266adbd97f993",
+    "robustness_results": "89b2c3430a5650241ce243f83823af6e8dbcfca85a288a7e912ea6d69f5dbe80",
+    "robustness": "cfe9964bc90e6a2a14e19395ce49bb334ac0b8993a7248572dfc26d588bf8942",
+    "mlx_batch": "d08f23a155c7782c0e5e170ad6a73347954a269f5594838be113414c80d7605b",
+    "speech_check": "4ec2b4c0fbec1e7ed82ce3c19bde957ea12ed3fd852ecc5edf704753ad42a9e7",
+    "encoders": "ab46e4e63747e9360d0817c35c045f793809e0982eecebe315582ccb9addaf53",
+    "similarity": "d4de11230fff92c4a568a6cbd682c6fbd54adba6ed4ad00f97d0b2f7cc551778",
+    "benchmark": "46befb4baa3f8dfb5ac60677f60cf5a25250d2f732851dc04282e50e329b2f6c",
+    "voxcpm2": "7c173ec3c9ddd6f45fe5360e1f3aeb07f78d9161fb758ad1bdc1ae3616689d45",
+    "pilot": "578efcd7543a2a149852374b2ef5a8959f88eeb7f2c6f414cf4eb1fdab94bb76"
+  },
+  "sensitivity": {
+    "th": {
+      "count": [
+        [
+          "๒",
+          "สอง"
+        ],
+        [
+          "2",
+          "สอง"
+        ]
+      ],
+      "date": [
+        [
+          "๕",
+          "ห้า"
+        ],
+        [
+          "5",
+          "ห้า"
+        ]
+      ]
+    },
+    "en": {
+      "count": [
+        [
+          "2",
+          "two"
+        ]
+      ],
+      "date": [
+        [
+          "5th",
+          "fifth"
+        ],
+        [
+          "5",
+          "fifth"
+        ]
+      ]
+    },
+    "ja": {
+      "count": [
+        [
+          "2枚",
+          "二枚"
+        ]
+      ],
+      "date": [
+        [
+          "5月",
+          "五月"
+        ],
+        [
+          "5日",
+          "五日"
+        ]
+      ],
+      "relief": [
+        [
+          "良かった",
+          "よかった"
+        ]
+      ],
+      "name": [
+        [
+          "着いた",
+          "ついた"
+        ]
+      ],
+      "warning": [
+        [
+          "さわらないで",
+          "触らないで"
+        ]
+      ],
+      "window": [
+        [
+          "あいている",
+          "開いている"
+        ]
+      ],
+      "request": [
+        [
+          "しめて",
+          "閉めて"
+        ]
+      ]
+    }
+  },
+  "quality_control_amendment": {
+    "reason": "Original decoder stopped on the 1002nd take below the -60 dBFS RMS floor. Record and flag nonzero near-silent waveforms for this grid only. No change to synthesis, sampling, normalization or selection.",
+    "original_module_sha256": {
+      "robustness": "8deeea2da5d1baf76346f13e926c44734c6a2ffcff58f4af248d130f8d027407",
+      "pilot": "c63848ebd6b48c660416aa2516bd7e1abed02ba690c5132a5c247f3da8fbba59",
+      "similarity": "2568bf841f68241cb972fb2aa3391575f3c38f7f65de75474cae8b023a2a9cf4"
+    }
+  }
+}

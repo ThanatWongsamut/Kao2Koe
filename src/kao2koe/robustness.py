@@ -1,4 +1,4 @@
-"""M1.5 reference grid and paired M1.6 alternative scripts."""
+"""Reference grids for M1.5, M1.6 paired alternatives and M1.7 held-out scripts."""
 import json
 from itertools import product
 from pathlib import Path
@@ -8,18 +8,19 @@ from .encoders import BASELINE, read_table
 
 SPEC = Path("experiments/m1_5_robustness/scripts.json")
 ALTERNATIVES = Path("experiments/m1_6_pronunciation/scripts.json")
+HOLDOUT = Path("experiments/m1_7_validation/scripts.json")
 RUN = Path("runs/m1.5")
 
 
-def jobs(spec):
+def jobs(spec, count=5):
     lines, seeds = spec["lines"], spec["seeds"]
-    if (len(lines) != 5 or len({line["id"] for line in lines}) != 5
+    if (len(lines) != count or len({line["id"] for line in lines}) != count
             or len(seeds) != 3 or len(set(seeds)) != 3
             or any(type(s) is not int or not 0 <= s < 2**32 for s in seeds)):
-        raise ValueError("Expected five lines and three unique seeds")
+        raise ValueError("Expected the specified line count and three unique seeds")
     for lang in LANGUAGES:
-        if len({line[lang].strip() for line in lines if line[lang].strip()}) != 5:
-            raise ValueError("Need five different sentences per language")
+        if len({line[lang].strip() for line in lines if line[lang].strip()}) != count:
+            raise ValueError("Need distinct nonempty sentences per language")
     for line, lang, voice, seed in product(lines, LANGUAGES, VOICES, seeds):
         if not line["id"].isascii() or not line["id"].isalpha():
             raise ValueError("Use alphabetic sentence identifiers")
@@ -68,14 +69,14 @@ def references(folder):
     return clips
 
 
-def prepare(folder, run, alternatives=False):
+def prepare(folder, run, alternatives=False, holdout=False):
     import torch
     import numpy as np
     from .voxcpm2 import Renderer
 
     references(folder)
-    spec = read_json(ALTERNATIVES if alternatives else SPEC)
-    grid = list(variant_jobs(spec) if alternatives else jobs(spec))
+    spec = read_json(HOLDOUT if holdout else ALTERNATIVES if alternatives else SPEC)
+    grid = list(variant_jobs(spec) if alternatives else jobs(spec, 10 if holdout else 5))
     run.mkdir(exist_ok=True, parents=True)
     save_json(run / "scripts.json", spec)
     model = Renderer(read_json(DESIGN), "cpu", True).model
@@ -139,6 +140,8 @@ def wait_for(path, wait):
 
 def checked_run(run):
     spec = read_json(run / "scripts.json")
+    if len(spec.get("lines", [])) == 10 and spec == read_json(HOLDOUT):
+        return list(jobs(spec, 10))
     if "variants" in spec and spec == read_json(ALTERNATIVES):
         return list(variant_jobs(spec))
     if spec != read_json(SPEC):
@@ -155,6 +158,8 @@ def decode(folder, run, wait):
 
     references(folder)
     grid = checked_run(run)
+    # M1.7 keeps nonzero near-silent failures for analysis without changing gain.
+    record_quiet = read_json(run / "scripts.json") == read_json(HOLDOUT)
     codec = load_codec()
     audio = run / "audio"
     audio.mkdir(exist_ok=True)
@@ -176,15 +181,15 @@ def decode(folder, run, wait):
                     old = read_json(meta)
                     if any(old[k] != v for k, v in row.items()):
                         raise ValueError(f"{name}: settings changed")
-                    checked_audio(wav, old)
+                    checked_audio(wav, old, record_quiet=record_quiet)
                     continue
                 patches = pack[name]
                 x = waveform(codec, patches)
-                stats = measure(x, 48000)
+                stats = measure(x, 48000, record_quiet=record_quiet)
                 gain = min(1.0, 0.98 / stats["peak"])
                 sf.write(wav, x * gain, 48000, subtype="PCM_24")
                 y, sr = sf.read(wav)
-                info = dict(**row, **measure(y, sr), sample_rate=sr, file=wav.name,
+                info = dict(**row, **measure(y, sr, record_quiet=record_quiet), sample_rate=sr, file=wav.name,
                             gain=gain, sha256=digest(wav), at_cap=len(patches) == int(pack["limit"]))
                 tmp = meta.with_suffix(".tmp")
                 tmp.write_text(json.dumps(info, ensure_ascii=False) + "\n", encoding="utf-8")
@@ -208,7 +213,8 @@ def verified(run, row):
     info = read_json(path.with_suffix(".json"))
     if any(info[k] != v for k, v in row.items()):
         raise ValueError(f"Unexpected settings at {path}")
-    return checked_audio(path, info), info
+    quiet = info.get("near_silent", False) and read_json(run / "scripts.json") == read_json(HOLDOUT)
+    return checked_audio(path, info, record_quiet=quiet), info
 
 
 def score(run, folder, label, checkpoint, offline):
@@ -251,13 +257,15 @@ def main():
     parser.add_argument("--run", type=Path, default=RUN)
     parser.add_argument("--checkpoint", type=Path)
     parser.add_argument("--offline", action="store_true")
-    parser.add_argument("--alternatives", action="store_true", help="Prepare M1.6 inputs")
+    design = parser.add_mutually_exclusive_group()
+    design.add_argument("--holdout", action="store_true", help="Prepare M1.7 inputs")
+    design.add_argument("--alternatives", action="store_true", help="Prepare M1.6 inputs")
     parser.add_argument("--wait", action="store_true")
     args = parser.parse_args()
-    if args.alternatives and (args.phase != "prepare" or args.run == RUN):
-        parser.error("Specify prepare --alternatives with a new --run directory")
+    if (args.alternatives or args.holdout) and (args.phase != "prepare" or args.run == RUN):
+        parser.error("Specify prepare with a new --run directory")
     if args.phase == "prepare":
-        prepare(args.baseline, args.run, args.alternatives)
+        prepare(args.baseline, args.run, args.alternatives, args.holdout)
     elif args.phase == "decode":
         decode(args.baseline, args.run, args.wait)
     else:

@@ -29,11 +29,11 @@ def read_json(path):
     return json.loads(path.read_text(encoding="utf-8"))
 
 
-def checked_audio(path, row):
+def checked_audio(path, row, *, record_quiet=False):
     if row["file"] != path.name or digest(path) != row["sha256"]:
         raise ValueError(f"{path.name}: wrong file or hash")
     samples, rate = sf.read(path)
-    stats = measure(samples, rate)
+    stats = measure(samples, rate, record_quiet=record_quiet)
     if (row["sample_rate"] != rate or sf.info(path).subtype != "PCM_24"
             or stats["peak"] >= 1 or any(row[k] != v for k, v in stats.items())):
         raise ValueError(f"{path.name}: invalid audio or measurements")
