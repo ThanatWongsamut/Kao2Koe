@@ -4,7 +4,20 @@
 
 Kao2Koe explores how to cast a voice from an anime illustration, a realistic portrait, or a character sheet (設定資料). The goal is to let creators audition several original voices, pick one, and keep that character recognizable across languages and scenes.
 
-**Research stage** · This repository contains the [research plan v0.2](docs/research-plan.md). The experiments are proposed. There is no trained adapter, dataset, or runnable demo yet.
+**Current milestone** · [M1.1 — One voice, three languages](experiments/m1_voice_identity/README.md) is a runnable speech experiment. It designs a synthetic voice, saves its recording and reloads it for three new lines. The image adapter and larger listening study remain in the [research plan](docs/research-plan.md).
+
+## Run the pilot
+
+From the repository root, using a fresh Python 3.12 environment, run the following commands. The first synthesis downloads the pinned VoxCPM2 checkpoint if needed.
+
+```sh
+python -m pip install -e '.[voxcpm]'
+python -m kao2koe.pilot design --device cpu
+python -m kao2koe.pilot render --device cpu
+python -m kao2koe.verify --preview
+```
+
+Listen to `runs/m1.1/preview.wav` for the unedited first takes in Thai, English, then Japanese. The [pilot observations](experiments/m1_voice_identity/results.md) explain why Thai needs a follow-up and how to reproduce it. Generated audio remains local.
 
 ## What a creator would do
 

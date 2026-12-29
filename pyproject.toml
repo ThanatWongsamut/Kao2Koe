@@ -1,0 +1,21 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "kao2koe"
+version = "0.1.0"
+description = "Character voice identity experiments across Thai, English and Japanese"
+readme = "README.md"
+license = {file = "LICENSE"}
+requires-python = ">=3.11"
+dependencies = ["numpy>=1.26", "soundfile>=0.12"]
+
+[project.optional-dependencies]
+voxcpm = ["voxcpm==2.0.3", "torch>=2.5", "safetensors>=0.5", "huggingface-hub>=0.30"]
+
+[project.scripts]
+kao2koe-pilot = "kao2koe.pilot:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]

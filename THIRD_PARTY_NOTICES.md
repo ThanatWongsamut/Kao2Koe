@@ -4,11 +4,11 @@ Kao2Koe’s [Apache 2.0 license](LICENSE) covers original project code and docum
 
 These summaries help contributors choose appropriate inputs and dependencies. The upstream terms govern each artifact. Check the exact revision and delivery method before use or redistribution.
 
-## Proposed core models
+## Core models
 
 | Project | Proposed use | Upstream terms |
 |---|---|---|
-| [VoxCPM2 by OpenBMB](https://github.com/OpenBMB/VoxCPM) | Generate auditions and speak new lines using a saved reference | Apache 2.0 for the [code](https://github.com/OpenBMB/VoxCPM/blob/main/LICENSE) and [model weights](https://huggingface.co/openbmb/VoxCPM2) |
+| [VoxCPM2 by OpenBMB](https://github.com/OpenBMB/VoxCPM) | Used for M1.1 synthetic voice design and reference-based speech | Apache 2.0 for the [code](https://github.com/OpenBMB/VoxCPM/blob/main/LICENSE) and [model weights](https://huggingface.co/openbmb/VoxCPM2) |
 | [SigLIP 2 by Google](https://huggingface.co/google/siglip2-base-patch16-512) | Encode portraits and character sheet views | The linked Base/16 512 checkpoint lists Apache 2.0 |
 
 ## Optional image generation
@@ -20,10 +20,11 @@ These summaries help contributors choose appropriate inputs and dependencies. Th
 - **Hosting and commercial use.** Section IV requires prior written authorization to provide a hosted service to third parties or when annualized revenue of the user or its affiliates exceeds USD 1 million. It also includes a commercial interface display requirement.
 - **Distribution.** Sections III and V specify conditions for redistribution, notices, user terms, and safeguards. This page does not substitute for those obligations. Review the [platform terms](https://platform.minimax.io/protocol/terms-of-service) separately for API use.
 
-## Research and evaluation candidates
+## Research and evaluation tools
 
 | Project | What to check |
 |---|---|
+| [OpenAI Whisper](https://github.com/openai/whisper) | Local transcript spot checks for the pilot use the multilingual medium model. The upstream project lists its code and weights under the [MIT license](https://github.com/openai/whisper/blob/main/LICENSE). |
 | [Confucius4-TTS](https://github.com/netease-youdao/Confucius4-TTS) | The [repository license](https://github.com/netease-youdao/Confucius4-TTS/blob/main/LICENSE) is Apache 2.0. Check the separate checkpoints and supporting models before use. |
 | [OmniVoice](https://huggingface.co/k2-fsa/OmniVoice) | The model card distinguishes Apache 2.0 code from CC BY-NC pretrained weights. Keep the weights out of commercial use unless separately authorized. |
 | [WavLM Base Plus SV](https://huggingface.co/microsoft/wavlm-base-plus-sv) | The model card points to [Microsoft’s UniSpeech license](https://github.com/microsoft/UniSpeech/blob/main/LICENSE), which states CC BY-SA 3.0. Review the exact artifact and any attribution and share-alike obligations before using it as a training signal. |

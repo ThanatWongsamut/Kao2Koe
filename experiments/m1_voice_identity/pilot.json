@@ -1,0 +1,15 @@
+{
+  "model": "openbmb/VoxCPM2",
+  "revision": "32279effe8c19989596f05d353d1447f51d9e915",
+  "seed": 314159,
+  "cfg_value": 2.0,
+  "inference_timesteps": 10,
+  "voice_design": "An adult woman with a warm, clear, mid-low speaking voice, relaxed pacing and a hint of a smile. Clean studio recording.",
+  "reference_language": "en",
+  "reference_text": "I left my notebook by the window this morning. When I came back, there was a little sketch of a bird tucked inside.",
+  "lines": {
+    "th": "ฝนหยุดแล้ว ไปเดินเล่นกันไหม",
+    "en": "The rain stopped. Want to go for a walk?",
+    "ja": "雨がやんだね。散歩に行かない？"
+  }
+}

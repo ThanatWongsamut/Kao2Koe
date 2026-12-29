@@ -1,0 +1,28 @@
+# Local environments and builds
+.venv/
+__pycache__/
+*.py[cod]
+*.egg-info/
+.pytest_cache/
+.ruff_cache/
+build/
+dist/
+.DS_Store
+.env
+.env.*
+!.env.example
+# Private inputs, experiment artifacts and model caches
+/runs/
+/data/
+/checkpoints/
+/models/
+.cache/
+*.wav
+*.flac
+*.mp3
+*.m4a
+*.safetensors
+*.pt
+*.pth
+*.ckpt
+*.onnx
