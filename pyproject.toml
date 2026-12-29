@@ -12,6 +12,7 @@ requires-python = ">=3.11"
 dependencies = ["numpy>=1.26", "soundfile>=0.12"]
 
 [project.optional-dependencies]
+studio = ["gradio==6.26.0", "pillow>=10", "transformers>=5.16.1,<6"]
 apple = [
     "mlx==0.33.0",
     "mlx-whisper==0.4.3",
@@ -32,6 +33,7 @@ similarity = [
 voxcpm = ["voxcpm==2.0.3", "torch>=2.5", "safetensors>=0.5", "huggingface-hub>=0.30"]
 
 [project.scripts]
+kao2koe-studio = "kao2koe.studio:main"
 kao2koe-similarity = "kao2koe.similarity:main"
 kao2koe-pilot = "kao2koe.pilot:main"
 

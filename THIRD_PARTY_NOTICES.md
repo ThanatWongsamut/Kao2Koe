@@ -11,6 +11,10 @@ These summaries help contributors choose appropriate inputs and dependencies. Th
 | [VoxCPM2 by OpenBMB](https://github.com/OpenBMB/VoxCPM) | M1.1–M1.6 speech experiments. The [M1.5 implementation](src/kao2koe/mlx_batch.py) changes execution to batched MLX inference with separate codec processing. | Apache 2.0 for the [code](https://github.com/OpenBMB/VoxCPM/blob/main/LICENSE) and [model weights](https://huggingface.co/openbmb/VoxCPM2) |
 | [SigLIP 2 by Google](https://huggingface.co/google/siglip2-base-patch16-512) | Encode portraits and character sheet views | The linked Base/16 512 checkpoint lists Apache 2.0 |
 
+## Local Studio preview
+
+The [Studio code](docs/studio.md) loads [OpenAI CLIP ViT-L/14](https://huggingface.co/openai/clip-vit-large-patch14/tree/8d052a0f05efbaefbc9e8786ba291cfdf93e5bff) through [Transformers](https://github.com/huggingface/transformers), uses [Pillow](https://github.com/python-pillow/Pillow) for input preparation and [Gradio](https://github.com/gradio-app/gradio) for the local UI and client endpoints. These are separately installed dependencies. The public code contains no voice bank or model files. Review upstream terms before redistributing any artifacts.
+
 ## Optional image generation
 
 [MiniMax H3-Image](https://huggingface.co/MiniMaxAI/MiniMax-H3-Image) has its own [Community License Agreement and Acceptable Use Policy](https://huggingface.co/MiniMaxAI/MiniMax-H3-Image/blob/main/LICENSE). A creator can supply an original image or an independently prepared sheet without using this model.

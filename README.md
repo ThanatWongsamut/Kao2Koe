@@ -4,7 +4,9 @@
 
 Kao2Koe explores how to cast a voice from an anime illustration, a realistic portrait, or a character sheet (設定資料). The goal is to let creators audition several original voices, pick one, and keep that character recognizable across languages and scenes.
 
-**Current milestone** · [M1.6 — Pronunciation and take selection](experiments/m1_6_pronunciation/README.md). We tested 432 Thai and Japanese text alternatives alongside 540 previous recordings. Choosing among three original seeds raised full-script matches on a separate Whisper checkpoint from **115 to 129 of 180** compared with seed 42. Japanese accounted for 12 of the 14 net gains. Native-speaker pronunciation ratings remain open.
+**[Try the local Studio preview](docs/studio.md)** · Audition three synthetic voices from a portrait or character sheet, save an identity and render Thai, English or Japanese dialogue in Gradio or Python. The preview uses CLIP and a fixed bank of voices. Training and evaluating the image adapter are still ahead.
+
+**Latest research milestone** · [M1.6 — Pronunciation and take selection](experiments/m1_6_pronunciation/README.md). We tested 432 Thai and Japanese text alternatives alongside 540 previous recordings. Choosing among three original seeds raised full-script matches on a separate Whisper checkpoint from **115 to 129 of 180** compared with seed 42. Japanese accounted for 12 of the 14 net gains. Native-speaker pronunciation ratings remain open.
 
 ## Run the pilot
 
