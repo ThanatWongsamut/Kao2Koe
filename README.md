@@ -4,7 +4,9 @@
 
 Kao2Koe explores how to cast a voice from an anime illustration, a realistic portrait, or a character sheet (設定資料). The goal is to let creators audition several original voices, pick one, and keep that character recognizable across languages and scenes.
 
-**M3.1 · Training data audit** — [Source checks, measurements and M3.2 proposal](experiments/m3_1_datasets/README.md). AItuber links 195 Japanese personas to multiple lines per voice. LAION offers 1,336 synthetic character demos with predominantly English speech. Both need artwork and independent casting judgments. We also checked 11,255 anime avatar records and 7,442 actor video–audio matches. No pairs have entered training.
+**M3.2 · Portrait generator licenses** — [Compare ten alternatives and check the release evidence](experiments/m3_2_generators/README.md). Qwen-Image is the proposed local generator for both anime and realistic portraits. NVIDIA Cosmos explicitly addresses output training with attribution. H3-Image stays outside model development. No images or training pairs were created in this review.
+
+**M3.1 · Training data audit** — [Source checks, measurements and pilot proposal](experiments/m3_1_datasets/README.md). AItuber links 195 Japanese personas to multiple lines per voice. LAION offers 1,336 synthetic character demos with predominantly English speech. Both need artwork and independent casting judgments. We also checked 11,255 anime avatar records and 7,442 actor video–audio matches. No pairs have entered training.
 
 **M2.9 · Adaptive pitch and age cues** — [Paired results and English audio investigation](experiments/m2_9_adaptive/README.md). Across all 24 characters, estimated age error fell from 17.81 to 13.26 years and in-range voices rose from 44 to 49 of 72. Tempo matches fell from 45 to 37. English audio tags were associated with lower high-frequency energy in some masters. The revised blind player records which side sounds worse and why.
 

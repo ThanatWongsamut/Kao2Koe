@@ -27,6 +27,10 @@ Using the creator workflow does not opt anyone into research. Keep saved voice r
 
 Keep a private rights record for each asset or group covered by the same agreement. Link it to the asset ID, source, checksum, allowed purposes, limits on sharing or location, evidence of consent or license, reviewer, approval date, expiry or review date, and deletion schedule. Keep names, contact details, and signed documents separate from experiment manifests.
 
+## Check generator terms before preparing training images
+
+Use the [M3.2 assessment](../experiments/m3_2_generators/README.md) for the exact release and inference route. Record any additional components, account agreements, attribution and limits on output use. The assessment covers fictional portraits for a separate speech adapter. A license label alone cannot authorize a specific training pair. Check source concepts, likenesses, individual images and recordings separately before admission. Keep the evidence and dated decisions private. Reassess distribution before releasing images or trained weights.
+
 ## Separate MiniMax H3-Image from research
 
 Kao2Koe treats H3-Image as an optional creator tool where permitted. Under the standard terms, exclude H3-Image outputs and related results from adapter training, validation, benchmark construction, model selection, and preference optimization. This project rule also excludes crops, embeddings, captions, auditions, and ratings derived from those outputs. Converting a file or removing metadata does not change its origin.

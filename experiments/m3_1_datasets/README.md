@@ -1,6 +1,6 @@
 # M3.1 · Which data can teach a character to sound right?
 
-**Start M3.2 with Japanese synthetic personas and new, independently reviewed artwork.** AItuber has multiple sentences per role, a voice reference and a link to a written character concept. LAION's synthetic character subset is a promising second pool for English audition retrieval. Neither provides a verified portrait for each voice. We found no ready-to-train collection in this audit spanning both visual styles and Thai, English and Japanese.
+**Start M3.3 with Japanese synthetic personas and new, independently reviewed artwork.** AItuber has multiple sentences per role, a voice reference and a link to a written character concept. LAION's synthetic character subset is a promising second pool for English audition retrieval. Neither provides a verified portrait for each voice. We found no ready-to-train collection in this audit spanning both visual styles and Thai, English and Japanese.
 
 This is a source and quality audit. **Zero pairs were admitted for training.** No weights were fitted, no voices were cloned and no M2 material was reused. The licenses below describe the publishers' stated terms. Our decisions apply the [project data policy](../../docs/data-policy.md) to this particular use. They do not determine someone else's legal rights.
 
@@ -65,7 +65,9 @@ Each demo has an original, a denoised version and a converted version. Both proc
 | [Moe Speech](https://huggingface.co/datasets/litagin/moe-speech) | Custom data-analysis terms tied to Japanese copyright law, no redistribution. No project-specific synthesis authorization verified. Exclude. |
 | [Thai TVSpeech](https://huggingface.co/datasets/typhoon-ai/TVSpeech) | CC BY audio sources, 570 utterances explicitly intended for ASR evaluation. Exclude from training. No verified character pairs. |
 
-## M3.2 proposal
+## M3.3 pilot proposal
+
+Follow the [M3.2 generator review](../m3_2_generators/README.md) before preparing portraits.
 
 1. **Check rights and quality first.** Build a private source register for 24 eligible adult synthetic Japanese personas. Retain the reference and at least two different, intelligible dialogue scripts per voice. Inspect peak warnings, listen for artifacts and check that same-persona clips sound more consistent than unrelated pairs. Replace failed roles. Limit repeat-heavy personas to equal contributions.
 2. **Test both styles without confounding them with language.** Commission or generate an authorized anime and realistic view of each of those 24 original characters. Keep both views and variants in one family. Use only visual details for artwork and withhold the voice labels from the image artist. These 48 proposed images provide weak initial pairs.

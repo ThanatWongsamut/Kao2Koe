@@ -8,7 +8,9 @@ A creator uploads an anime illustration, a realistic portrait or a character she
 
 **First decision.** Test whether VoxCPM2 can preserve a chosen voice across languages before paying for a large paired dataset. Then test whether a learned image adapter improves casting over a written voice description. The [M1.7 report](../experiments/m1_7_validation/README.md) closes the automated speech baseline on synthetic voices. The image adapter has not been trained. Collection targets, training settings and human listening thresholds remain proposals.
 
-**M3.1 source audit.** [The measured inventory](../experiments/m3_1_datasets/README.md) prioritizes a new Japanese feasibility pilot before the larger collection. M3.2 would connect 24 eligible synthetic AItuber roles to two original views per role, one anime and one realistic, then validate casting with listeners. Use LAION character demos only after resolving provenance and avoid counting processed variants as distinct utterances. Source Thai voices separately. The M2 materials have no training grant.
+**M3.2 generator review.** [The license assessment](../experiments/m3_2_generators/README.md) proposes the pinned local Qwen-Image pipeline for both styles. Test four original briefs before expanding. Recheck generator, concept, audio and output permissions separately. H3-Image stays in the optional creator workflow.
+
+**M3.1 source audit.** [The measured inventory](../experiments/m3_1_datasets/README.md) prioritizes a new Japanese feasibility pilot before the larger collection. M3.3 would connect 24 eligible synthetic AItuber roles to two original views per role, one anime and one realistic, then validate casting with listeners. Use LAION character demos only after resolving provenance and avoid counting processed variants as distinct utterances. Source Thai voices separately. The M2 materials have no training grant.
 
 **Research status.** The separate human listening study needs 12 approved recordings and nine scripts. The proposed casting pilot needs 24 characters and 24 development voices. Approve the larger collection only after checking human agreement and whether a short learned sequence can carry a recognizable voice.
 
@@ -16,6 +18,7 @@ A creator uploads an anime illustration, a realistic portrait or a character she
 
 | Component | Role in the first prototype | What gets updated |
 |---|---|---|
+| Qwen-Image | Proposed local research portraits for approved briefs under [M3.2](../experiments/m3_2_generators/README.md) | Nothing |
 | MiniMax H3-Image | Prepare an optional consistent sheet for a creator who has only a single image, where terms permit | Nothing |
 | SigLIP 2 Base, 512 px | Extract features independently from the original and individual views | Frozen |
 | Voice design baseline | SigLIP 2 ranks written voice directions by their visual cues. VoxCPM2 reads a shared audition line | Nothing |
