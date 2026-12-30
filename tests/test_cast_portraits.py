@@ -14,7 +14,7 @@ def fixture():
 class Cast(unittest.TestCase):
     def test_fixed_plan(self):
         rows = d.jobs()
-        self.assertEqual(d.fingerprint(d.plan()), '15b70cb5f258411fe25c6f5d2e0a44b42e1f4a1e16cc1f794ce0953ef80454a8')
+        self.assertEqual(d.fingerprint(d.plan()), '5fe9f64ec0bf8ec42b40253927232cccad0c33bdc6123596eaec927123b50d08')
         self.assertEqual(len(rows), 144)
         self.assertEqual(len({r['file'] for r in rows}), 144)
         self.assertEqual(len({r['prompt'] for r in rows}), 48)
@@ -30,6 +30,16 @@ class Cast(unittest.TestCase):
         for k in ('MODEL','REVISION','WIDTH','HEIGHT','STEPS','CFG','SEEDS'):
             self.assertEqual(getattr(d,k), getattr(prior,k))
         self.assertEqual([r['file'] for r in rows[:24]], [r['file'] for r in prior.jobs()])
+
+    def test_maturity_bands(self):
+        for age in (25, 34):
+            self.assertIn('smooth forehead', d.maturity(age))
+        self.assertIn('midlife', d.maturity(35))
+        self.assertIn('Middle-aged', d.maturity(50))
+        self.assertIn('wrinkles', d.maturity(60))
+        for style in d.STYLES:
+            self.assertNotIn('expressive age lines', d.prompt('01', style))
+            self.assertIn('wrinkles', d.prompt('04', style))
 
     def test_bundle(self):
         for stage in ['setup', 'render']:

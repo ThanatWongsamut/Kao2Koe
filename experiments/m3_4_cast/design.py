@@ -7,7 +7,7 @@ REVISION = '75e0b4be04f60ec59a75f475837eced720f823b6'
 WIDTH, HEIGHT, STEPS, CFG = 768, 960, 30, 4.0
 SEEDS = (3301, 3302, 3303)
 STYLES = {
-    'anime': 'Japanese anime key art of a mature adult, precise ink outlines and two-tone cel shading. Adult facial proportions, proportionate eyes, expressive age lines.',
+    'anime': 'Japanese anime key art of an adult, precise ink outlines and two-tone cel shading. Adult facial proportions and proportionate eyes.',
     'realistic': 'Photorealistic studio photograph of a fictional adult, 85mm lens, natural skin texture, lifelike eyes, detailed individual hair strands.',
 }
 FRAME = ('Single centered head and shoulders portrait, facing the camera at eye level. '
@@ -97,9 +97,19 @@ RIVALS = [('01', '05'), ('02', '06'), ('03', '07'), ('04', '08')] + [
     (f'{i:02}', f'{i+1:02}') for i in range(9, 25, 2)]
 
 
+def maturity(age):
+    if age < 35:
+        return 'Young adult with smooth skin and a smooth forehead.'
+    if age < 50:
+        return 'Adult in midlife with subtle natural expression lines.'
+    if age < 60:
+        return 'Middle-aged adult with visible lines at the eyes.'
+    return 'Older adult with visible wrinkles at the eyes and forehead.'
+
+
 def prompt(key, style):
     age, role, face, *cues = BRIEFS[key]
-    subject = f'One {age}-year-old adult {role}. {face}.'
+    subject = f'One {age}-year-old adult {role}. {maturity(age)} {face}.'
     return ' '.join([STYLES[style], subject, *[cue[0].upper()+cue[1:]+'.' for cue in cues], FRAME])
 
 

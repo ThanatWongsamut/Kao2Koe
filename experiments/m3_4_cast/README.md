@@ -8,6 +8,10 @@ Each prompt gives style, adult age, face and expression, four separate visible c
 
 Keep the M3.3 base checkpoint, BF16, 768 × 960 pixels, 30 steps, true CFG 4 and seeds 3301–3303. Save all 144 candidates. Changing several instructions together tests the recipe as a whole. The four reused briefs informed development.
 
+### Prompt calibration
+
+The [initial plan](https://github.com/ThanatWongsamut/Kao2Koe/commit/88c1caa) applied “mature adult” and “expressive age lines” to every anime portrait. All three initial portraits of the 27-year-old appeared much older. We stopped during the next batch, archived that first trio separately and restarted from brief 01. The scored run uses adult age bands under 35, 35–49, 50–59 and 60+ for both styles. It retains all 144 planned outputs and uses the original seeds. This change was informed by brief 01. No selection rule changed. The calibration trio is excluded from all scored denominators.
+
 ### Selection before retrieval
 
 1. Inspect the six images per brief and the lower right corners. Rate each of four cues clear (Y), partial (P) or missing/uncertain (N). A missing side constraint on the star is recorded separately so the four original cues remain comparable. Count bald crowns with side hair as bald. Evaluate the entire bun and cheek coverage when specified.
