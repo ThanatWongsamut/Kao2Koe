@@ -30,7 +30,9 @@ def load():
                                             torch_dtype=dtype, local_files_only=True)
     pipe.to('cuda')
     embeddings = {}
-    for prompt in dict.fromkeys([p.NEGATIVE] + [job['prompt'] for job in p.jobs()]):
+    prompts = [job.get('negative', p.NEGATIVE) for job in p.jobs()]
+    prompts.extend(job['prompt'] for job in p.jobs())
+    for prompt in dict.fromkeys(prompts):
         seq, mask = pipe.encode_prompt(prompt=prompt, device='cuda')
         if mask is None:
             # The diffusers true-CFG switch needs both negative tensors.
@@ -79,7 +81,6 @@ def main(brief=None):
             raise ValueError('Incorrect weight shard ' + name)
         print('Verified', i, 'of 14', flush=True)
     pipe, embeddings, cpu_blocks = load()
-    neg, nmask = embeddings[p.NEGATIVE]
     meta = dict(plan=p.fingerprint(p.plan()), gpu=torch.cuda.get_device_name(0), dtype='bfloat16',
                 cpu_blocks=cpu_blocks, python=sys.version.split()[0], weights=digest(Path('weights.json')),
                 packages={lib: importlib.metadata.version(lib)
@@ -92,6 +93,7 @@ def main(brief=None):
         if target.exists():
             continue
         seq, mask = embeddings[group[0]['prompt']]
+        neg, nmask = embeddings[group[0].get('negative', p.NEGATIVE)]
         begin = time.monotonic()
         print('Rendering', name, flush=True)
         images = pipe(prompt_embeds=seq, prompt_embeds_mask=mask,
