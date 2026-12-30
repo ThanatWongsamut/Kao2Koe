@@ -109,7 +109,7 @@ def main():
             archive.writestr('manifest.json', json.dumps(dict(meta, images=records, seconds=seconds)))
         target.with_suffix('.tmp').replace(target)
         print('Complete', name, seconds, 's', flush=True)
-    print('Finished all 24', flush=True)
+    print('Finished all', len(jobs), flush=True)
 
 
 if __name__ == '__main__':

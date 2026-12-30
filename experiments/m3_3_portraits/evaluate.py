@@ -16,25 +16,25 @@ def require(ok, label):
         raise ValueError(label)
 
 
-def unpack(folder):
+def unpack(folder, design=p):
     seen, panels, pictures = set(), [], []
     weights = hashlib.sha256(Path(__file__).with_name('weights.json').read_bytes()).hexdigest()
-    for key in p.BRIEFS:
-        for style in p.STYLES:
+    for key in design.BRIEFS:
+        for style in design.STYLES:
             code = key+'-'+style
-            expected = [r['file'] for r in p.jobs() if r['brief'] == key and r['style'] == style]
+            expected = [r['file'] for r in design.jobs() if r['brief'] == key and r['style'] == style]
             with zipfile.ZipFile(folder/(code+'.zip')) as z:
                 require(sorted(z.namelist()) == sorted(expected+['manifest.json']), 'incorrect members')
                 require(all(f.file_size < 6_000_000 for f in z.infolist()), 'unexpected file size')
                 panel = json.loads(z.read('manifest.json'))
-                require(panel['plan'] == p.fingerprint(p.plan()) and panel['weights'] == weights,
+                require(panel['plan'] == design.fingerprint(design.plan()) and panel['weights'] == weights,
                         'plan or weight list changed')
                 require([r['file'] for r in panel['images']] == expected, 'incorrect panel order')
                 for row in panel['images']:
                     blob = z.read(row['file'])
                     require(hashlib.sha256(blob).hexdigest() == row['sha256'], 'changed file')
                     img = Image.open(io.BytesIO(blob))
-                    require(img.format == 'PNG' and img.size == (p.WIDTH, p.HEIGHT)
+                    require(img.format == 'PNG' and img.size == (design.WIDTH, design.HEIGHT)
                             and img.mode == 'RGB', 'format mismatch')
                     pixels = np.asarray(img)
                     checksum = hashlib.sha256(pixels.tobytes()).hexdigest()
@@ -42,7 +42,7 @@ def unpack(folder):
                     seen.add(checksum)
                     pictures.append(img)
             panels.append(panel)
-    require(len(seen) == 24, 'incomplete run')
+    require(len(seen) == len(design.jobs()), 'incomplete run')
     for field in ('packages', 'gpu', 'dtype', 'cpu_blocks', 'python'):
         require(all(r[field] == panels[0][field] for r in panels), 'mixed runtime')
     return panels, pictures
@@ -85,11 +85,8 @@ def metrics(x):
                 assignments=len(perms))
 
 
-def evaluate(folder, model_dir):
-    from kao2koe.siglip import Encoder
-    panels, images = unpack(folder)
-    encoder = Encoder(model_dir, 'cpu')
-    results = {}
+def encode_views(encoder, images):
+    """M3.3 and M3.4 use the same frame, style order and three seeds."""
     for view in ['whole', 'center']:
         views = []
         for img in images:
@@ -101,8 +98,15 @@ def evaluate(folder, model_dir):
                 square.paste(img, ((p.HEIGHT-p.WIDTH)//2, 0))
                 img = square
             views.append(img.resize((512, 512), Image.Resampling.BICUBIC))
-        features = np.concatenate([encoder(views[i:i+4]) for i in range(0, 24, 4)])
-        results[view] = metrics(features.reshape(4, 2, 3, -1))
+        features = np.concatenate([encoder(views[i:i+4]) for i in range(0, len(images), 4)])
+        yield view, features.reshape(-1, 2, 3, features.shape[-1])
+
+
+def evaluate(folder, model_dir):
+    from kao2koe.siglip import Encoder
+    panels, images = unpack(folder)
+    encoder = Encoder(model_dir, 'cpu')
+    results = {view: metrics(x) for view, x in encode_views(encoder, images)}
     return dict(plan=p.fingerprint(p.plan()), checked_images=len(images),
                 runtime={k: panels[0][k] for k in ('gpu', 'dtype', 'cpu_blocks', 'packages', 'python')},
                 panel_seconds=[r['seconds'] for r in panels],

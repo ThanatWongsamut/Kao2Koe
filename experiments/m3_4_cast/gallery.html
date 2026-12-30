@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src data:; style-src 'unsafe-inline'; script-src 'unsafe-inline'">
+<title>Kao2Koe · 24 character pairs</title>
+<style>
+*{box-sizing:border-box}body{font:16px/1.5 system-ui,sans-serif;color:#223331;background:#f6f4ee;margin:0}
+main{width:min(100% - 32px,1050px);margin:40px auto}h1,h2{font:normal clamp(36px,5vw,62px)/1.1 Georgia,serif;margin:.3em 0}
+h2{font-size:32px}small,figcaption{font-size:13px}small{letter-spacing:.12em;color:#306756}
+p{max-width:790px;margin:.5em 0}nav,header{display:flex;flex-wrap:wrap;align-items:center;gap:6px}
+nav{position:sticky;top:0;background:#f6f4eeef;padding:12px 0;z-index:3}header{justify-content:space-between}
+button,select,b{font:inherit;padding:6px 12px;border-radius:26px;border:1px solid #afbbb3;color:inherit;background:#fcfaf5}
+button,select{cursor:pointer}button[aria-pressed=true],b{background:#165446;color:white;border-color:transparent}
+.hold b{background:#95481e}article{padding:22px 0 32px;border-top:1px solid #afbbb3;scroll-margin-top:100px}
+ol{display:grid;grid-template-columns:1fr 1fr;gap:2px 32px;padding-left:24px}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+.all .grid{grid-template-columns:repeat(3,minmax(0,1fr))}
+figure{margin:0;overflow-wrap:anywhere}img{width:100%;aspect-ratio:4/5;border-radius:10px;display:block;cursor:zoom-in}
+.pick img{outline:2px solid #236c57;outline-offset:2px}figcaption{padding:9px 0}
+body:not(.all) .alt,body:not(.explain) .notes,.filter .ok{display:none}
+.notes{color:#475e55}dialog{background:#fbfaf6;border:none;border-radius:10px;padding:10px;max-width:97vw}
+dialog img{width:auto;max-height:84vh;max-width:90vw;cursor:zoom-out}dialog::backdrop{background:#122622da}
+@media(max-width:650px){main{width:calc(100% - 20px)}nav{font-size:13px}.grid,.all .grid{gap:8px}figcaption{font-size:11px}ol{display:block}article{scroll-margin-top:130px}}
+</style>
+<main>
+<small>KAO2KOE / M3.4 · PRIVATE REVIEW</small>
+<h1>One cast, two styles</h1>
+<p>24 original adult characters. Compare the selected portraits or inspect all 144 synthetic candidates. A green outline marks a selection, including pairs that still need review. Open any image to enlarge it.</p>
+<p>AI review notes follow the four numbered cues in order. Passing the visual screen does not establish identity, rights or suitability for voice training.</p>
+<nav><button data-toggle="all" aria-pressed="false">All seeds</button>
+<button data-toggle="filter" aria-pressed="false">Needs review</button>
+<button data-toggle="explain" aria-pressed="false">AI notes</button>
+<select aria-label="Jump to character"></select></nav>
+<!--CARDS-->
+</main><dialog><img alt=""><span></span> <button>Close</button></dialog>
+<script>
+const menu=document.querySelector('select'),dlg=document.querySelector('dialog');
+function options(){
+ menu.replaceChildren(new Option('Jump to…',''));
+ for(const a of document.querySelectorAll('article')){
+  if(!a.hidden&&a.offsetWidth)menu.add(new Option('Brief '+a.id.slice(-2),a.id));
+ }
+}
+options();
+menu.onchange=()=>{if(menu.value)document.getElementById(menu.value).scrollIntoView()};
+for(const b of document.querySelectorAll('[data-toggle]'))b.onclick=()=>{
+ const active=[...document.querySelectorAll('article')].find(a=>a.offsetWidth && a.getBoundingClientRect().bottom>150);
+ b.setAttribute('aria-pressed',document.body.classList.toggle(b.dataset.toggle));
+ options(); if(active?.offsetWidth)active.scrollIntoView()
+};
+for(const im of document.querySelectorAll('figure img')){
+ im.onclick=()=>{dlg.querySelector('img').src=im.src;dlg.querySelector('span').textContent=im.alt;dlg.showModal()};
+ im.onkeydown=e=>{if(e.key==='Enter')im.click()}
+}
+dlg.onclick=()=>dlg.close()
+</script></html>
