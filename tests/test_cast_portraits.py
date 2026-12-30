@@ -1,3 +1,6 @@
+import json
+from pathlib import Path
+from tempfile import TemporaryDirectory
 import unittest
 from importlib.util import find_spec
 import numpy as np
@@ -50,6 +53,42 @@ class Cast(unittest.TestCase):
             compile(src, stage, 'exec')
         self.assertIn(d.REVISION, bundle.cell('setup'))
         self.assertIn('/content/pilot34', bundle.cell('render'))
+        src = bundle.cell('render', '24')
+        self.assertIn("render.main(brief='24')", src)
+        compile(src, 'resume', 'exec')
+        for stage, brief in [('setup', '24'), ('render', '25'), ('render', '')]:
+            with self.assertRaises(ValueError):
+                bundle.cell(stage, brief)
+
+    def test_pair_coverage(self):
+        rows = fixture()
+        for r in rows[:3]:
+            r['corner_mark'] = True
+        for r in rows[9:12]:
+            r['quality_failure'] = True
+        for r in rows[12:15]:
+            r['ratings'] = 'PYYY'
+        # Different seeds can satisfy individual checks without a single pass.
+        rows[21]['corner_mark'] = True
+        rows[22]['ratings'] = rows[23]['ratings'] = 'PYYY'
+        result = sel.report(rows)
+        self.assertEqual(result['pair_coverage'], dict(
+            four_clear=23, unmarked=23, clear_and_quality_ok=22, passed=20))
+        self.assertEqual(result['selected']['passing_pairs'], 20)
+        self.assertEqual(result['corner_marks_by_seed']['anime'], {'3301': 1, '3302': 1, '3303': 1})
+        self.assertEqual(result['corner_marks_by_seed']['realistic'], {'3301': 1, '3302': 0, '3303': 0})
+
+    def test_review_provenance(self):
+        review = dict(plan=d.fingerprint(d.plan()), reviewer='visual inspection', records=fixture())
+        with TemporaryDirectory() as tmp:
+            folder = Path(tmp)
+            path = folder/'review.json'
+            path.write_text(json.dumps(review))
+            self.assertEqual(sel.load_review(folder), review)
+            for changes in [dict(plan='different'), dict(reviewer=' '), dict(records=fixture()[1:])]:
+                path.write_text(json.dumps({**review, **changes}))
+                with self.assertRaises(ValueError):
+                    sel.load_review(folder)
 
     def test_priority_and_pair_gate(self):
         rows = fixture()
@@ -80,10 +119,16 @@ class Retrieval(unittest.TestCase):
     def test_all_and_exclusion(self):
         from experiments.m3_4_cast.evaluate import scores
         aligned = np.broadcast_to(np.eye(24)[:,None,None,:], (24,2,3,24))
-        result = scores(aligned, [2]*48)
+        result = scores(aligned, [2]*48, [True]*5 + [False]*19)
         self.assertEqual(result['all']['top1'], 144)
         self.assertEqual(result['exclude_seed']['beat_rival'], 144)
         self.assertEqual(result['selected']['top1'], 48)
+        self.assertEqual(result['selected']['both_directions'], 24)
+        self.assertEqual(result['selected']['passing_pairs'], dict(pairs=5, top1=10, both_directions=5))
+        collision = aligned.copy()
+        collision[5] = collision[0]
+        selected = scores(collision, [2]*48, [True]*5 + [False]*19)['selected']
+        self.assertEqual(selected['passing_pairs']['both_directions'], 4)
         self.assertEqual(result['matched_four']['top1'], 24)
         same = scores(np.ones_like(aligned), [1]*48)
         self.assertEqual(same['selected']['top1'], 0)

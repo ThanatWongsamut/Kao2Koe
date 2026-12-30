@@ -24,7 +24,7 @@ def digest(path):
 
 
 def load():
-    """Encode eight prompts once, then free the text model before denoising."""
+    """Encode all prompts once, then free the text model before denoising."""
     dtype = torch.bfloat16
     pipe = QwenImagePipeline.from_pretrained(ROOT, transformer=None, vae=None,
                                             torch_dtype=dtype, local_files_only=True)
@@ -64,7 +64,10 @@ def load():
 
 
 @torch.inference_mode()
-def main():
+def main(brief=None):
+    jobs = [job for job in p.jobs() if brief is None or job['brief'] == brief]
+    if not jobs:
+        raise ValueError('Unknown brief')
     if not torch.cuda.is_bf16_supported():
         raise RuntimeError('Use a GPU supporting BF16')
     OUT.mkdir(exist_ok=True)
@@ -82,7 +85,6 @@ def main():
                 packages={lib: importlib.metadata.version(lib)
                           for lib in ('torch', 'diffusers', 'transformers', 'accelerate', 'Pillow')})
     print(meta, flush=True)
-    jobs = p.jobs()
     for start in range(0, len(jobs), 3):
         group = jobs[start:start+3]
         name = group[0]['brief'] + '-' + group[0]['style']

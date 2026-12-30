@@ -4,7 +4,9 @@ Kao2Koe’s [Apache 2.0 license](LICENSE) covers original project code and docum
 
 These summaries help contributors choose appropriate inputs and dependencies. The upstream terms govern each artifact. Check the exact revision and delivery method before use or redistribution.
 
-## M3.3 portrait generation
+## M3.3 and M3.4 portrait generation
+
+[M3.4](experiments/m3_4_cast/README.md) reuses the checkpoint, software and evaluator from M3.3 with 24 project-authored fictional briefs. Only code, briefs and aggregate findings are public. No source images or recordings were used for generation.
 
 The [portrait pilot](experiments/m3_3_portraits/README.md) runs [Qwen-Image by the Qwen team](https://huggingface.co/Qwen/Qwen-Image/tree/75e0b4be04f60ec59a75f475837eced720f823b6) directly on a Google Colab GPU using Hugging Face Diffusers, Transformers and Accelerate. The [pinned release license](https://huggingface.co/Qwen/Qwen-Image/blob/75e0b4be04f60ec59a75f475837eced720f823b6/LICENSE) is Apache 2.0. We use the frozen SigLIP 2 vision model below for local evaluation. No weights, generated portraits or voice pairings are distributed.
 

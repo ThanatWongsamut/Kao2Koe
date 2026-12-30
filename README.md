@@ -4,6 +4,8 @@
 
 Kao2Koe explores how to cast a voice from an anime illustration, a realistic portrait, or a character sheet (設定資料). The goal is to let creators audition several original voices, pick one, and keep that character recognizable across languages and scenes.
 
+**M3.4 · Paired portraits for 24 characters** — [Results and reproduction](experiments/m3_4_cast/README.md). We reviewed 144 Qwen-Image candidates and selected 24 anime–realistic pairs. SigLIP 2 matched all 48 selected portraits across styles, falling to 42/48 on center crops. Only five pairs passed visual review. Faint corner marks appeared on 65 of 72 realistic candidates. No voices were assigned.
+
 **M3.3 · Qwen-Image portrait pilot** — [Results and reproduction](experiments/m3_3_portraits/README.md). SigLIP 2 matched all 24 portraits to the correct brief across anime and realistic styles, even after excluding the matching seed. Visual review found all four requested cues and no visible corner mark in 12 portraits. Only two of four briefs had a passing image in both styles. No training pairs were created.
 
 **M3.2 · Portrait generator licenses** — [Compare ten alternatives and check the release evidence](experiments/m3_2_generators/README.md). Qwen-Image is the proposed local generator for both anime and realistic portraits. NVIDIA Cosmos explicitly addresses output training with attribution. H3-Image stays outside model development. No images or training pairs were created in this review.

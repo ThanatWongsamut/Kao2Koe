@@ -7,12 +7,12 @@ import sys
 import zipfile
 from experiments.m3_3_portraits.evaluate import unpack
 from . import design as d
-from .selection import passes, select
+from .selection import load_review, pairs, passes, select
 
 
 def gallery(root, target):
     panels, _ = unpack(root, d)
-    rows = json.loads((root/'review.json').read_text())['records']
+    rows = load_review(root)['records']
     selected = select(rows)
     files = {r['file'] for r in selected}
     cards = []
@@ -44,14 +44,21 @@ def gallery(root, target):
                                  '</figcaption></figure>')
         cards.append('</div></article>')
     page = Path(__file__).with_name('gallery.html').read_text()
-    target.write_text(page.replace('<!--CARDS-->', ''.join(cards)), encoding='utf8')
+    stats = pairs(selected)
+    passed = stats['passing_pairs']
+    summary = (f'<strong>{passed} pairs pass both styles</strong> · '
+               f'{stats["pairs"]-passed} pairs need review · '
+               f'{stats["passed"]}/{len(selected)} selected portraits pass individually')
+    target.write_text(page.replace('<!--SUMMARY-->', summary).replace('<!--CARDS-->', ''.join(cards)),
+                      encoding='utf8')
 
 
 def archive(root, destination):
     panels, _ = unpack(root, d)
-    rows = json.loads((root/'review.json').read_text())['records']
+    review = load_review(root)
+    rows = review['records']
     chosen = select(rows)
-    provenance = dict(plan=d.plan(), panels=panels, selected=chosen, reviewer='Codex AI visual screen',
+    provenance = dict(plan=d.plan(), panels=panels, selected=chosen, reviewer=review['reviewer'],
                       purpose='Private feasibility and visual review. No training or distribution approval.',
                       source='Project-authored adult fictional characters. No visual or audio inputs.',
                       terms=f'https://huggingface.co/{d.MODEL}/blob/{d.REVISION}/LICENSE')

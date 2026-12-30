@@ -1,0 +1,411 @@
+{
+  "plan": "5fe9f64ec0bf8ec42b40253927232cccad0c33bdc6123596eaec927123b50d08",
+  "checked_images": 144,
+  "runtime": {
+    "gpu": "NVIDIA L4",
+    "dtype": "bfloat16",
+    "cpu_blocks": 35,
+    "packages": {
+      "torch": "2.14.1+cu130",
+      "diffusers": "0.37.1",
+      "transformers": "4.57.6",
+      "accelerate": "1.13.0",
+      "Pillow": "13.0.0"
+    },
+    "python": "3.13.18"
+  },
+  "generation_seconds": 26749.32,
+  "visual_review": {
+    "all_candidates": {
+      "images": 144,
+      "clear": 498,
+      "partial": 72,
+      "missing": 6,
+      "four_clear": 77,
+      "corner_marks": 68,
+      "quality_failures": 6,
+      "passed": 39
+    },
+    "by_style": {
+      "anime": {
+        "images": 72,
+        "clear": 246,
+        "partial": 39,
+        "missing": 3,
+        "four_clear": 36,
+        "corner_marks": 3,
+        "quality_failures": 3,
+        "passed": 33
+      },
+      "realistic": {
+        "images": 72,
+        "clear": 252,
+        "partial": 33,
+        "missing": 3,
+        "four_clear": 41,
+        "corner_marks": 65,
+        "quality_failures": 3,
+        "passed": 6
+      }
+    },
+    "pair_coverage": {
+      "four_clear": 11,
+      "unmarked": 6,
+      "clear_and_quality_ok": 10,
+      "passed": 5
+    },
+    "first_four": {
+      "images": 24,
+      "clear": 84,
+      "partial": 6,
+      "missing": 6,
+      "four_clear": 15,
+      "corner_marks": 11,
+      "quality_failures": 0,
+      "passed": 10
+    },
+    "first_four_selected": {
+      "images": 8,
+      "clear": 28,
+      "partial": 2,
+      "missing": 2,
+      "four_clear": 5,
+      "corner_marks": 3,
+      "quality_failures": 0,
+      "passed": 4,
+      "pairs": 4,
+      "passing_pairs": 1
+    },
+    "selected": {
+      "images": 48,
+      "clear": 169,
+      "partial": 21,
+      "missing": 2,
+      "four_clear": 27,
+      "corner_marks": 18,
+      "quality_failures": 2,
+      "passed": 17,
+      "pairs": 24,
+      "passing_pairs": 5
+    },
+    "new_twenty_selected": {
+      "images": 40,
+      "clear": 141,
+      "partial": 19,
+      "missing": 0,
+      "four_clear": 22,
+      "corner_marks": 15,
+      "quality_failures": 2,
+      "passed": 13,
+      "pairs": 20,
+      "passing_pairs": 4
+    },
+    "fixed_seed": {
+      "3301": {
+        "images": 48,
+        "clear": 166,
+        "partial": 24,
+        "missing": 2,
+        "four_clear": 25,
+        "corner_marks": 27,
+        "quality_failures": 2,
+        "passed": 10,
+        "pairs": 24,
+        "passing_pairs": 0
+      },
+      "3302": {
+        "images": 48,
+        "clear": 164,
+        "partial": 26,
+        "missing": 2,
+        "four_clear": 25,
+        "corner_marks": 18,
+        "quality_failures": 2,
+        "passed": 16,
+        "pairs": 24,
+        "passing_pairs": 4
+      },
+      "3303": {
+        "images": 48,
+        "clear": 168,
+        "partial": 22,
+        "missing": 2,
+        "four_clear": 27,
+        "corner_marks": 23,
+        "quality_failures": 2,
+        "passed": 13,
+        "pairs": 24,
+        "passing_pairs": 1
+      }
+    },
+    "corner_marks_by_seed": {
+      "anime": {
+        "3301": 3,
+        "3302": 0,
+        "3303": 0
+      },
+      "realistic": {
+        "3301": 24,
+        "3302": 18,
+        "3303": 23
+      }
+    },
+    "chosen_seeds": {
+      "3303": 41,
+      "3302": 6,
+      "3301": 1
+    }
+  },
+  "encoder": {
+    "model": "google/siglip2-base-patch16-512",
+    "revision": "a89f5c5093f902bf39d3cd4d81d2c09867f0724b",
+    "files": {
+      "config.json": "a15bc39fbcd92498dea6d5d3cb2b0d8b9ba389d6a3f2b565ea66128a2d141934",
+      "preprocessor_config.json": "63ff380d3e424f93e6fbca5cc8e74eeed882e96fd6be2b7728aed308f3ad1513",
+      "model.safetensors": "690cc81acc8f6c80c8c9d549cd0f55000105e4c52dfa570fcc4f4994437b079f"
+    },
+    "device": "cpu",
+    "torch": "2.14.0",
+    "transformers": "5.16.1",
+    "pooling": "pooler_output",
+    "dtype": "float32",
+    "width": 768,
+    "parameters": 93520128
+  },
+  "retrieval": {
+    "whole": {
+      "matched_four": {
+        "top1": 24,
+        "exclude_seed": 24,
+        "queries": 24,
+        "by_brief": [
+          6,
+          6,
+          6,
+          6
+        ],
+        "by_query_style": [
+          12,
+          12
+        ],
+        "same_brief": 0.85417,
+        "different_brief": 0.66381,
+        "same_style_across_seeds": [
+          0.98977,
+          0.98574
+        ],
+        "assignments_at_least_observed": 1,
+        "assignments": 24
+      },
+      "all": {
+        "queries": 144,
+        "roles": 24,
+        "top1": 143,
+        "by_query_style": [
+          72,
+          71
+        ],
+        "beat_rival": 144,
+        "matched": 0.86673,
+        "rival": 0.80312,
+        "nearest_wrong": 0.8164,
+        "margin": 0.05033
+      },
+      "exclude_seed": {
+        "queries": 144,
+        "roles": 24,
+        "top1": 142,
+        "by_query_style": [
+          72,
+          70
+        ],
+        "beat_rival": 143,
+        "matched": 0.86562,
+        "rival": 0.80217,
+        "nearest_wrong": 0.81578,
+        "margin": 0.04984
+      },
+      "selected": {
+        "queries": 48,
+        "roles": 24,
+        "top1": 48,
+        "by_query_style": [
+          24,
+          24
+        ],
+        "beat_rival": 48,
+        "matched": 0.86107,
+        "rival": 0.79862,
+        "nearest_wrong": 0.81137,
+        "margin": 0.0497,
+        "both_directions": 24,
+        "passing_pairs": {
+          "pairs": 5,
+          "top1": 10,
+          "both_directions": 5
+        }
+      },
+      "fixed_seed": {
+        "3301": {
+          "queries": 48,
+          "roles": 24,
+          "top1": 48,
+          "by_query_style": [
+            24,
+            24
+          ],
+          "beat_rival": 48,
+          "matched": 0.86401,
+          "rival": 0.7977,
+          "nearest_wrong": 0.81479,
+          "margin": 0.04922
+        },
+        "3302": {
+          "queries": 48,
+          "roles": 24,
+          "top1": 46,
+          "by_query_style": [
+            23,
+            23
+          ],
+          "beat_rival": 47,
+          "matched": 0.8656,
+          "rival": 0.80413,
+          "nearest_wrong": 0.81672,
+          "margin": 0.04889
+        },
+        "3303": {
+          "queries": 48,
+          "roles": 24,
+          "top1": 48,
+          "by_query_style": [
+            24,
+            24
+          ],
+          "beat_rival": 48,
+          "matched": 0.86056,
+          "rival": 0.79773,
+          "nearest_wrong": 0.81049,
+          "margin": 0.05007
+        }
+      }
+    },
+    "center": {
+      "matched_four": {
+        "top1": 24,
+        "exclude_seed": 24,
+        "queries": 24,
+        "by_brief": [
+          6,
+          6,
+          6,
+          6
+        ],
+        "by_query_style": [
+          12,
+          12
+        ],
+        "same_brief": 0.82105,
+        "different_brief": 0.65444,
+        "same_style_across_seeds": [
+          0.98242,
+          0.98095
+        ],
+        "assignments_at_least_observed": 1,
+        "assignments": 24
+      },
+      "all": {
+        "queries": 144,
+        "roles": 24,
+        "top1": 137,
+        "by_query_style": [
+          72,
+          65
+        ],
+        "beat_rival": 142,
+        "matched": 0.83294,
+        "rival": 0.7562,
+        "nearest_wrong": 0.78692,
+        "margin": 0.04602
+      },
+      "exclude_seed": {
+        "queries": 144,
+        "roles": 24,
+        "top1": 136,
+        "by_query_style": [
+          71,
+          65
+        ],
+        "beat_rival": 141,
+        "matched": 0.83072,
+        "rival": 0.7545,
+        "nearest_wrong": 0.78583,
+        "margin": 0.04489
+      },
+      "selected": {
+        "queries": 48,
+        "roles": 24,
+        "top1": 42,
+        "by_query_style": [
+          21,
+          21
+        ],
+        "beat_rival": 45,
+        "matched": 0.83519,
+        "rival": 0.75873,
+        "nearest_wrong": 0.79153,
+        "margin": 0.04365,
+        "both_directions": 18,
+        "passing_pairs": {
+          "pairs": 5,
+          "top1": 8,
+          "both_directions": 3
+        }
+      },
+      "fixed_seed": {
+        "3301": {
+          "queries": 48,
+          "roles": 24,
+          "top1": 47,
+          "by_query_style": [
+            24,
+            23
+          ],
+          "beat_rival": 48,
+          "matched": 0.82858,
+          "rival": 0.75267,
+          "nearest_wrong": 0.78533,
+          "margin": 0.04325
+        },
+        "3302": {
+          "queries": 48,
+          "roles": 24,
+          "top1": 46,
+          "by_query_style": [
+            24,
+            22
+          ],
+          "beat_rival": 48,
+          "matched": 0.81936,
+          "rival": 0.7403,
+          "nearest_wrong": 0.77192,
+          "margin": 0.04745
+        },
+        "3303": {
+          "queries": 48,
+          "roles": 24,
+          "top1": 44,
+          "by_query_style": [
+            23,
+            21
+          ],
+          "beat_rival": 46,
+          "matched": 0.83684,
+          "rival": 0.76119,
+          "nearest_wrong": 0.793,
+          "margin": 0.04384
+        }
+      }
+    }
+  }
+}

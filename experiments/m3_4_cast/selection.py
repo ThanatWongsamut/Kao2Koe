@@ -1,6 +1,18 @@
 """Review-assisted selection. Reads cue labels only, never embeddings."""
 from collections import Counter
+import json
 from . import design as d
+
+
+def load_review(root):
+    review = json.loads((root/'review.json').read_text(encoding='utf8'))
+    if review.get('plan') != d.fingerprint(d.plan()):
+        raise ValueError('incorrect review plan')
+    reviewer = review.get('reviewer')
+    if not isinstance(reviewer, str) or not reviewer.strip():
+        raise ValueError('identify the review method')
+    validate(review['records'])
+    return review
 
 
 def validate(rows):
@@ -46,11 +58,27 @@ def pairs(chosen):
                 passing_pairs=sum(passes(a) and passes(b) for a,b in zip(chosen[::2], chosen[1::2])))
 
 
+def coverage(rows):
+    """Count briefs with at least one qualifying candidate in each style."""
+    def both(test):
+        return sum(any(map(test, rows[i:i+3])) and any(map(test, rows[i+3:i+6]))
+                   for i in range(0, len(rows), 6))
+
+    return dict(four_clear=both(lambda r: r['ratings'] == 'YYYY'),
+                unmarked=both(lambda r: not r['corner_mark']),
+                clear_and_quality_ok=both(lambda r: r['ratings'] == 'YYYY' and not r['quality_failure']),
+                passed=both(passes))
+
+
 def report(rows):
     chosen = select(rows)
     return dict(all_candidates=counts(rows), by_style={s: counts([r for r in rows if '-'+s+'-' in r['file']])
                                                      for s in d.STYLES},
+                pair_coverage=coverage(rows),
                 first_four=counts(rows[:24]), first_four_selected=pairs(chosen[:8]),
                 selected=pairs(chosen), new_twenty_selected=pairs(chosen[8:]),
                 fixed_seed={str(seed): pairs(rows[j::3]) for j,seed in enumerate(d.SEEDS)},
+                corner_marks_by_seed={style: {str(seed): sum(r['corner_mark'] for r in rows[i*3+j::6])
+                                              for j, seed in enumerate(d.SEEDS)}
+                                      for i, style in enumerate(d.STYLES)},
                 chosen_seeds=dict(Counter(r['file'][-8:-4] for r in chosen)))
