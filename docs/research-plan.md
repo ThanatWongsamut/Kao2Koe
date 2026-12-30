@@ -8,6 +8,8 @@ A creator uploads an anime illustration, a realistic portrait or a character she
 
 **First decision.** Test whether VoxCPM2 can preserve a chosen voice across languages before paying for a large paired dataset. Then test whether a learned image adapter improves casting over a written voice description. The [M1.7 report](../experiments/m1_7_validation/README.md) closes the automated speech baseline on synthetic voices. The image adapter has not been trained. Collection targets, training settings and human listening thresholds remain proposals.
 
+**M3.5 controlled prompts.** [Matched comparisons](../experiments/m3_5_prompts/README.md) support retaining both corner instructions. A shorter photo description cleared two marks on one seed. Silver bun and white streak directions improved, but full passes across the attribute trials rose only from 3/48 to 4/48. Test these changes together on fresh seeds and briefs before scaling or assigning voices.
+
 **M3.4 paired portraits.** [The expanded pilot](../experiments/m3_4_cast/README.md) generated 144 candidates for 24 fictional adults. Reviewing three seeds per style yielded five passing pairs, compared with four for the strongest fixed seed. The selected portraits matched their briefs in 48/48 whole-frame queries and 42/48 central crops. Only ten briefs could pass the remaining visual checks even if we ignored corner marks. Test corner wording and difficult visual cues separately, then seek independent judgments of character consistency. Keep these 24 development briefs separate from any final evaluation.
 
 **M3.3 portrait pilot.** [Four fictional briefs](../experiments/m3_3_portraits/README.md) produced 24 portraits on a Colab L4. SigLIP 2 identified the brief across styles in 24/24 queries. Only two briefs had at least one portrait in each style with all four visible cues and no corner mark. Repeat the difficult cues and check pair consistency with independent reviewers before scaling. No voice was assigned and no adapter was trained.
@@ -22,7 +24,7 @@ A creator uploads an anime illustration, a realistic portrait or a character she
 
 | Component | Role in the first prototype | What gets updated |
 |---|---|---|
-| Qwen-Image | Generate research portraits from original fictional briefs in [M3.3](../experiments/m3_3_portraits/README.md) and [M3.4](../experiments/m3_4_cast/README.md) | Nothing |
+| Qwen-Image | Generate research portraits from original fictional briefs in [M3.3](../experiments/m3_3_portraits/README.md), [M3.4](../experiments/m3_4_cast/README.md) and [M3.5](../experiments/m3_5_prompts/README.md) | Nothing |
 | MiniMax H3-Image | Prepare an optional consistent sheet for a creator who has only a single image, where terms permit | Nothing |
 | SigLIP 2 Base, 512 px | Extract features independently from the original and individual views | Frozen |
 | Voice design baseline | SigLIP 2 ranks written voice directions by their visual cues. VoxCPM2 reads a shared audition line | Nothing |

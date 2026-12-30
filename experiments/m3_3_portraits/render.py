@@ -66,8 +66,11 @@ def load():
 
 
 @torch.inference_mode()
-def main(brief=None):
+def main(brief=None, start_panel=None):
     jobs = [job for job in p.jobs() if brief is None or job['brief'] == brief]
+    if start_panel is not None:
+        panels = [j['brief']+'-'+j['style'] for j in jobs[::3]]
+        jobs = jobs[3*panels.index(start_panel):]
     if not jobs:
         raise ValueError('Unknown brief')
     if not torch.cuda.is_bf16_supported():

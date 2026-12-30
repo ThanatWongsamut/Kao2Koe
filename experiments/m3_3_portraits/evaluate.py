@@ -19,29 +19,30 @@ def require(ok, label):
 def unpack(folder, design=p):
     seen, panels, pictures = set(), [], []
     weights = hashlib.sha256(Path(__file__).with_name('weights.json').read_bytes()).hexdigest()
-    for key in design.BRIEFS:
-        for style in design.STYLES:
-            code = key+'-'+style
-            expected = [r['file'] for r in design.jobs() if r['brief'] == key and r['style'] == style]
-            with zipfile.ZipFile(folder/(code+'.zip')) as z:
-                require(sorted(z.namelist()) == sorted(expected+['manifest.json']), 'incorrect members')
-                require(all(f.file_size < 6_000_000 for f in z.infolist()), 'unexpected file size')
-                panel = json.loads(z.read('manifest.json'))
-                require(panel['plan'] == design.fingerprint(design.plan()) and panel['weights'] == weights,
-                        'plan or weight list changed')
-                require([r['file'] for r in panel['images']] == expected, 'incorrect panel order')
-                for row in panel['images']:
-                    blob = z.read(row['file'])
-                    require(hashlib.sha256(blob).hexdigest() == row['sha256'], 'changed file')
-                    img = Image.open(io.BytesIO(blob))
-                    require(img.format == 'PNG' and img.size == (design.WIDTH, design.HEIGHT)
-                            and img.mode == 'RGB', 'format mismatch')
-                    pixels = np.asarray(img)
-                    checksum = hashlib.sha256(pixels.tobytes()).hexdigest()
-                    require(checksum not in seen and pixels.std(axis=(0, 1)).max() > 1, 'duplicate or flat image')
-                    seen.add(checksum)
-                    pictures.append(img)
-            panels.append(panel)
+    groups = {}
+    for job in design.jobs():
+        code = job['brief']+'-'+job['style']
+        groups.setdefault(code, []).append(job['file'])
+    for code, expected in groups.items():
+        with zipfile.ZipFile(folder/(code+'.zip')) as z:
+            require(sorted(z.namelist()) == sorted(expected+['manifest.json']), 'incorrect members')
+            require(all(f.file_size < 6_000_000 for f in z.infolist()), 'unexpected file size')
+            panel = json.loads(z.read('manifest.json'))
+            require(panel['plan'] == design.fingerprint(design.plan()) and panel['weights'] == weights,
+                    'plan or weight list changed')
+            require([r['file'] for r in panel['images']] == expected, 'incorrect panel order')
+            for row in panel['images']:
+                blob = z.read(row['file'])
+                require(hashlib.sha256(blob).hexdigest() == row['sha256'], 'changed file')
+                img = Image.open(io.BytesIO(blob))
+                require(img.format == 'PNG' and img.size == (design.WIDTH, design.HEIGHT)
+                        and img.mode == 'RGB', 'format mismatch')
+                pixels = np.asarray(img)
+                checksum = hashlib.sha256(pixels.tobytes()).hexdigest()
+                require(checksum not in seen and pixels.std(axis=(0, 1)).max() > 1, 'duplicate or flat image')
+                seen.add(checksum)
+                pictures.append(img)
+        panels.append(panel)
     require(len(seen) == len(design.jobs()), 'incomplete run')
     for field in ('packages', 'gpu', 'dtype', 'cpu_blocks', 'python'):
         require(all(r[field] == panels[0][field] for r in panels), 'mixed runtime')

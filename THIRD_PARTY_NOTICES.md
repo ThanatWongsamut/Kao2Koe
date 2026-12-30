@@ -4,6 +4,10 @@ Kao2Koe’s [Apache 2.0 license](LICENSE) covers original project code and docum
 
 These summaries help contributors choose appropriate inputs and dependencies. The upstream terms govern each artifact. Check the exact revision and delivery method before use or redistribution.
 
+## M3.5 prompt comparisons
+
+[The prompt study](experiments/m3_5_prompts/README.md) uses the same Qwen-Image release and generation software described below. The inputs were project-authored fictional descriptions. Analysis used Pillow and NumPy locally. Original and generated portraits, per-image ratings and viewer exports remain private.
+
 ## M3.3 and M3.4 portrait generation
 
 [M3.4](experiments/m3_4_cast/README.md) reuses the checkpoint, software and evaluator from M3.3 with 24 project-authored fictional briefs. Only code, briefs and aggregate findings are public. No source images or recordings were used for generation.
