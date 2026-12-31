@@ -4,6 +4,10 @@ Kao2Koe’s [Apache 2.0 license](LICENSE) covers original project code and docum
 
 These summaries help contributors choose appropriate inputs and dependencies. The upstream terms govern each artifact. Check the exact revision and delivery method before use or redistribution.
 
+## M3.8 portrait pairs
+
+[The casting pilot](experiments/m3_8_pairs/README.md) uses the M3.6 Qwen-Image-2512 release and the frozen Google SigLIP 2 vision encoder described below. The project supplied the fictional adult briefs. Portraits, embeddings, individual assessments and exported galleries remain private. This experiment produced no voice data.
+
 ## M3.7 anime prompts
 
 [The anime comparison](experiments/m3_7_anime/README.md) reuses the pinned Qwen-Image-2512 checkpoint and software from M3.6. The project supplied the fictional briefs and prompt changes. The paired images and offline viewer exports remain private.

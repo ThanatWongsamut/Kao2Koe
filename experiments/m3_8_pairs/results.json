@@ -1,0 +1,446 @@
+{
+  "plan": "3050f54520a9edb56e7153c78d061980fca1172dcdaa76c55916ebe190b7b436",
+  "sources": {
+    "m3.8": 87,
+    "m3.6": 27,
+    "m3.7": 30
+  },
+  "runtime": {
+    "m3.6": {
+      "gpu": "NVIDIA A100-SXM4-40GB",
+      "cpu_blocks": 8,
+      "python": "3.13.18",
+      "packages": {
+        "torch": "2.14.1+cu130",
+        "diffusers": "0.37.1",
+        "transformers": "4.57.6",
+        "accelerate": "1.13.0",
+        "Pillow": "13.0.0"
+      },
+      "dtype": "bfloat16",
+      "weights": "3520bacc5b65899ae9063f9c3ba6c8b1601411d5829691ed6784ac8a22419421"
+    },
+    "m3.7": {
+      "gpu": "NVIDIA A100-SXM4-40GB",
+      "cpu_blocks": 8,
+      "python": "3.13.18",
+      "packages": {
+        "torch": "2.14.1+cu130",
+        "diffusers": "0.37.1",
+        "transformers": "4.57.6",
+        "accelerate": "1.13.0",
+        "Pillow": "13.0.0"
+      },
+      "dtype": "bfloat16",
+      "weights": "3520bacc5b65899ae9063f9c3ba6c8b1601411d5829691ed6784ac8a22419421"
+    },
+    "m3.8": {
+      "gpu": "NVIDIA L4",
+      "cpu_blocks": 35,
+      "python": "3.13.18",
+      "packages": {
+        "torch": "2.14.1+cu130",
+        "diffusers": "0.37.1",
+        "transformers": "4.57.6",
+        "accelerate": "1.13.0",
+        "Pillow": "13.0.0"
+      },
+      "dtype": "bfloat16",
+      "weights": "3520bacc5b65899ae9063f9c3ba6c8b1601411d5829691ed6784ac8a22419421"
+    }
+  },
+  "new_batches": 29,
+  "new_generation_seconds": 16245.25,
+  "checked_images": 144,
+  "visual_review": {
+    "all_candidates": {
+      "images": 144,
+      "clear": 513,
+      "partial": 55,
+      "missing": 8,
+      "four_clear": 88,
+      "corner_marks": 0,
+      "quality_failures": 3,
+      "passed": 88
+    },
+    "by_style": {
+      "anime": {
+        "images": 72,
+        "clear": 253,
+        "partial": 30,
+        "missing": 5,
+        "four_clear": 40,
+        "corner_marks": 0,
+        "quality_failures": 2,
+        "passed": 40
+      },
+      "realistic": {
+        "images": 72,
+        "clear": 260,
+        "partial": 25,
+        "missing": 3,
+        "four_clear": 48,
+        "corner_marks": 0,
+        "quality_failures": 1,
+        "passed": 48
+      }
+    },
+    "pair_coverage": {
+      "four_clear": 15,
+      "unmarked": 24,
+      "clear_and_quality_ok": 15,
+      "passed": 15
+    },
+    "first_four": {
+      "images": 24,
+      "clear": 82,
+      "partial": 8,
+      "missing": 6,
+      "four_clear": 17,
+      "corner_marks": 0,
+      "quality_failures": 3,
+      "passed": 17
+    },
+    "first_four_selected": {
+      "images": 8,
+      "clear": 28,
+      "partial": 2,
+      "missing": 2,
+      "four_clear": 6,
+      "corner_marks": 0,
+      "quality_failures": 0,
+      "passed": 6,
+      "pairs": 4,
+      "passing_pairs": 3
+    },
+    "selected": {
+      "images": 48,
+      "clear": 178,
+      "partial": 12,
+      "missing": 2,
+      "four_clear": 36,
+      "corner_marks": 0,
+      "quality_failures": 0,
+      "passed": 36,
+      "pairs": 24,
+      "passing_pairs": 15
+    },
+    "new_twenty_selected": {
+      "images": 40,
+      "clear": 150,
+      "partial": 10,
+      "missing": 0,
+      "four_clear": 30,
+      "corner_marks": 0,
+      "quality_failures": 0,
+      "passed": 30,
+      "pairs": 20,
+      "passing_pairs": 12
+    },
+    "fixed_seed": {
+      "3301": {
+        "images": 48,
+        "clear": 171,
+        "partial": 18,
+        "missing": 3,
+        "four_clear": 29,
+        "corner_marks": 0,
+        "quality_failures": 0,
+        "passed": 29,
+        "pairs": 24,
+        "passing_pairs": 10
+      },
+      "3302": {
+        "images": 48,
+        "clear": 173,
+        "partial": 16,
+        "missing": 3,
+        "four_clear": 31,
+        "corner_marks": 0,
+        "quality_failures": 1,
+        "passed": 31,
+        "pairs": 24,
+        "passing_pairs": 13
+      },
+      "3303": {
+        "images": 48,
+        "clear": 169,
+        "partial": 21,
+        "missing": 2,
+        "four_clear": 28,
+        "corner_marks": 0,
+        "quality_failures": 2,
+        "passed": 28,
+        "pairs": 24,
+        "passing_pairs": 10
+      }
+    },
+    "corner_marks_by_seed": {
+      "anime": {
+        "3301": 0,
+        "3302": 0,
+        "3303": 0
+      },
+      "realistic": {
+        "3301": 0,
+        "3302": 0,
+        "3303": 0
+      }
+    },
+    "chosen_seeds": {
+      "3303": 38,
+      "3301": 4,
+      "3302": 6
+    }
+  },
+  "encoder": {
+    "model": "google/siglip2-base-patch16-512",
+    "revision": "a89f5c5093f902bf39d3cd4d81d2c09867f0724b",
+    "files": {
+      "config.json": "a15bc39fbcd92498dea6d5d3cb2b0d8b9ba389d6a3f2b565ea66128a2d141934",
+      "preprocessor_config.json": "63ff380d3e424f93e6fbca5cc8e74eeed882e96fd6be2b7728aed308f3ad1513",
+      "model.safetensors": "690cc81acc8f6c80c8c9d549cd0f55000105e4c52dfa570fcc4f4994437b079f"
+    },
+    "device": "cpu",
+    "torch": "2.14.0",
+    "transformers": "5.16.1",
+    "pooling": "pooler_output",
+    "dtype": "float32",
+    "width": 768,
+    "parameters": 93520128
+  },
+  "retrieval": {
+    "whole": {
+      "matched_four": {
+        "top1": 24,
+        "exclude_seed": 24,
+        "queries": 24,
+        "by_query_style": [
+          12,
+          12
+        ],
+        "same_brief": 0.86255,
+        "different_brief": 0.69022,
+        "same_style_across_seeds": [
+          0.99097,
+          0.98019
+        ],
+        "assignments_at_least_observed": 1,
+        "assignments": 24
+      },
+      "all": {
+        "queries": 144,
+        "roles": 24,
+        "top1": 137,
+        "by_query_style": [
+          68,
+          69
+        ],
+        "beat_rival": 140,
+        "matched": 0.87474,
+        "rival": 0.8083,
+        "nearest_wrong": 0.82334,
+        "margin": 0.0514
+      },
+      "exclude_seed": {
+        "queries": 144,
+        "roles": 24,
+        "top1": 138,
+        "by_query_style": [
+          69,
+          69
+        ],
+        "beat_rival": 140,
+        "matched": 0.87383,
+        "rival": 0.80763,
+        "nearest_wrong": 0.82259,
+        "margin": 0.05124
+      },
+      "selected": {
+        "queries": 48,
+        "roles": 24,
+        "top1": 46,
+        "by_query_style": [
+          22,
+          24
+        ],
+        "beat_rival": 47,
+        "matched": 0.87027,
+        "rival": 0.80467,
+        "nearest_wrong": 0.81991,
+        "margin": 0.05036,
+        "both_directions": 22,
+        "passing_pairs": {
+          "pairs": 15,
+          "top1": 30,
+          "both_directions": 15
+        }
+      },
+      "fixed_seed": {
+        "3301": {
+          "queries": 48,
+          "roles": 24,
+          "top1": 45,
+          "by_query_style": [
+            23,
+            22
+          ],
+          "beat_rival": 47,
+          "matched": 0.87175,
+          "rival": 0.80505,
+          "nearest_wrong": 0.81978,
+          "margin": 0.05197
+        },
+        "3302": {
+          "queries": 48,
+          "roles": 24,
+          "top1": 46,
+          "by_query_style": [
+            22,
+            24
+          ],
+          "beat_rival": 46,
+          "matched": 0.87311,
+          "rival": 0.80495,
+          "nearest_wrong": 0.81951,
+          "margin": 0.0536
+        },
+        "3303": {
+          "queries": 48,
+          "roles": 24,
+          "top1": 46,
+          "by_query_style": [
+            22,
+            24
+          ],
+          "beat_rival": 47,
+          "matched": 0.8697,
+          "rival": 0.80503,
+          "nearest_wrong": 0.82063,
+          "margin": 0.04907
+        }
+      }
+    },
+    "center": {
+      "matched_four": {
+        "top1": 24,
+        "exclude_seed": 24,
+        "queries": 24,
+        "by_query_style": [
+          12,
+          12
+        ],
+        "same_brief": 0.84314,
+        "different_brief": 0.70433,
+        "same_style_across_seeds": [
+          0.98112,
+          0.98553
+        ],
+        "assignments_at_least_observed": 1,
+        "assignments": 24
+      },
+      "all": {
+        "queries": 144,
+        "roles": 24,
+        "top1": 131,
+        "by_query_style": [
+          67,
+          64
+        ],
+        "beat_rival": 140,
+        "matched": 0.8655,
+        "rival": 0.78741,
+        "nearest_wrong": 0.82388,
+        "margin": 0.04162
+      },
+      "exclude_seed": {
+        "queries": 144,
+        "roles": 24,
+        "top1": 130,
+        "by_query_style": [
+          67,
+          63
+        ],
+        "beat_rival": 140,
+        "matched": 0.86396,
+        "rival": 0.78628,
+        "nearest_wrong": 0.82268,
+        "margin": 0.04127
+      },
+      "selected": {
+        "queries": 48,
+        "roles": 24,
+        "top1": 44,
+        "by_query_style": [
+          23,
+          21
+        ],
+        "beat_rival": 46,
+        "matched": 0.86012,
+        "rival": 0.78549,
+        "nearest_wrong": 0.82261,
+        "margin": 0.03751,
+        "both_directions": 20,
+        "passing_pairs": {
+          "pairs": 15,
+          "top1": 27,
+          "both_directions": 12
+        }
+      },
+      "fixed_seed": {
+        "3301": {
+          "queries": 48,
+          "roles": 24,
+          "top1": 42,
+          "by_query_style": [
+            21,
+            21
+          ],
+          "beat_rival": 46,
+          "matched": 0.86047,
+          "rival": 0.78119,
+          "nearest_wrong": 0.81824,
+          "margin": 0.04223
+        },
+        "3302": {
+          "queries": 48,
+          "roles": 24,
+          "top1": 45,
+          "by_query_style": [
+            24,
+            21
+          ],
+          "beat_rival": 47,
+          "matched": 0.85979,
+          "rival": 0.77746,
+          "nearest_wrong": 0.81651,
+          "margin": 0.04328
+        },
+        "3303": {
+          "queries": 48,
+          "roles": 24,
+          "top1": 42,
+          "by_query_style": [
+            21,
+            21
+          ],
+          "beat_rival": 46,
+          "matched": 0.86105,
+          "rival": 0.78807,
+          "nearest_wrong": 0.82463,
+          "margin": 0.03641
+        }
+      }
+    }
+  },
+  "readiness": {
+    "by_decision": {
+      "shortlist": 14,
+      "portrait": 9,
+      "consistency": 1,
+      "retrieval": 0
+    },
+    "visually_coherent": 17,
+    "shortlist_also_matching_center": 12
+  }
+}
