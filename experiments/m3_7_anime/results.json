@@ -1,0 +1,40 @@
+{
+  "plan": "bf2729e5b5f9adec3a9f01d4581ea20449e196417dae7dea37a5c4738f300c6b",
+  "baseline": "93de9264c4f327f6a5f7f80e2781f518752cc30a450d241b5e76c6f448b91e90",
+  "briefs": 10,
+  "prompts": 21,
+  "pairs": 63,
+  "seeds": [
+    3301,
+    3302,
+    3303
+  ],
+  "pairs_by_arm": {
+    "control": 30,
+    "omitboth": 9,
+    "bun": 3,
+    "brow": 3,
+    "beard": 3,
+    "chin": 3,
+    "lenses": 3,
+    "pixie": 3,
+    "streak": 3,
+    "horseshoe": 3
+  },
+  "runtime": {
+    "gpu": "NVIDIA A100-SXM4-40GB",
+    "dtype": "bfloat16",
+    "packages": {
+      "torch": "2.14.1+cu130",
+      "diffusers": "0.37.1",
+      "transformers": "4.57.6",
+      "accelerate": "1.13.0",
+      "Pillow": "13.0.0"
+    },
+    "python": "3.13.18",
+    "cpu_blocks": 8,
+    "weights": "3520bacc5b65899ae9063f9c3ba6c8b1601411d5829691ed6784ac8a22419421"
+  },
+  "runtime_differences": [],
+  "generation_seconds": 2858.41
+}

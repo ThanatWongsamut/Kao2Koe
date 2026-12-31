@@ -46,3 +46,23 @@ class AnimePrompts(unittest.TestCase):
         with tempfile.TemporaryDirectory() as root:
             digest = subprocess.check_output([sys.executable,'-c',script],cwd=root,text=True)
         self.assertEqual(digest.strip(),d.fingerprint(d.plan()))
+
+
+class Gallery(unittest.TestCase):
+    def test_layout(self):
+        from importlib.util import find_spec
+        if not find_spec('PIL') or not find_spec('numpy'):
+            self.skipTest('install portraits')
+        from experiments.m3_7_anime.compare import panels
+        before = {j['file']:j for j in d.baseline.jobs()}
+        after = {j['file']:j for j in d.jobs()}
+        seen = []
+        for panel in panels():
+            self.assertEqual(len(panel['pairs']),3)
+            for seed,(a,b) in zip(d.SEEDS,panel['pairs'],strict=True):
+                self.assertEqual(after[b]['control'],a)
+                for j,prompts in zip([before[a],after[b]], panel['prompts'],strict=True):
+                    self.assertEqual((panel['key'],panel['arm'],seed),(j['key'],j['arm'],j['seed']))
+                    self.assertEqual(prompts,[j['prompt'],j['negative']])
+                seen.append(b)
+        self.assertCountEqual(seen, list(after))

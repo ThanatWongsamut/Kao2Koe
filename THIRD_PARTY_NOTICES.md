@@ -4,6 +4,10 @@ Kao2Koe’s [Apache 2.0 license](LICENSE) covers original project code and docum
 
 These summaries help contributors choose appropriate inputs and dependencies. The upstream terms govern each artifact. Check the exact revision and delivery method before use or redistribution.
 
+## M3.7 anime prompts
+
+[The anime comparison](experiments/m3_7_anime/README.md) reuses the pinned Qwen-Image-2512 checkpoint and software from M3.6. The project supplied the fictional briefs and prompt changes. The paired images and offline viewer exports remain private.
+
 ## M3.6 checkpoint comparison
 
 [Qwen-Image-2512](https://huggingface.co/Qwen/Qwen-Image-2512/blob/25468b98e3276ca6700de15c6628e51b7de54a26/README.md) by the Qwen team declares [Apache License 2.0](https://www.apache.org/licenses/LICENSE-2.0) in its model card. The pinned snapshot has no separate LICENSE or NOTICE file. [M3.6](experiments/m3_6_checkpoint/README.md) compares it with the original release below using the same software and project-authored prompts. No weights, portraits or individual ratings are distributed. Generated content needs a separate rights review.

@@ -1,0 +1,93 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src data:; style-src 'unsafe-inline'; script-src 'unsafe-inline'">
+<title>Kao2Koe · Anime prompt comparison</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#f7f6f0;color:#202f2f;font:16px/1.5 system-ui,sans-serif}
+main{max-width:1060px;padding:20px;margin:auto}
+header,nav,.row,#seeds,figcaption{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap}
+header{font-size:12px;letter-spacing:.13em;color:#266355}
+h1{font:normal clamp(28px,5vw,46px)/1.1 Georgia,serif;margin:14px 0 7px}
+p,figure{margin:0}
+nav{padding:14px 0;border-block:1px solid #c7d0c7;margin:14px 0}
+button,select{min-height:42px;max-width:100%;border:1px solid #acb8b1;border-radius:9px;background:#fffefa;padding:6px 12px;font:inherit;color:inherit;cursor:pointer}
+button:hover,select:hover{border-color:#164c43}
+button[aria-pressed=true]{background:#19564b;color:white;border-color:#19564b}
+select{flex:1;min-width:220px}
+.cards,.prompts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px}
+.cards{margin:12px 0}
+figcaption{font-weight:600;margin:5px 0}
+figcaption span{font-weight:400;color:#566a65;font-size:13px}
+figure button{display:block;width:100%;padding:0;border:none;background:none}
+img{display:block;width:100%;border-radius:7px}
+#cues,.prompts,small{font-size:14px}
+small{color:#586662}
+details{margin-top:18px;border-top:1px solid #ccd6cd;padding:14px 0}
+summary{cursor:pointer}
+.prompts p{margin-top:12px}
+dialog{padding:10px;border:0;border-radius:12px;color:inherit;max-width:96vw;background:#fffefa}
+dialog::backdrop{background:#102a28da}
+dialog img{margin:8px auto 0;width:auto;max-width:100%;max-height:80vh}
+@media(max-width:710px){main{padding:12px}body,button,select,#cues,small{font-size:14px}header{font-size:10px}select{order:-1;flex-basis:100%}.cards{gap:8px}#seeds{gap:4px}button{padding:6px 9px}.prompts{grid-template-columns:1fr}figcaption{display:block;font-size:13px}figcaption span{display:block;font-size:12px}}
+</style>
+<main>
+<header><strong>KAO2KOE / M3.7</strong><span>PRIVATE · QWEN-IMAGE-2512</span></header>
+<h1>Anime prompt comparison</h1>
+<p>Same character, checkpoint and seed. Compare the original direction with the revised TV anime prompt.</p>
+<nav><button id="prev" aria-label="Previous prompt">←</button><select aria-label="Character and prompt"></select><button id="next" aria-label="Next prompt">→</button><div id="seeds" aria-label="Seeds"></div></nav>
+<div id="cues"></div>
+<div class="cards"></div>
+<small>Open a portrait to enlarge it. Use “All” to see the three seeds together. Each row is a matched pair.</small>
+<details><summary>Compare the full prompts</summary><div class="prompts"></div></details>
+</main>
+<dialog><div class="row"><strong></strong><button id="switch">Switch prompt</button><button id="close">Close</button></div><img alt="Enlarged portrait"></dialog>
+<script>
+const data=/*DATA*/;
+const labels={control:'Standard brief',omitboth:'Omit both corner instructions',bun:'Silver bun',brow:'Eyebrow gap',beard:'Cheek coverage',chin:'Clean chin',lenses:'Rimless glasses',pixie:'Pixie cut',streak:'White streak',horseshoe:'Horseshoe moustache'};
+const titles=['M3.6 · Original','M3.7 · TV anime'];
+const q=s=>document.querySelector(s), menu=q('select'), cards=q('.cards'), modal=q('dialog');
+const node=(tag,text,parent)=>{const el=document.createElement(tag);el.textContent=text;parent.append(el);return el};
+let seed=0;
+for(const [i,p] of data.panels.entries())menu.add(new Option(p.key+' · '+labels[p.arm],i));
+for(const [i,s] of [...data.seeds,'All'].entries())node('button',s,q('#seeds')).onclick=()=>{seed=i;show()};
+function enlarge(pair,i,k){
+ const title=titles[k]+' · '+data.seeds[i];
+ q('dialog strong').textContent=title;
+ q('dialog img').src=data.images[pair[k]];
+ q('dialog img').alt=title;
+ q('#switch').onclick=()=>enlarge(pair,i,1-k);
+ if(!modal.open)modal.showModal();
+}
+q('#close').onclick=()=>modal.close();
+function show(){
+ const p=data.panels[menu.selectedIndex];
+ q('#cues').textContent=p.cues.join('   ·   ');
+ for(const [i,b] of [...q('#seeds').children].entries())b.setAttribute('aria-pressed',i===seed);
+ cards.replaceChildren();q('.prompts').replaceChildren();
+ for(const [i,pair] of p.pairs.entries()){
+   if(seed<data.seeds.length && i!==seed)continue;
+   for(const [k,f] of pair.entries()){
+     const fig=node('figure','',cards);
+     node('span','Seed '+data.seeds[i],node('figcaption',titles[k],fig));
+     const btn=node('button','',fig),pic=node('img','',btn);
+     pic.src=data.images[f];pic.alt='Enlarge '+titles[k]+' · '+p.key+' · '+data.seeds[i];
+     btn.onclick=()=>enlarge(pair,i,k);
+   }
+ }
+ for(const [k,words] of p.prompts.entries()){
+   const root=node('section','',q('.prompts'));
+   node('h3',titles[k],root);
+   node('p',words[0],root);
+   node('strong','Negative prompt',node('p','',root));
+   node('p',words[1],root);
+ }
+}
+menu.onchange=show;
+function step(n){menu.selectedIndex=(menu.selectedIndex+n+menu.length)%menu.length;show()}
+q('#prev').onclick=()=>step(-1);q('#next').onclick=()=>step(1);
+show();
+</script>
+</html>
