@@ -1,0 +1,130 @@
+<!doctype html>
+<html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; media-src data:; img-src data:; style-src 'unsafe-inline'; script-src 'unsafe-inline'">
+<title>Kao2Koe · Two portraits, one voice</title>
+<style>
+*{box-sizing:border-box}body{background:#f7f4ed;color:#203831;font:16px/1.45 system-ui,sans-serif;margin:0}
+main{max-width:1080px;width:94%;margin:32px auto 80px}small{font-size:12px;letter-spacing:.14em;color:#256551;font-weight:700}
+h1,h2{font:normal clamp(33px,5vw,54px)/1.08 Georgia,serif;margin:14px 0}h2{font-size:28px}
+p{margin:8px 0;max-width:82ch}header,nav,.row{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+header,nav{justify-content:space-between}button{color:inherit;background:#fffdf9;border:1px solid #b6c5bc;
+border-radius:24px;font:inherit;font-size:14px;padding:8px 14px;cursor:pointer}
+button:disabled{opacity:.45;cursor:default}button:hover:not(:disabled){border-color:#1d674e}
+button[aria-pressed=true],.primary{background:#145746;color:white;border-color:#145746}
+#track{height:5px;background:#deded6;margin:22px 0;border-radius:12px}
+#bar{height:100%;background:#297760;border-radius:12px}
+#stage{display:grid;grid-template-columns: minmax(0,4fr) minmax(0,5fr);gap:4%;align-items:start}
+img{display:block;width:100%;border-radius:14px;aspect-ratio:4/5}
+#prompt{margin-bottom:15px;font-size:18px}audio{width:100%;height:36px}
+section{padding:13px 15px;border-radius:14px;background:white;margin:10px 0}
+section .row{margin-top:6px}section button{padding:6px 12px}
+.letter{display:grid;grid-template-columns:24px 1fr;align-items:center;font-size:20px}
+.pick{margin-left:auto}#help{font-size:14px;color:#4e5e56;min-height:22px}
+nav{padding:8px 0}#pairs{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+.faces{display:flex;gap:2%;margin:12px 0}.faces img{width:49%}#pairs audio{margin-bottom:8px}
+#pairs section{margin:0}footer{font-size:13px;color:#55675d;margin-top:22px}
+@media(max-width:780px){main{margin-top:18px}#stage,#pairs{display:block}#photo{max-width:240px;margin:0 auto 15px}
+#pairs section{margin:15px 0}section{padding:10px}.row{gap:5px}section button{font-size:13px;padding:6px 9px}h2{font-size:24px}}
+</style>
+<main>
+<header><small>KAO2KOE &nbsp; / &nbsp; M3.9 &nbsp; · &nbsp; PRIVATE</small><button id="save">Export ratings</button></header>
+<h1>Two portraits, one voice?</h1>
+<div id="trial">
+<p>Rate each voice for the portrait in front of you. Consider apparent age, tone and expression. Pick the best fit, or mark all three as poor if none works. Letters change between portraits.</p>
+<div id="track"><div id="bar"></div></div>
+<div id="stage">
+<img id="photo" alt="Synthetic character portrait">
+<div>
+<small id="position"></small>
+<p id="prompt"></p>
+<div id="options"></div>
+<p id="help" aria-live="polite"></p>
+<nav><button id="prev">← Back</button><button id="next" class="primary">Next portrait →</button></nav>
+</div></div></div>
+<div id="result" hidden><h2 id="summary"></h2><p id="also"></p>
+<p>Scores below follow anime / realistic order. A dash means no acceptable pick. Recording names match the private WAV pack.</p>
+<div id="pairs"></div></div>
+<footer>Original synthetic characters and voices. This page works offline. Your ratings stay in this tab until you export them. Export before closing. A complete export can be scored locally.</footer>
+</main>
+<script>
+const data=/*CONTENT*/;
+const $=id=>document.getElementById(id),cards=data.cards;
+const answers=cards.map(c=>({token:c.token,scores:[null,null,null],pick:null}));
+const heard=cards.map(()=>[false,false,false]);
+let i=0;
+function valid(a){return !a.scores.includes(null)&&a.pick!==null}
+function audioFor(hash,callback){
+ const player=document.createElement('audio');player.controls=true;player.src=data.sounds[hash];
+ player.onplay=()=>{for(const p of document.querySelectorAll('audio'))if(p!==player)p.pause()};
+ if(callback)player.onended=callback;
+ return player
+}
+function update(){
+ const a=answers[i],done=answers.filter(valid).length;
+ $('bar').style.width=100*done/24+'%';
+ $('position').textContent='PORTRAIT '+(i+1)+' / 24    ·    '+({th:'THAI',ja:'JAPANESE',en:'ENGLISH'})[cards[i].lang];
+ $('prev').disabled=i===0;
+ $('next').disabled=!valid(a);
+ $('next').textContent=i===23?'Compare pairs →':'Next portrait →';
+ $('help').textContent=valid(a)?(a.pick===-1?'No suitable voice.':'Best fit saved for this portrait.') :
+ !heard[i].every(Boolean)?'Play each voice to the end to unlock its rating.':
+ a.scores.includes(null)?'Rate all three voices.':'Pick one of the highest-rated voices.';
+ document.querySelectorAll('#options section').forEach((s,j)=>{
+  s.querySelectorAll('button').forEach((b,k)=>{
+   b.disabled=k===3?(a.scores.includes(null)||!a.scores[j]||a.scores[j]!==Math.max(...a.scores)):!heard[i][j];
+   b.setAttribute('aria-pressed',k===3?a.pick===j:a.scores[j]===k)
+  })
+ })
+}
+function show(){
+ const c=cards[i],a=answers[i],page=i;
+ $('photo').src=c.image;$('prompt').textContent=c.line;$('prompt').lang=c.lang;
+ $('options').replaceChildren();
+ c.sounds.forEach((hash,j)=>{
+  const box=document.createElement('section'),line=document.createElement('div'),row=document.createElement('div');
+  line.className='letter';row.className='row';
+  line.append('ABC'[j],audioFor(hash,()=>{heard[page][j]=true;update()}));
+  ['Poor','Possible','Strong','Best fit'].forEach((label,k)=>{
+   let btn=document.createElement('button');btn.textContent=label;
+   if(k===3)btn.className='pick';
+   btn.onclick=()=>{if(k===3)a.pick=j;else{a.scores[j]=k;a.pick=a.scores.every(x=>x===0)?-1:null}update()};
+   row.append(btn)
+  });box.append(line,row);$('options').append(box)
+ });update()
+}
+function finish(){
+ if(!answers.every(valid))return;
+ $('options').replaceChildren();$('trial').hidden=true;$('result').hidden=false;
+ let same=0,strong=0;
+ for(let j=0;j<12;j++){
+  const [a,b]=cards[j].style==='anime'?[j,j+12]:[j+12,j];
+  const x=cards[a],y=cards[b],p=x.sounds[answers[a].pick],q=y.sounds[answers[b].pick];
+  const tag=!p||!q?'No pick in '+(!p&&!q?'either view':'one view'):p===q?'Same favorite':'Different favorites';
+  if(p&&p===q)same++;
+  let matched=false;
+  const box=document.createElement('section'),faces=document.createElement('div');faces.className='faces';
+  const title=document.createElement('b');title.textContent='Character '+x.key+' · '+tag;
+  for(const card of [x,y]){const im=new Image();im.src=card.image;im.alt=card.style;faces.append(im)}
+  box.append(title,faces);
+  for(const [n,h] of x.sounds.entries()){
+   const u=answers[a].scores[n],v=answers[b].scores[y.sounds.indexOf(h)];
+   if(u===2&&v===2)matched=true;
+   const label=document.createElement('p');
+   label.textContent=data.names[h]+' · '+['Poor','Possible','Strong'][u]+' / '+['Poor','Possible','Strong'][v]+
+       (h===p&&h===q?' · Both picks':h===p?' · Anime pick':h===q?' · Realistic pick':'');
+   box.append(label,audioFor(h))
+  }
+  if(matched)strong++;$('pairs').append(box)
+ }
+ $('summary').textContent=same+' of 12 pairs share a favorite';
+ $('also').textContent=strong+' pairs have a voice rated strong in both styles. Export your ratings to keep the results.'
+}
+$('prev').onclick=()=>{i--;show()};
+$('next').onclick=()=>{if(i===23)finish();else{i++;show()}window.scrollTo(0,0)};
+$('save').onclick=()=>{
+ const link=document.createElement('a');
+ link.href=URL.createObjectURL(new Blob([JSON.stringify({schema:data.schema,answers},null,2)],{type:'application/json'}));
+ link.download='Kao2Koe-M3.9-private-review.json';link.click();setTimeout(()=>URL.revokeObjectURL(link.href),2000)
+};
+show();
+</script></html>

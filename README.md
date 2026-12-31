@@ -4,6 +4,8 @@
 
 Kao2Koe explores how to cast a voice from an anime illustration, a realistic portrait, or a character sheet (設定資料). The goal is to let creators audition several original voices, pick one, and keep that character recognizable across languages and scenes.
 
+**M3.9 · One voice across styles** — [Paired audition results](experiments/m3_9_auditions/README.md). One AI reviewer chose the same voice for 7 of 12 anime and realistic pairs. Four pairs had different favorites and one had a pick for only one style. A Thai favorite contained extra speech. Human listening is the next check.
+
 **M3.8 · Portraits for voice auditions** — [Review of all 24 character pairs](experiments/m3_8_pairs/README.md). With Qwen-Image-2512 and the revised TV anime prompt, 15 pairs passed the portrait checks, up from five in M3.4. Fourteen qualified for private auditions. Start human review with the 12 that also matched across styles on center crops. Voice fit remains untested.
 
 **M3.7 · TV anime prompt comparison** — [Visual findings and prompts](experiments/m3_7_anime/README.md). We compared 63 matched anime portraits on Qwen-Image-2512. The revised wording produced cleaner contours, flatter shadows and broader hair highlights. We recommend it for the next anime pilot, with a visual check for age, haircuts and markings. Realistic prompts stay unchanged.

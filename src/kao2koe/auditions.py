@@ -114,10 +114,14 @@ def checked(root):
 
 
 def prepare(root):
+    spec = plan(root / "descriptions.json", root / "audition-review.json")
+    prepare_jobs(root, spec)
+
+
+def prepare_jobs(root, spec):
     from .robustness import sampling, SPEC
     from .voxcpm2 import Renderer
 
-    spec = plan(root / "descriptions.json", root / "audition-review.json")
     require(not (root / "jobs.json").exists(), "use a fresh run folder")
     model = Renderer(VOX, "cpu", True).model
     require(model.audio_start_token == 101 and not model.config.lm_config.use_mup,
@@ -130,20 +134,23 @@ def prepare(root):
 
 
 def decode(root, wait=False):
+    decode_jobs(root, checked(root), wait)
+
+
+def decode_jobs(root, jobs, wait=False):
     import soundfile as sf
     from .pilot import measure
     from .robustness import load_codec, waveform, wait_for
 
-    jobs = checked(root)
     folder = root / "audio"
     folder.mkdir(exist_ok=True)
     codec = load_codec()
     pending = {j["clip"] for j in jobs}
-    for i in range(9):
+    for i in range((len(jobs) + 23) // 24):
         path = root / f"batch{i}.npz"
         wait_for(path, wait)
         with np.load(path, allow_pickle=False) as batch:
-            require(len(batch.files) == 24 and set(batch.files) <= pending, "unexpected batch")
+            require(len(batch.files) == min(24, len(pending)) and set(batch.files) <= pending, "unexpected batch")
             for clip in batch.files:
                 pending.remove(clip)
                 patches = batch[clip]
@@ -178,9 +185,13 @@ def verified_wav(root, clip, wait=False):
 
 
 def transcribe(root, size, path, wait=False):
+    transcribe_jobs(root, checked(root), size, path, wait)
+
+
+def transcribe_jobs(root, jobs, size, path, wait=False):
     from .speech_check import MEDIUM, SMALL, decoding, load_model, mx, read_mel
 
-    jobs = sorted(checked(root), key=lambda j: (j["language"], j["take"], j["clip"]))
+    jobs = sorted(jobs, key=lambda j: (j["language"], j["take"], j["clip"]))
     mx.set_cache_limit(550 * 1024**2)
     model = load_model(path, SMALL if size == "small" else MEDIUM)
     results = {}
@@ -202,11 +213,15 @@ def transcribe(root, size, path, wait=False):
 
 
 def speakers(root, path, wait=False):
+    speakers_jobs(root, checked(root), path, wait)
+
+
+def speakers_jobs(root, jobs, path, wait=False):
     from scipy.signal import resample_poly
     import soundfile as sf
     from .encoders import load_ecapa
 
-    jobs = sorted(checked(root), key=lambda j: (j["language"], j["take"], j["clip"]))
+    jobs = sorted(jobs, key=lambda j: (j["language"], j["take"], j["clip"]))
     model = load_ecapa(path, offline=True)
     results = {}
     for job in jobs:
@@ -254,7 +269,10 @@ def technical_flag(stats, detected, language):
 
 
 def select(root):
-    jobs = checked(root)
+    select_jobs(root, checked(root))
+
+
+def select_jobs(root, jobs):
     medium, ecapa = (read_json(root / f"{name}.json") for name in ("medium", "ecapa"))
     trials, vectors, panels = [], {}, []
     for job in jobs:
@@ -278,7 +296,10 @@ def select(root):
 
 
 def audit(root):
-    jobs = checked(root)
+    audit_jobs(root, checked(root), 24)
+
+
+def audit_jobs(root, jobs, characters):
     selected = read_json(root / "selection.json")
     require(selected["plan_sha256"] == digest(root / "jobs.json"), "changed selection inputs")
     small = read_json(root / "small.json")
@@ -291,13 +312,13 @@ def audit(root):
         lookup[key] = dict(**row, small=small[key]["transcript"],
                            small_detected=small[key]["detected"], small_edits=edits(job, small[key]["transcript"]))
     chosen, summary = [], {}
-    require(len(selected["panels"]) == 24, "missing panel")
+    require(len(selected["panels"]) == characters, "missing panel")
     for panel in selected["panels"]:
         group = [lookup[k] for k in panel["selected"]]
         require([r["rank"] for r in group] == [1, 2, 3] and
                 all(r["character"] == panel["character"] for r in group), "panel mismatch")
         chosen.extend(group)
-    require(len({r["sha256"] for r in chosen}) == 72, "repeated take")
+    require(len({r["sha256"] for r in chosen}) == 3 * characters, "repeated take")
     for language in LANGUAGES:
         rows = [r for r in chosen if r["language"] == language]
         first = [r for r in lookup.values() if r["language"] == language and r["take"] == 1]

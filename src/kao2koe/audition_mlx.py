@@ -80,7 +80,10 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--root", type=Path, default=ROOT)
     root = parser.parse_args().root
-    jobs = checked(root)
+    render_jobs(root, checked(root))
+
+
+def render_jobs(root, jobs):
     folder = Path(snapshot_download(VOX["model"], revision=VOX["revision"], local_files_only=True))
     mx.set_cache_limit(700 * 1024**2)
     model = DesignModel(folder, root)

@@ -1,0 +1,109 @@
+{
+  "model": {
+    "model": "openbmb/VoxCPM2",
+    "revision": "32279effe8c19989596f05d353d1447f51d9e915",
+    "cfg_value": 2.0,
+    "inference_timesteps": 10
+  },
+  "review": {
+    "pairs": 12,
+    "same": 7,
+    "different": 4,
+    "one_only": 1,
+    "neither": 0,
+    "same_strong": 7,
+    "any_shared": 11,
+    "any_strong_shared": 7,
+    "strong_shared_recordings": 7
+  },
+  "picks_by_direction": {
+    "anime": [
+      7,
+      0,
+      5
+    ],
+    "realistic": [
+      8,
+      0,
+      3
+    ]
+  },
+  "audio": {
+    "raw_takes": 108,
+    "candidates": 36,
+    "languages": {
+      "th": {
+        "candidates": 12,
+        "technical_flags": 0,
+        "seconds": 31.36,
+        "review_wording": 12,
+        "medium_first": 0,
+        "medium_selected": 6,
+        "small_first": 0,
+        "small_selected": 0
+      },
+      "en": {
+        "candidates": 12,
+        "technical_flags": 0,
+        "seconds": 34.08,
+        "review_wording": 0,
+        "medium_first": 12,
+        "medium_selected": 12,
+        "small_first": 12,
+        "small_selected": 12
+      },
+      "ja": {
+        "candidates": 12,
+        "technical_flags": 0,
+        "seconds": 46.24,
+        "review_wording": 0,
+        "medium_first": 9,
+        "medium_selected": 12,
+        "small_first": 10,
+        "small_selected": 12
+      }
+    },
+    "technical_flags_raw": 1,
+    "distinct_prompts": 36,
+    "within_panel_pairs": 36,
+    "pairs_at_or_above_limit": 0,
+    "pair_limit": 0.75,
+    "max_cosine": 0.573431,
+    "median_cosine": 0.310338
+  },
+  "by_language": {
+    "th": {
+      "pairs": 4,
+      "same": 2,
+      "different": 1,
+      "one_only": 1,
+      "neither": 0,
+      "same_strong": 2,
+      "any_shared": 3,
+      "any_strong_shared": 2,
+      "strong_shared_recordings": 2
+    },
+    "en": {
+      "pairs": 4,
+      "same": 3,
+      "different": 1,
+      "one_only": 0,
+      "neither": 0,
+      "same_strong": 3,
+      "any_shared": 4,
+      "any_strong_shared": 3,
+      "strong_shared_recordings": 3
+    },
+    "ja": {
+      "pairs": 4,
+      "same": 2,
+      "different": 2,
+      "one_only": 0,
+      "neither": 0,
+      "same_strong": 2,
+      "any_shared": 4,
+      "any_strong_shared": 2,
+      "strong_shared_recordings": 2
+    }
+  }
+}
