@@ -18,8 +18,9 @@ def require(ok, label):
 
 def unpack(folder, design=p):
     seen, panels, pictures = set(), [], []
-    weights = hashlib.sha256(Path(design.__file__ if getattr(design, 'OWN_WEIGHTS', False)
-                                  else __file__).with_name('weights.json').read_bytes()).hexdigest()
+    source = getattr(design, 'WEIGHT_SOURCE', design)
+    module = source.__file__ if getattr(source, 'OWN_WEIGHTS', False) else __file__
+    weights = hashlib.sha256(Path(module).with_name('weights.json').read_bytes()).hexdigest()
     groups = {}
     for job in design.jobs():
         code = job['brief']+'-'+job['style']
