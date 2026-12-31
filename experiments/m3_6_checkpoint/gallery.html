@@ -1,0 +1,81 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src data:; style-src 'unsafe-inline'; script-src 'unsafe-inline'">
+<title>Kao2Koe · Checkpoint comparison</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;color:#253432;background:#f6f4ee;font:16px/1.5 system-ui,sans-serif}
+main{max-width:980px;margin:30px auto;padding:0 17px}
+header,nav,.bar{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:10px}
+header{font-size:12px;letter-spacing:.1em;color:#286554}
+h1{font:normal clamp(30px,5vw,54px)/1.1 Georgia,serif;margin:16px 0}
+h2,p,figure{margin:0}
+nav{padding:16px 0;border-block:1px solid #c6d2ca;margin:16px 0}
+button,select{border:1px solid #9faea9;border-radius:12px;background:#fffefa;color:inherit;font:inherit;padding:8px;cursor:pointer;max-width:100%}
+button[aria-pressed=true]{background:#19564b;color:#fff;border-color:#19564b}
+select{flex:1;min-width:230px}
+.cards,.prompts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px}
+.cards{margin:14px 0}
+h2{font-size:16px;font-weight:600}
+img{display:block;width:100%;border-radius:7px;margin:6px 0}
+.patch{width:min(100%,288px);image-rendering:pixelated}
+small,figcaption{font-size:14px}
+figure{display:flex;flex-direction:column;align-items:flex-start}
+span.status{display:inline-block;border-radius:15px;padding:3px 10px;background:#fae8d4;color:#82401b;font-size:13px}
+span.ok{background:#dbe9dc;color:#205145}
+#cues{font-size:15px}
+details{margin:20px 0;border-top:1px solid #c6d2ca;padding-top:10px}
+summary{cursor:pointer}
+.prompts{font-size:14px;margin-top:8px;white-space:pre-wrap}
+@media(max-width:615px){main{padding:0 10px}body,button,select,#cues{font-size:14px}.cards{gap:8px}select{order:-1;flex-basis:100%}.prompts{grid-template-columns:1fr}small,figcaption,span.status{font-size:12px}}
+</style>
+<main>
+<header><strong>KAO2KOE / M3.6</strong><span>PRIVATE · SYNTHETIC PORTRAITS</span></header>
+<h1>How do the checkpoints compare?</h1>
+<p>Both models received the same prompt and seed. Choose a character and prompt, then switch seeds to check whether a difference repeats.</p>
+<nav><button id="prev" aria-label="Previous comparison">←</button><select aria-label="Comparison"></select><button id="next" aria-label="Next comparison">→</button><div class="bar" id="seeds"></div></nav>
+<div id="cues"></div>
+<div class="cards"></div>
+<small>Each detail shows the original lower-right corner enlarged 3×. AI ratings follow the four cues in order. A questionable mark counts as flagged. Portraits are reduced previews. Original runs used an L4 and 2512 used an A100.</small>
+<details><summary>View the shared prompts</summary><div class="prompts"></div></details>
+</main>
+<script>
+const data=/*DATA*/;
+const labels={control:'Original prompt',omitpos:'Drop positive edge phrase',omitneg:'Drop negative overlay list',omitboth:'Drop both instructions',photo:'Short photo style',bun:'Silver bun',brow:'Eyebrow gap',beard:'Cheek coverage',chin:'Clean chin',lenses:'Rimless glasses',pixie:'Pixie cut',streak:'White streak',horseshoe:'Horseshoe moustache'};
+const q=s=>document.querySelector(s), menu=q('select'), cards=q('.cards');
+const node=(type,text,root)=>{const el=document.createElement(type);el.textContent=text;root.append(el);return el};
+let seed=data.seeds[0];
+for (const [i,p] of data.panels.entries())menu.add(new Option(p.key+' · '+p.style+' · '+labels[p.arm],i));
+for (const n of data.seeds)node('button',n,q('#seeds')).onclick=()=>{seed=n;show()};
+function show(){
+ const p=data.panels[menu.selectedIndex],suffix=p.prefix+seed+'.png';
+ q('#cues').textContent=p.cues.map((c,i)=>(i+1)+'. '+c).join('   ·   ');
+ for (const b of q('#seeds').children)b.setAttribute('aria-pressed',Number(b.textContent)===seed);
+ cards.replaceChildren(); q('.prompts').replaceChildren();
+ for(const [f,title] of [[suffix,'Qwen-Image'],['v2-'+suffix,'Qwen-Image-2512']]){
+   const fig=node('figure','',cards),item=data.images[f],r=item.score;
+   node('h2',title,fig);
+   for(const k of ['view','patch']){
+     const pic=node('img','',fig);pic.src=item[k];pic.className=k;pic.alt=title+' '+p.key+' '+k;
+   }
+   const flags=[];
+   if(r){
+     if(r.corner_mark)flags.push(r.uncertain?'Possible mark':'Corner mark');
+     if(r.quality_failure)flags.push('Quality flag');
+     if(r.ratings!=='YYYY')flags.push('Check cues');
+   }
+   const badge=node('span',flags.join(' · ')||'Pass',fig);
+   badge.className='status'+(flags.length?'':' ok');
+   node('figcaption',[...r.ratings].map(v=>({Y:'Clear',P:'Partial',N:'Missing'})[v]).join(' · '),fig);
+ }
+ node('div','Positive prompt\n'+p.prompt,q('.prompts'));
+ node('div','Negative prompt\n'+p.negative,q('.prompts'));
+}
+menu.onchange=show;
+function step(n){menu.selectedIndex=(menu.selectedIndex+n+menu.length)%menu.length;show()}
+q('#prev').onclick=()=>step(-1);q('#next').onclick=()=>step(1);
+menu.selectedIndex=0;show();
+</script>
+</html>

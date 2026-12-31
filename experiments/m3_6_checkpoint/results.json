@@ -1,0 +1,1075 @@
+{
+  "plan": "93de9264c4f327f6a5f7f80e2781f518752cc30a450d241b5e76c6f448b91e90",
+  "baseline": "9347ba698480a86cfd7246798e551ed770b88b10b471cccc5b07882f6023cd39",
+  "batches": 62,
+  "generation_seconds": 8416.33,
+  "runtime": {
+    "gpu": "NVIDIA A100-SXM4-40GB",
+    "dtype": "bfloat16",
+    "packages": {
+      "torch": "2.14.1+cu130",
+      "diffusers": "0.37.1",
+      "transformers": "4.57.6",
+      "accelerate": "1.13.0",
+      "Pillow": "13.0.0"
+    },
+    "python": "3.13.18",
+    "cpu_blocks": 8
+  },
+  "runtime_differences": [
+    "gpu",
+    "cpu_blocks"
+  ],
+  "all_cases": {
+    "original": {
+      "images": 186,
+      "clear": 574,
+      "partial": 140,
+      "missing": 30,
+      "four_clear": 51,
+      "corner_marks": 116,
+      "quality_failures": 5,
+      "passed": 20,
+      "uncertain": 4
+    },
+    "qwen_2512": {
+      "images": 186,
+      "clear": 595,
+      "partial": 117,
+      "missing": 32,
+      "four_clear": 78,
+      "corner_marks": 0,
+      "quality_failures": 17,
+      "passed": 74,
+      "uncertain": 0
+    },
+    "cleared": 116,
+    "introduced": 0,
+    "pass_gained": 59,
+    "pass_lost": 5
+  },
+  "controls": {
+    "original": {
+      "images": 57,
+      "clear": 178,
+      "partial": 44,
+      "missing": 6,
+      "four_clear": 14,
+      "corner_marks": 26,
+      "quality_failures": 0,
+      "passed": 8,
+      "uncertain": 0
+    },
+    "qwen_2512": {
+      "images": 57,
+      "clear": 187,
+      "partial": 33,
+      "missing": 8,
+      "four_clear": 24,
+      "corner_marks": 0,
+      "quality_failures": 3,
+      "passed": 23,
+      "uncertain": 0
+    },
+    "cleared": 26,
+    "introduced": 0,
+    "pass_gained": 16,
+    "pass_lost": 1
+  },
+  "passes_ignoring_marks": {
+    "original": 50,
+    "qwen_2512": 74,
+    "gained": 37,
+    "lost": 13
+  },
+  "briefs_by_pass_change": {
+    "improved": 9,
+    "tied": 3,
+    "worse": 0
+  },
+  "passes_if_uncertain_clean": {
+    "original": 24,
+    "qwen_2512": 74
+  },
+  "by_style": {
+    "anime": {
+      "original": {
+        "images": 63,
+        "clear": 197,
+        "partial": 46,
+        "missing": 9,
+        "four_clear": 12,
+        "corner_marks": 8,
+        "quality_failures": 2,
+        "passed": 10,
+        "uncertain": 1
+      },
+      "qwen_2512": {
+        "images": 63,
+        "clear": 201,
+        "partial": 40,
+        "missing": 11,
+        "four_clear": 23,
+        "corner_marks": 0,
+        "quality_failures": 7,
+        "passed": 19,
+        "uncertain": 0
+      },
+      "cleared": 8,
+      "introduced": 0,
+      "pass_gained": 12,
+      "pass_lost": 3
+    },
+    "realistic": {
+      "original": {
+        "images": 123,
+        "clear": 377,
+        "partial": 94,
+        "missing": 21,
+        "four_clear": 39,
+        "corner_marks": 108,
+        "quality_failures": 3,
+        "passed": 10,
+        "uncertain": 3
+      },
+      "qwen_2512": {
+        "images": 123,
+        "clear": 394,
+        "partial": 77,
+        "missing": 21,
+        "four_clear": 55,
+        "corner_marks": 0,
+        "quality_failures": 10,
+        "passed": 55,
+        "uncertain": 0
+      },
+      "cleared": 108,
+      "introduced": 0,
+      "pass_gained": 47,
+      "pass_lost": 2
+    }
+  },
+  "by_seed": {
+    "3301": {
+      "original": {
+        "images": 62,
+        "clear": 194,
+        "partial": 44,
+        "missing": 10,
+        "four_clear": 16,
+        "corner_marks": 48,
+        "quality_failures": 1,
+        "passed": 3,
+        "uncertain": 0
+      },
+      "qwen_2512": {
+        "images": 62,
+        "clear": 197,
+        "partial": 40,
+        "missing": 11,
+        "four_clear": 23,
+        "corner_marks": 0,
+        "quality_failures": 2,
+        "passed": 22,
+        "uncertain": 0
+      },
+      "cleared": 48,
+      "introduced": 0,
+      "pass_gained": 20,
+      "pass_lost": 1
+    },
+    "3302": {
+      "original": {
+        "images": 62,
+        "clear": 188,
+        "partial": 50,
+        "missing": 10,
+        "four_clear": 17,
+        "corner_marks": 30,
+        "quality_failures": 0,
+        "passed": 11,
+        "uncertain": 2
+      },
+      "qwen_2512": {
+        "images": 62,
+        "clear": 205,
+        "partial": 32,
+        "missing": 11,
+        "four_clear": 31,
+        "corner_marks": 0,
+        "quality_failures": 5,
+        "passed": 29,
+        "uncertain": 0
+      },
+      "cleared": 30,
+      "introduced": 0,
+      "pass_gained": 20,
+      "pass_lost": 2
+    },
+    "3303": {
+      "original": {
+        "images": 62,
+        "clear": 192,
+        "partial": 46,
+        "missing": 10,
+        "four_clear": 18,
+        "corner_marks": 38,
+        "quality_failures": 4,
+        "passed": 6,
+        "uncertain": 2
+      },
+      "qwen_2512": {
+        "images": 62,
+        "clear": 193,
+        "partial": 45,
+        "missing": 10,
+        "four_clear": 24,
+        "corner_marks": 0,
+        "quality_failures": 10,
+        "passed": 23,
+        "uncertain": 0
+      },
+      "cleared": 38,
+      "introduced": 0,
+      "pass_gained": 19,
+      "pass_lost": 2
+    }
+  },
+  "attributes": {
+    "original": {
+      "images": 48,
+      "clear": 145,
+      "partial": 35,
+      "missing": 12,
+      "four_clear": 11,
+      "corner_marks": 23,
+      "quality_failures": 4,
+      "passed": 4,
+      "uncertain": 1
+    },
+    "qwen_2512": {
+      "images": 48,
+      "clear": 144,
+      "partial": 36,
+      "missing": 12,
+      "four_clear": 16,
+      "corner_marks": 0,
+      "quality_failures": 8,
+      "passed": 14,
+      "uncertain": 0
+    },
+    "cleared": 23,
+    "introduced": 0,
+    "pass_gained": 12,
+    "pass_lost": 2,
+    "target": {
+      "before": 14,
+      "after": 16,
+      "gained": 6,
+      "lost": 4,
+      "other_clear_lost": 6
+    }
+  },
+  "targets": {
+    "bun": {
+      "anime": {
+        "before": 3,
+        "after": 3,
+        "gained": 0,
+        "lost": 0,
+        "other_clear_lost": 0
+      },
+      "realistic": {
+        "before": 3,
+        "after": 3,
+        "gained": 0,
+        "lost": 0,
+        "other_clear_lost": 0
+      }
+    },
+    "brow": {
+      "anime": {
+        "before": 0,
+        "after": 0,
+        "gained": 0,
+        "lost": 0,
+        "other_clear_lost": 3
+      },
+      "realistic": {
+        "before": 0,
+        "after": 0,
+        "gained": 0,
+        "lost": 0,
+        "other_clear_lost": 0
+      }
+    },
+    "beard": {
+      "anime": {
+        "before": 3,
+        "after": 0,
+        "gained": 0,
+        "lost": 3,
+        "other_clear_lost": 0
+      },
+      "realistic": {
+        "before": 0,
+        "after": 0,
+        "gained": 0,
+        "lost": 0,
+        "other_clear_lost": 1
+      }
+    },
+    "chin": {
+      "anime": {
+        "before": 0,
+        "after": 0,
+        "gained": 0,
+        "lost": 0,
+        "other_clear_lost": 0
+      },
+      "realistic": {
+        "before": 0,
+        "after": 2,
+        "gained": 2,
+        "lost": 0,
+        "other_clear_lost": 0
+      }
+    },
+    "lenses": {
+      "anime": {
+        "before": 0,
+        "after": 0,
+        "gained": 0,
+        "lost": 0,
+        "other_clear_lost": 1
+      },
+      "realistic": {
+        "before": 0,
+        "after": 0,
+        "gained": 0,
+        "lost": 0,
+        "other_clear_lost": 1
+      }
+    },
+    "pixie": {
+      "anime": {
+        "before": 0,
+        "after": 0,
+        "gained": 0,
+        "lost": 0,
+        "other_clear_lost": 0
+      },
+      "realistic": {
+        "before": 0,
+        "after": 3,
+        "gained": 3,
+        "lost": 0,
+        "other_clear_lost": 0
+      }
+    },
+    "streak": {
+      "anime": {
+        "before": 2,
+        "after": 3,
+        "gained": 1,
+        "lost": 0,
+        "other_clear_lost": 0
+      },
+      "realistic": {
+        "before": 3,
+        "after": 2,
+        "gained": 0,
+        "lost": 1,
+        "other_clear_lost": 0
+      }
+    },
+    "horseshoe": {
+      "anime": {
+        "before": 0,
+        "after": 0,
+        "gained": 0,
+        "lost": 0,
+        "other_clear_lost": 0
+      },
+      "realistic": {
+        "before": 0,
+        "after": 0,
+        "gained": 0,
+        "lost": 0,
+        "other_clear_lost": 0
+      }
+    }
+  },
+  "by_prompt": {
+    "beard": {
+      "anime": {
+        "original": {
+          "images": 3,
+          "clear": 9,
+          "partial": 0,
+          "missing": 3,
+          "four_clear": 0,
+          "corner_marks": 0,
+          "quality_failures": 0,
+          "passed": 0,
+          "uncertain": 0
+        },
+        "qwen_2512": {
+          "images": 3,
+          "clear": 6,
+          "partial": 3,
+          "missing": 3,
+          "four_clear": 0,
+          "corner_marks": 0,
+          "quality_failures": 1,
+          "passed": 0,
+          "uncertain": 0
+        },
+        "cleared": 0,
+        "introduced": 0,
+        "pass_gained": 0,
+        "pass_lost": 0
+      },
+      "realistic": {
+        "original": {
+          "images": 3,
+          "clear": 6,
+          "partial": 3,
+          "missing": 3,
+          "four_clear": 0,
+          "corner_marks": 3,
+          "quality_failures": 0,
+          "passed": 0,
+          "uncertain": 0
+        },
+        "qwen_2512": {
+          "images": 3,
+          "clear": 5,
+          "partial": 4,
+          "missing": 3,
+          "four_clear": 0,
+          "corner_marks": 0,
+          "quality_failures": 1,
+          "passed": 0,
+          "uncertain": 0
+        },
+        "cleared": 3,
+        "introduced": 0,
+        "pass_gained": 0,
+        "pass_lost": 0
+      }
+    },
+    "brow": {
+      "anime": {
+        "original": {
+          "images": 3,
+          "clear": 9,
+          "partial": 0,
+          "missing": 3,
+          "four_clear": 0,
+          "corner_marks": 0,
+          "quality_failures": 0,
+          "passed": 0,
+          "uncertain": 0
+        },
+        "qwen_2512": {
+          "images": 3,
+          "clear": 6,
+          "partial": 3,
+          "missing": 3,
+          "four_clear": 0,
+          "corner_marks": 0,
+          "quality_failures": 0,
+          "passed": 0,
+          "uncertain": 0
+        },
+        "cleared": 0,
+        "introduced": 0,
+        "pass_gained": 0,
+        "pass_lost": 0
+      },
+      "realistic": {
+        "original": {
+          "images": 3,
+          "clear": 6,
+          "partial": 3,
+          "missing": 3,
+          "four_clear": 0,
+          "corner_marks": 3,
+          "quality_failures": 0,
+          "passed": 0,
+          "uncertain": 0
+        },
+        "qwen_2512": {
+          "images": 3,
+          "clear": 6,
+          "partial": 3,
+          "missing": 3,
+          "four_clear": 0,
+          "corner_marks": 0,
+          "quality_failures": 0,
+          "passed": 0,
+          "uncertain": 0
+        },
+        "cleared": 3,
+        "introduced": 0,
+        "pass_gained": 0,
+        "pass_lost": 0
+      }
+    },
+    "bun": {
+      "anime": {
+        "original": {
+          "images": 3,
+          "clear": 12,
+          "partial": 0,
+          "missing": 0,
+          "four_clear": 3,
+          "corner_marks": 0,
+          "quality_failures": 0,
+          "passed": 3,
+          "uncertain": 0
+        },
+        "qwen_2512": {
+          "images": 3,
+          "clear": 12,
+          "partial": 0,
+          "missing": 0,
+          "four_clear": 3,
+          "corner_marks": 0,
+          "quality_failures": 2,
+          "passed": 1,
+          "uncertain": 0
+        },
+        "cleared": 0,
+        "introduced": 0,
+        "pass_gained": 0,
+        "pass_lost": 2
+      },
+      "realistic": {
+        "original": {
+          "images": 3,
+          "clear": 12,
+          "partial": 0,
+          "missing": 0,
+          "four_clear": 3,
+          "corner_marks": 3,
+          "quality_failures": 0,
+          "passed": 0,
+          "uncertain": 0
+        },
+        "qwen_2512": {
+          "images": 3,
+          "clear": 12,
+          "partial": 0,
+          "missing": 0,
+          "four_clear": 3,
+          "corner_marks": 0,
+          "quality_failures": 0,
+          "passed": 3,
+          "uncertain": 0
+        },
+        "cleared": 3,
+        "introduced": 0,
+        "pass_gained": 3,
+        "pass_lost": 0
+      }
+    },
+    "chin": {
+      "anime": {
+        "original": {
+          "images": 3,
+          "clear": 9,
+          "partial": 3,
+          "missing": 0,
+          "four_clear": 0,
+          "corner_marks": 1,
+          "quality_failures": 0,
+          "passed": 0,
+          "uncertain": 0
+        },
+        "qwen_2512": {
+          "images": 3,
+          "clear": 9,
+          "partial": 3,
+          "missing": 0,
+          "four_clear": 0,
+          "corner_marks": 0,
+          "quality_failures": 0,
+          "passed": 0,
+          "uncertain": 0
+        },
+        "cleared": 1,
+        "introduced": 0,
+        "pass_gained": 0,
+        "pass_lost": 0
+      },
+      "realistic": {
+        "original": {
+          "images": 3,
+          "clear": 9,
+          "partial": 3,
+          "missing": 0,
+          "four_clear": 0,
+          "corner_marks": 3,
+          "quality_failures": 0,
+          "passed": 0,
+          "uncertain": 0
+        },
+        "qwen_2512": {
+          "images": 3,
+          "clear": 11,
+          "partial": 1,
+          "missing": 0,
+          "four_clear": 2,
+          "corner_marks": 0,
+          "quality_failures": 0,
+          "passed": 2,
+          "uncertain": 0
+        },
+        "cleared": 3,
+        "introduced": 0,
+        "pass_gained": 2,
+        "pass_lost": 0
+      }
+    },
+    "control": {
+      "anime": {
+        "original": {
+          "images": 30,
+          "clear": 93,
+          "partial": 24,
+          "missing": 3,
+          "four_clear": 5,
+          "corner_marks": 3,
+          "quality_failures": 0,
+          "passed": 5,
+          "uncertain": 0
+        },
+        "qwen_2512": {
+          "images": 30,
+          "clear": 97,
+          "partial": 18,
+          "missing": 5,
+          "four_clear": 11,
+          "corner_marks": 0,
+          "quality_failures": 2,
+          "passed": 10,
+          "uncertain": 0
+        },
+        "cleared": 3,
+        "introduced": 0,
+        "pass_gained": 5,
+        "pass_lost": 0
+      },
+      "realistic": {
+        "original": {
+          "images": 27,
+          "clear": 85,
+          "partial": 20,
+          "missing": 3,
+          "four_clear": 9,
+          "corner_marks": 23,
+          "quality_failures": 0,
+          "passed": 3,
+          "uncertain": 0
+        },
+        "qwen_2512": {
+          "images": 27,
+          "clear": 90,
+          "partial": 15,
+          "missing": 3,
+          "four_clear": 13,
+          "corner_marks": 0,
+          "quality_failures": 1,
+          "passed": 13,
+          "uncertain": 0
+        },
+        "cleared": 23,
+        "introduced": 0,
+        "pass_gained": 11,
+        "pass_lost": 1
+      }
+    },
+    "horseshoe": {
+      "anime": {
+        "original": {
+          "images": 3,
+          "clear": 9,
+          "partial": 3,
+          "missing": 0,
+          "four_clear": 0,
+          "corner_marks": 0,
+          "quality_failures": 0,
+          "passed": 0,
+          "uncertain": 0
+        },
+        "qwen_2512": {
+          "images": 3,
+          "clear": 9,
+          "partial": 3,
+          "missing": 0,
+          "four_clear": 0,
+          "corner_marks": 0,
+          "quality_failures": 0,
+          "passed": 0,
+          "uncertain": 0
+        },
+        "cleared": 0,
+        "introduced": 0,
+        "pass_gained": 0,
+        "pass_lost": 0
+      },
+      "realistic": {
+        "original": {
+          "images": 3,
+          "clear": 9,
+          "partial": 3,
+          "missing": 0,
+          "four_clear": 0,
+          "corner_marks": 3,
+          "quality_failures": 2,
+          "passed": 0,
+          "uncertain": 0
+        },
+        "qwen_2512": {
+          "images": 3,
+          "clear": 9,
+          "partial": 3,
+          "missing": 0,
+          "four_clear": 0,
+          "corner_marks": 0,
+          "quality_failures": 3,
+          "passed": 0,
+          "uncertain": 0
+        },
+        "cleared": 3,
+        "introduced": 0,
+        "pass_gained": 0,
+        "pass_lost": 0
+      }
+    },
+    "lenses": {
+      "anime": {
+        "original": {
+          "images": 3,
+          "clear": 7,
+          "partial": 5,
+          "missing": 0,
+          "four_clear": 0,
+          "corner_marks": 0,
+          "quality_failures": 0,
+          "passed": 0,
+          "uncertain": 0
+        },
+        "qwen_2512": {
+          "images": 3,
+          "clear": 8,
+          "partial": 4,
+          "missing": 0,
+          "four_clear": 0,
+          "corner_marks": 0,
+          "quality_failures": 0,
+          "passed": 0,
+          "uncertain": 0
+        },
+        "cleared": 0,
+        "introduced": 0,
+        "pass_gained": 0,
+        "pass_lost": 0
+      },
+      "realistic": {
+        "original": {
+          "images": 3,
+          "clear": 7,
+          "partial": 5,
+          "missing": 0,
+          "four_clear": 0,
+          "corner_marks": 3,
+          "quality_failures": 0,
+          "passed": 0,
+          "uncertain": 0
+        },
+        "qwen_2512": {
+          "images": 3,
+          "clear": 7,
+          "partial": 5,
+          "missing": 0,
+          "four_clear": 0,
+          "corner_marks": 0,
+          "quality_failures": 0,
+          "passed": 0,
+          "uncertain": 0
+        },
+        "cleared": 3,
+        "introduced": 0,
+        "pass_gained": 0,
+        "pass_lost": 0
+      }
+    },
+    "omitboth": {
+      "anime": {
+        "original": {
+          "images": 9,
+          "clear": 29,
+          "partial": 7,
+          "missing": 0,
+          "four_clear": 2,
+          "corner_marks": 4,
+          "quality_failures": 0,
+          "passed": 1,
+          "uncertain": 1
+        },
+        "qwen_2512": {
+          "images": 9,
+          "clear": 33,
+          "partial": 3,
+          "missing": 0,
+          "four_clear": 6,
+          "corner_marks": 0,
+          "quality_failures": 1,
+          "passed": 5,
+          "uncertain": 0
+        },
+        "cleared": 4,
+        "introduced": 0,
+        "pass_gained": 5,
+        "pass_lost": 1
+      },
+      "realistic": {
+        "original": {
+          "images": 18,
+          "clear": 55,
+          "partial": 14,
+          "missing": 3,
+          "four_clear": 6,
+          "corner_marks": 17,
+          "quality_failures": 0,
+          "passed": 1,
+          "uncertain": 1
+        },
+        "qwen_2512": {
+          "images": 18,
+          "clear": 58,
+          "partial": 11,
+          "missing": 3,
+          "four_clear": 8,
+          "corner_marks": 0,
+          "quality_failures": 1,
+          "passed": 8,
+          "uncertain": 0
+        },
+        "cleared": 17,
+        "introduced": 0,
+        "pass_gained": 7,
+        "pass_lost": 0
+      }
+    },
+    "omitneg": {
+      "realistic": {
+        "original": {
+          "images": 18,
+          "clear": 56,
+          "partial": 13,
+          "missing": 3,
+          "four_clear": 6,
+          "corner_marks": 16,
+          "quality_failures": 1,
+          "passed": 2,
+          "uncertain": 1
+        },
+        "qwen_2512": {
+          "images": 18,
+          "clear": 58,
+          "partial": 11,
+          "missing": 3,
+          "four_clear": 8,
+          "corner_marks": 0,
+          "quality_failures": 1,
+          "passed": 8,
+          "uncertain": 0
+        },
+        "cleared": 16,
+        "introduced": 0,
+        "pass_gained": 6,
+        "pass_lost": 0
+      }
+    },
+    "omitpos": {
+      "realistic": {
+        "original": {
+          "images": 18,
+          "clear": 56,
+          "partial": 13,
+          "missing": 3,
+          "four_clear": 6,
+          "corner_marks": 17,
+          "quality_failures": 0,
+          "passed": 1,
+          "uncertain": 0
+        },
+        "qwen_2512": {
+          "images": 18,
+          "clear": 59,
+          "partial": 10,
+          "missing": 3,
+          "four_clear": 9,
+          "corner_marks": 0,
+          "quality_failures": 1,
+          "passed": 9,
+          "uncertain": 0
+        },
+        "cleared": 17,
+        "introduced": 0,
+        "pass_gained": 8,
+        "pass_lost": 0
+      }
+    },
+    "photo": {
+      "realistic": {
+        "original": {
+          "images": 18,
+          "clear": 55,
+          "partial": 14,
+          "missing": 3,
+          "four_clear": 6,
+          "corner_marks": 13,
+          "quality_failures": 0,
+          "passed": 3,
+          "uncertain": 0
+        },
+        "qwen_2512": {
+          "images": 18,
+          "clear": 56,
+          "partial": 13,
+          "missing": 3,
+          "four_clear": 7,
+          "corner_marks": 0,
+          "quality_failures": 2,
+          "passed": 7,
+          "uncertain": 0
+        },
+        "cleared": 13,
+        "introduced": 0,
+        "pass_gained": 5,
+        "pass_lost": 1
+      }
+    },
+    "pixie": {
+      "anime": {
+        "original": {
+          "images": 3,
+          "clear": 9,
+          "partial": 3,
+          "missing": 0,
+          "four_clear": 0,
+          "corner_marks": 0,
+          "quality_failures": 1,
+          "passed": 0,
+          "uncertain": 0
+        },
+        "qwen_2512": {
+          "images": 3,
+          "clear": 9,
+          "partial": 3,
+          "missing": 0,
+          "four_clear": 0,
+          "corner_marks": 0,
+          "quality_failures": 1,
+          "passed": 0,
+          "uncertain": 0
+        },
+        "cleared": 0,
+        "introduced": 0,
+        "pass_gained": 0,
+        "pass_lost": 0
+      },
+      "realistic": {
+        "original": {
+          "images": 3,
+          "clear": 9,
+          "partial": 3,
+          "missing": 0,
+          "four_clear": 0,
+          "corner_marks": 1,
+          "quality_failures": 0,
+          "passed": 0,
+          "uncertain": 0
+        },
+        "qwen_2512": {
+          "images": 3,
+          "clear": 12,
+          "partial": 0,
+          "missing": 0,
+          "four_clear": 3,
+          "corner_marks": 0,
+          "quality_failures": 0,
+          "passed": 3,
+          "uncertain": 0
+        },
+        "cleared": 1,
+        "introduced": 0,
+        "pass_gained": 3,
+        "pass_lost": 0
+      }
+    },
+    "streak": {
+      "anime": {
+        "original": {
+          "images": 3,
+          "clear": 11,
+          "partial": 1,
+          "missing": 0,
+          "four_clear": 2,
+          "corner_marks": 0,
+          "quality_failures": 1,
+          "passed": 1,
+          "uncertain": 0
+        },
+        "qwen_2512": {
+          "images": 3,
+          "clear": 12,
+          "partial": 0,
+          "missing": 0,
+          "four_clear": 3,
+          "corner_marks": 0,
+          "quality_failures": 0,
+          "passed": 3,
+          "uncertain": 0
+        },
+        "cleared": 0,
+        "introduced": 0,
+        "pass_gained": 2,
+        "pass_lost": 0
+      },
+      "realistic": {
+        "original": {
+          "images": 3,
+          "clear": 12,
+          "partial": 0,
+          "missing": 0,
+          "four_clear": 3,
+          "corner_marks": 3,
+          "quality_failures": 0,
+          "passed": 0,
+          "uncertain": 1
+        },
+        "qwen_2512": {
+          "images": 3,
+          "clear": 11,
+          "partial": 1,
+          "missing": 0,
+          "four_clear": 2,
+          "corner_marks": 0,
+          "quality_failures": 0,
+          "passed": 2,
+          "uncertain": 0
+        },
+        "cleared": 3,
+        "introduced": 0,
+        "pass_gained": 2,
+        "pass_lost": 0
+      }
+    }
+  }
+}

@@ -4,6 +4,8 @@
 
 Kao2Koe explores how to cast a voice from an anime illustration, a realistic portrait, or a character sheet (設定資料). The goal is to let creators audition several original voices, pick one, and keep that character recognizable across languages and scenes.
 
+**M3.6 · Qwen-Image-2512** — [License check and 186 matched comparisons](experiments/m3_6_checkpoint/README.md). The pinned release declares Apache 2.0. Full visual passes rose from 20 to 74 and lower-right flags fell from 116 to zero. Other quality failures rose from 5 to 17. Use 2512 for the next pilot and keep reviewing portraits before voice pairing.
+
 **M3.5 · Controlled prompt experiments** — [Paired results and reproduction](experiments/m3_5_prompts/README.md). A shorter photo description reduced corner marks from 15/18 to 13/18 without increasing full passes. Both gains came from one seed. Across 48 targeted rewrites, clear matches rose from 9 to 14. The silver bun and white streak improved. The pixie cut regressed.
 
 **M3.4 · Paired portraits for 24 characters** — [Results and reproduction](experiments/m3_4_cast/README.md). We reviewed 144 Qwen-Image candidates and selected 24 anime–realistic pairs. SigLIP 2 matched all 48 selected portraits across styles, falling to 42/48 on center crops. Only five pairs passed visual review. Faint corner marks appeared on 65 of 72 realistic candidates. No voices were assigned.

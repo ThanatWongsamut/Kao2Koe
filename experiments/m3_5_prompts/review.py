@@ -63,8 +63,10 @@ def sheet(tiles, labels, width, height, cols):
 
 def prepare(old, new):
     images, _ = load(old, new)
-    corners, views = layout()
-    folder = new/'blind'
+    write_sheets(images, new/'blind', d.fingerprint(d.plan()), *layout())
+
+
+def write_sheets(images, folder, plan, corners, views):
     folder.mkdir(exist_ok=True)
     for i in range(0,len(corners),30):
         files = corners[i:i+30]
@@ -73,15 +75,18 @@ def prepare(old, new):
     for group, files in views.items():
         tile = [images[f].resize((264,330),Image.Resampling.LANCZOS) for f in files]
         sheet(tile, range(1,len(files)+1),264,330,5 if len(files)>9 else 3).save(folder/f'{group}.png')
-    form = dict(plan=d.fingerprint(d.plan()), reviewer='', marks=['']*len(corners),
+    form = dict(plan=plan, reviewer='', marks=['']*len(corners),
                 views={k:[dict(cues='', quality_failure=None) for f in v] for k,v in views.items()})
     with (folder/'review.json').open('x') as out:
         json.dump(form,out,indent=2)
 
 
 def decode(form):
-    corners, views = layout()
-    require(form['plan']==d.fingerprint(d.plan()) and form['reviewer'].strip(), 'wrong plan or missing reviewer')
+    return decode_sheets(form, d.fingerprint(d.plan()), *layout())
+
+
+def decode_sheets(form, plan, corners, views):
+    require(form['plan']==plan and form['reviewer'].strip(), 'wrong plan or missing reviewer')
     require(len(form['marks'])==len(corners) and set(form['marks']) <= {'Y','N','?'}, 'incomplete marks')
     marks = dict(zip(corners, form['marks'], strict=True))
     require(set(form['views'])==set(views), 'missing groups')
